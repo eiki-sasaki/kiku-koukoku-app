@@ -1,0 +1,1374 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>効く広告、はめ込むだけ。</title>
+<meta name="description" content="心理学・行動経済学に基づいたテンプレートに、見出し・写真・価格・お客さんの声をはめ込むだけで、効くポスター／ネット広告が作れるアプリ。">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#faf8f4">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="効く広告">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="効く広告、はめ込むだけ。">
+<meta property="og:title" content="効く広告、はめ込むだけ。">
+<meta property="og:description" content="心理学・行動経済学の型にはめ込むだけで、効くポスター／ネット広告が作れるアプリ。">
+<meta property="og:image" content="icons/icon-512.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="効く広告、はめ込むだけ。">
+<meta name="twitter:description" content="心理学・行動経済学の型にはめ込むだけで、効く広告が作れるアプリ。">
+<meta name="twitter:image" content="icons/icon-512.png">
+<style>
+:root{
+  --bg:#faf8f4;--surface:#ffffff;--ink:#1d1a16;--muted:#8a8175;--faint:#8f8474;
+  --line:#e8e1d4;--line-soft:#f0eadf;
+  --orange:#e85d0c;--orange-soft:#fdf0e6;
+  --serif:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+  --shadow:0 24px 60px rgba(29,26,22,.07),0 2px 8px rgba(29,26,22,.04);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);overflow-x:hidden;font-family:var(--sans);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+:focus-visible{outline:2px solid rgba(232,93,12,.6);outline-offset:2px}
+
+/* ===== app bar ===== */
+header{
+  position:fixed;inset:0 0 auto 0;z-index:40;height:64px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));
+  background:rgba(250,248,244,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand .en{font-size:9.5px;letter-spacing:.34em;color:var(--faint);font-weight:600;text-transform:uppercase}
+h1{font-size:17px;margin:0;font-weight:600;letter-spacing:.06em;white-space:nowrap}
+h1 .dot{color:var(--orange)}
+.appbar-actions{display:flex;align-items:center;gap:10px;flex:none}
+.score-chip{
+  display:flex;align-items:baseline;gap:7px;background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:7px 16px;font-size:12px;color:var(--muted);letter-spacing:.08em;
+  transition:transform .12s,border-color .15s;
+}
+.score-chip:active{transform:scale(.96)}
+.score-chip .b-score{font-family:var(--serif);font-size:19px;color:var(--orange);letter-spacing:0}
+#savePngMobile{
+  background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 18px;
+  font-size:13px;font-weight:600;letter-spacing:.1em;transition:transform .12s,opacity .15s;
+}
+#savePngMobile:active{transform:scale(.96)}
+#savePngMobile:disabled{opacity:.55}
+.badge{display:none}
+
+/* ===== shell: sidebar (PC) / tab bar (smartphone) ===== */
+.shell{display:flex;padding-top:64px;min-height:100dvh}
+nav.side{
+  position:fixed;left:0;top:64px;bottom:0;width:212px;z-index:30;
+  display:flex;flex-direction:column;gap:4px;padding:34px 18px 24px;
+  border-right:1px solid var(--line);background:rgba(255,255,255,.45);
+}
+nav.side .nav-label{font-size:9.5px;letter-spacing:.34em;color:var(--faint);font-weight:600;padding:0 14px 14px;text-transform:uppercase}
+.app-tab{
+  display:flex;align-items:center;gap:13px;width:100%;min-height:52px;padding:12px 14px;
+  background:transparent;border:0;border-radius:14px;text-align:left;
+  font-size:14.5px;font-weight:500;letter-spacing:.1em;color:var(--muted);
+  transition:background .18s,color .18s,transform .12s;
+}
+.app-tab svg{width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.app-tab:active{transform:scale(.97)}
+.app-tab.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 8px 24px rgba(29,26,22,.07)}
+.app-tab.on svg{stroke:var(--orange)}
+nav.side .nav-foot{margin-top:auto;padding:16px 14px 0;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint);line-height:1.8;letter-spacing:.04em}
+
+/* ===== views ===== */
+main{flex:1;min-width:0;margin-left:212px;padding:40px 44px 64px}
+.view{display:none}
+body[data-view="create"] .view-create,
+body[data-view="preview"] .view-preview,
+body[data-view="check"] .view-check{display:block}
+.view-head{max-width:1060px;margin:0 auto 30px}
+.view-head .en{font-size:10px;letter-spacing:.36em;color:var(--orange);font-weight:600;text-transform:uppercase}
+.view-head h2{font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:.08em;margin:8px 0 6px;line-height:1.35}
+.view-head p{margin:0;color:var(--muted);font-size:13.5px;letter-spacing:.04em}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.view.anim{animation:viewIn .38s cubic-bezier(.22,.8,.32,1) both}
+.create-grid>#stageSlotCreate:empty{display:none}
+.create-grid{display:grid;grid-template-columns:minmax(340px,430px) minmax(0,1fr);gap:40px;max-width:1060px;margin:0 auto;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:34px 32px;box-shadow:var(--shadow)}
+
+/* ===== form ===== */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.tabs button{
+  flex:1;min-height:50px;padding:12px 2px;background:transparent;border:0;position:relative;
+  font-size:13.5px;font-weight:500;letter-spacing:.04em;color:var(--muted);white-space:nowrap;transition:color .18s;
+}
+.purpose-hint{font-size:12.5px;color:var(--muted);line-height:1.8;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-top:14px}
+.purpose-hint b{color:var(--ink)}
+.check-row{display:flex;align-items:center;gap:10px;margin:26px 0 4px;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink)}
+.check-row input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--orange);cursor:pointer;padding:0}
+.check-row .sub-note{font-size:11.5px;color:var(--faint);font-weight:500}
+input:disabled{background:#f1ebdf;color:var(--faint);cursor:not-allowed}
+.tabs button::after{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:2px;background:var(--orange);transform:scaleX(0);transition:transform .25s cubic-bezier(.22,.8,.32,1)}
+.tabs button.on{color:var(--ink);font-weight:600}
+.tabs button.on::after{transform:scaleX(1)}
+label{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--muted);margin:26px 0 9px}
+input,textarea,select{
+  width:100%;min-height:52px;padding:13px 16px;font-size:16px;background:#fcfaf6;
+  border:1px solid var(--line);border-radius:12px;transition:border-color .18s,background .18s,box-shadow .18s;
+}
+textarea{resize:vertical;line-height:1.6}
+input:focus,textarea:focus,select:focus{outline:none;background:#fff;border-color:#cfc3ab;box-shadow:0 0 0 3px rgba(232,93,12,.1)}
+input[type="file"]{padding:9px 12px;cursor:pointer;color:var(--muted);font-size:14px}
+input[type="file"]::file-selector-button{
+  min-height:38px;margin-right:12px;padding:8px 18px;cursor:pointer;font-weight:600;font-size:13px;letter-spacing:.08em;
+  background:var(--ink);color:#fff;border:0;border-radius:999px;
+}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hint{font-size:12px;color:var(--faint);margin-top:7px;letter-spacing:.03em}
+.warn{color:#c0392b;font-weight:600}
+.type-hint{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.type-hint span{font-size:11.5px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.type-hint b{color:var(--ink);font-weight:600}
+
+/* ===== stage / poster ===== */
+.stage{display:flex;flex-direction:column;align-items:center;gap:22px;min-width:0}
+.sizes{display:flex;gap:2px;padding:4px;background:#f1ebdf;border-radius:999px;width:min(460px,100%)}
+.sizes button{
+  flex:1;min-height:44px;padding:9px 6px;border:0;border-radius:999px;background:transparent;
+  font-size:13px;font-weight:500;letter-spacing:.06em;color:var(--muted);white-space:nowrap;transition:background .2s,color .2s,transform .12s;
+}
+.sizes button:active{transform:scale(.97)}
+.sizes button.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 4px 14px rgba(29,26,22,.1)}
+.poster{
+  --poster-accent:#e85d0c;--poster-bg:#ffffff;--poster-ink:#1d1a16;
+  container-type:inline-size;width:min(460px,100%);aspect-ratio:3/4;
+  display:flex;flex-direction:column;overflow:hidden;background:var(--poster-bg);color:var(--poster-ink);
+  border:1px solid var(--line);border-radius:10px;
+  box-shadow:0 40px 80px rgba(29,26,22,.14),0 6px 18px rgba(29,26,22,.07);
+}
+body[data-view="preview"] .poster{width:min(520px,100%)}
+.poster.square{aspect-ratio:1}
+.poster.story{aspect-ratio:9/16;width:min(360px,100%)}
+body[data-view="preview"] .poster.story{width:min(400px,100%)}
+.photo{
+  flex:none;height:30%;display:grid;place-items:center;padding:20px;text-align:center;
+  font-size:12px;letter-spacing:.3em;color:#a08b6d;
+  background:linear-gradient(150deg,#f3e9d7,#e7d3b4);
+  background-size:cover;background-position:center;
+}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;gap:2cqw;padding:7cqw 7.5cqw 6.5cqw}
+.body>*{flex:none}
+.kicker{display:flex;align-items:center;gap:3.4cqw;font-size:3.1cqw;font-weight:600;letter-spacing:.34em;text-transform:uppercase;opacity:.62;line-height:1.4}
+.kicker::before{content:"";flex:none;width:9cqw;height:1px;background:var(--poster-accent)}
+.headline{font-family:var(--serif);font-size:8.4cqw;line-height:1.42;font-weight:600;letter-spacing:.04em;overflow-wrap:anywhere}
+.sub{font-size:3.9cqw;line-height:1.75;opacity:.76;letter-spacing:.03em}
+.meta{font-size:3.8cqw;font-weight:600;letter-spacing:.1em;line-height:1.6}
+.voice{border-left:1px solid var(--poster-accent);padding:.6cqw 0 .6cqw 4cqw;font-family:var(--serif);font-size:3.9cqw;line-height:1.8;opacity:.88}
+.price{font-family:var(--serif);font-size:7.4cqw;font-weight:600;line-height:1.15;letter-spacing:.02em}
+.old{text-decoration:line-through;color:var(--faint);font-size:3.9cqw;margin-right:2.5cqw}
+.cta{
+  margin-top:auto;min-height:12cqw;display:grid;place-items:center;padding:2.6cqw;
+  background:var(--poster-accent);color:#fff;text-align:center;border-radius:6px;
+  font-size:4.4cqw;font-weight:600;letter-spacing:.3em;text-indent:.3em;line-height:1.4;
+}
+.poster.square .photo{height:23%}
+.poster.square .body{gap:1.5cqw;padding:5.6cqw 6.5cqw 5cqw}
+.poster.square .headline{font-size:7.4cqw}
+.poster.square .sub{font-size:3.6cqw}
+.poster.square .meta{font-size:3.5cqw}
+.poster.square .voice{font-size:3.6cqw}
+.poster.square .price{font-size:6.6cqw}
+.poster.square .cta{min-height:10.5cqw;font-size:4.1cqw}
+.poster.story .photo{height:34%}
+/* 認知・CM風: 写真と一言で魅せる（値段・ボタンなし） */
+.poster[data-mode="brand"] .photo{height:48%}
+.poster[data-mode="brand"].square .photo{height:38%}
+.poster[data-mode="brand"].story .photo{height:52%}
+.poster[data-mode="brand"] .body{gap:3cqw;justify-content:center}
+.poster[data-mode="brand"] .headline{font-size:9.8cqw;line-height:1.5}
+.poster[data-mode="brand"].square .headline{font-size:8.6cqw}
+.poster[data-mode="brand"] .sub{font-size:4.3cqw;line-height:1.9}
+.poster[data-mode="brand"] .kicker{opacity:.85}
+.save-btn{
+  width:min(460px,100%);min-height:58px;border:0;border-radius:999px;background:var(--ink);color:#fff;
+  font-size:15px;font-weight:600;letter-spacing:.22em;text-indent:.22em;
+  box-shadow:0 18px 36px rgba(29,26,22,.18);transition:transform .12s,opacity .15s;
+}
+.save-btn:active{transform:scale(.98)}
+.save-btn:disabled{opacity:.55;cursor:wait}
+.save-note{font-size:12px;color:var(--faint);text-align:center;max-width:460px;line-height:1.8;letter-spacing:.03em}
+
+/* ===== psychology check ===== */
+.score-card{max-width:760px;margin:0 auto}
+.score-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.score-title{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.14em}
+.score-title .en{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.34em;color:var(--faint);font-weight:600;margin-bottom:8px;text-transform:uppercase}
+.score{font-family:var(--serif);font-size:64px;line-height:1;font-weight:600;color:var(--orange);white-space:nowrap}
+#checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+#checks li{padding:18px 2px;border-bottom:1px solid #f2ecdf;font-size:13.5px;line-height:1.85;color:#575046}
+#checks li b{color:var(--ink);letter-spacing:.06em}
+.score-card .hint{margin-top:20px}
+
+/* ===== smartphone: bottom tab bar ===== */
+@media(max-width:860px){
+  header{height:60px}
+  .shell{padding-top:60px}
+  nav.side{
+    top:auto;left:0;right:0;bottom:0;width:auto;height:calc(68px + env(safe-area-inset-bottom));
+    flex-direction:row;align-items:stretch;gap:0;padding:6px 10px calc(6px + env(safe-area-inset-bottom));
+    border-right:0;border-top:1px solid var(--line);
+    background:rgba(255,255,255,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  }
+  nav.side .nav-label,nav.side .nav-foot{display:none}
+  .app-tab{flex:1;flex-direction:column;gap:3px;min-height:54px;padding:7px 4px;font-size:11px;letter-spacing:.18em;text-indent:.18em;border-radius:16px}
+  .app-tab svg{width:23px;height:23px}
+  .app-tab.on{background:transparent;box-shadow:none;color:var(--orange)}
+  .app-tab.on svg{stroke:var(--orange)}
+  main{margin-left:0;padding:26px 18px calc(104px + env(safe-area-inset-bottom))}
+  .view-head{margin-bottom:22px}
+  .view-head h2{font-size:24px}
+  .create-grid>#stageSlotCreate:empty{display:none}
+.create-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  body[data-view="create"] .stage{display:none}
+  .card{padding:26px 22px;border-radius:18px}
+  h1{font-size:15.5px}
+  .brand .en{display:none}
+  .score-chip{padding:6px 13px}
+  #savePngMobile{padding:9px 14px;font-size:12px}
+  .poster{width:min(430px,100%)}
+  .poster.story{width:min(340px,100%)}
+  body[data-view="preview"] .poster.story{width:min(340px,100%)}
+  #checks{grid-template-columns:1fr}
+  .score{font-size:54px}
+}
+@media(max-width:480px){
+  .row-stack{grid-template-columns:1fr;gap:0}
+  .headline{font-size:8.8cqw}
+  .poster.square .headline{font-size:7.8cqw}
+  .score-chip .chip-label{display:none}
+}
+
+/* ===== auth / user ===== */
+#authScreen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:22px;background:var(--bg);overflow-y:auto}
+#authScreen[hidden]{display:none}
+.auth-card{width:min(430px,100%);background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:42px 38px 34px;box-shadow:var(--shadow)}
+.auth-card .en{font-size:9.5px;letter-spacing:.34em;color:var(--orange);font-weight:600;text-transform:uppercase;text-align:center}
+.auth-card h2{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.06em;text-align:center;margin:10px 0 6px;line-height:1.45}
+.auth-card h2 .dot{color:var(--orange)}
+.auth-card .lead{text-align:center;color:var(--muted);font-size:13px;margin:0 0 8px}
+.auth-switch{display:flex;gap:2px;padding:4px;background:#f1ebdf;border-radius:999px;margin:22px 0 4px}
+.auth-switch button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;font-size:13.5px;font-weight:500;letter-spacing:.1em;color:var(--muted)}
+.auth-switch button.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 4px 14px rgba(29,26,22,.1)}
+.auth-main{width:100%;min-height:56px;margin-top:28px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;letter-spacing:.2em;text-indent:.2em;transition:transform .12s}
+.auth-main:active{transform:scale(.98)}
+.auth-guest{width:100%;min-height:50px;margin-top:12px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:13.5px;font-weight:500;letter-spacing:.12em;color:var(--muted)}
+.auth-note{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.8;margin:20px 0 0}
+.auth-err{color:#c0392b;font-size:12.5px;font-weight:600;min-height:20px;margin-top:14px;text-align:center}
+.user-chip{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 14px;font-size:12.5px;color:var(--muted);letter-spacing:.05em;max-width:190px}
+.user-chip .u-name{color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-chip button{border:0;background:var(--bg);border-radius:999px;padding:6px 11px;font-size:11.5px;color:var(--muted);letter-spacing:.08em;flex:none}
+body[data-view="history"] .view-history,
+body[data-view="ai"] .view-ai{display:block}
+/* ===== history ===== */
+.history-wrap{max-width:760px;margin:0 auto}
+.history-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.pill-btn{min-height:50px;padding:12px 24px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;letter-spacing:.14em;transition:transform .12s}
+.pill-btn:active{transform:scale(.97)}
+.pill-btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.hist-list{display:grid;gap:14px}
+.hist-item{display:flex;align-items:center;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);text-align:left;width:100%;transition:transform .12s}
+.hist-item:active{transform:scale(.99)}
+.hist-thumb{flex:none;width:54px;height:68px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(150deg,#f3e9d7,#e7d3b4);background-size:cover;background-position:center;display:grid;place-items:center;font-size:9px;letter-spacing:.2em;color:#a08b6d}
+.hist-main{flex:1;min-width:0}
+.hist-title{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-meta{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.04em}
+.hist-del{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;font-size:12px;color:var(--muted);letter-spacing:.08em}
+.empty-note{background:var(--surface);border:1px dashed var(--line);border-radius:18px;padding:44px 28px;text-align:center;color:var(--muted);font-size:13.5px;line-height:2}
+/* ===== AI ===== */
+.ai-wrap{max-width:760px;margin:0 auto;display:grid;gap:20px}
+.ai-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px 32px;box-shadow:var(--shadow)}
+.ai-card h3{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:.1em;margin:0 0 6px}
+.ai-card .ai-sub{font-size:12.5px;color:var(--muted);margin:0 0 18px;line-height:1.8}
+.ai-idea{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fcfaf6;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:10px;transition:border-color .15s,transform .12s}
+.ai-idea:active{transform:scale(.99)}
+.ai-idea:hover{border-color:#cfc3ab}
+.ai-idea .tag{flex:none;font-size:10.5px;font-weight:600;letter-spacing:.16em;color:var(--orange);background:var(--orange-soft);border-radius:999px;padding:4px 10px}
+.ai-idea .txt{flex:1;font-size:15px;font-weight:600;letter-spacing:.03em;line-height:1.6}
+.ai-idea .use{flex:none;font-size:11.5px;color:var(--faint);letter-spacing:.08em}
+.ai-point{padding:14px 2px;border-bottom:1px solid #f2ecdf;font-size:13.5px;line-height:1.85;color:#575046}
+.ai-point:last-child{border-bottom:0}
+.ai-point b{color:var(--ink)}
+.ai-loading{display:none;align-items:center;gap:12px;color:var(--muted);font-size:13.5px;letter-spacing:.1em;padding:18px 2px}
+.ai-loading.show{display:flex}
+.ai-dot{width:9px;height:9px;border-radius:50%;background:var(--orange);animation:aiPulse 1s ease-in-out infinite}
+@keyframes aiPulse{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.ai-note{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.8}
+@media(max-width:860px){
+  .user-chip .u-name{display:none}
+  .user-chip{padding:6px}
+  .app-tab{font-size:10px;letter-spacing:.1em;text-indent:.1em}
+  .auth-card{padding:34px 26px 28px}
+  .ai-card{padding:24px 22px}
+  .hist-item{padding:16px}
+}
+
+
+/* ===== discover gallery (Pinterest風 masonry) ===== */
+body[data-view="discover"] .view-discover{display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap;max-width:1060px;margin:0 auto 22px}
+.chip{min-height:40px;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);transition:all .15s}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.masonry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;max-width:1120px;margin:0 auto}
+.pin{position:relative;margin:0;width:100%;min-width:0;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);padding:0;transition:transform .35s cubic-bezier(.22,.8,.32,1),box-shadow .35s ease;display:block;transform-origin:center center;will-change:transform}
+.pin:hover,.pin:focus-visible{transform:translateY(-3px) scale(1.03);box-shadow:0 36px 80px rgba(29,26,22,.16),0 6px 16px rgba(29,26,22,.07);z-index:2}
+.pin:active{transform:scale(1.015)}
+.pin-art{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff;overflow:hidden;transition:transform .5s cubic-bezier(.22,.8,.32,1);transform-origin:center center}
+.pin:hover .pin-art,.pin:focus-visible .pin-art{transform:scale(1.06)}
+.pin:active .pin-art{transform:scale(1.03)}
+@media(prefers-reduced-motion:reduce){.pin:hover,.pin:focus-visible,.pin:active,.pin:hover .pin-art,.pin:focus-visible .pin-art,.pin:active .pin-art{transform:none}}
+.pin-art::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.16);top:-28%;right:-22%}
+.pin-art::after{content:"";position:absolute;width:46%;aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);bottom:-18%;left:-12%}
+.pin-art .p-brand{position:relative;font-size:10px;letter-spacing:.3em;text-transform:uppercase;opacity:.9;font-weight:600}
+.pin-art .p-head{position:relative;font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.45;letter-spacing:.05em;margin-top:6px;text-shadow:0 1px 12px rgba(0,0,0,.18)}
+.pin-art .p-price{position:relative;font-family:var(--serif);font-size:17px;margin-top:8px}
+.pin-art .p-price s{opacity:.65;font-size:13px;margin-right:8px}
+.pin-body{display:block;position:relative;z-index:1;background:var(--surface);padding:16px 18px 18px;text-align:left}
+.pin-body .p-sub{display:block;font-size:12.5px;color:var(--muted);line-height:1.75}
+.pin-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pin-meta span{display:inline-flex;align-items:center;font-size:10.5px;font-weight:600;letter-spacing:.12em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;line-height:1.4;white-space:nowrap}
+.pin-points{display:block;margin-top:14px;padding-top:13px;border-top:1px solid var(--line-soft)}
+.pin-points .t-label{display:block;font-size:9.5px;font-weight:700;letter-spacing:.28em;color:var(--faint);margin-bottom:8px}
+.pin-tags{display:flex;gap:6px;flex-wrap:wrap}
+.pin-tags span{display:inline-flex;align-items:center;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--orange);background:var(--orange-soft);border-radius:999px;padding:5px 11px;line-height:1.45;white-space:nowrap}
+.pin-use{display:block;margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--ink)}
+
+.pin-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,.8,.32,1)}
+.pin:hover .pin-photo,.pin:focus-visible .pin-photo{transform:scale(1.08)}
+.pin-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.18),rgba(20,16,12,0) 38%,rgba(20,16,12,.55) 78%,rgba(20,16,12,.78))}
+.pin-art.has-photo::before,.pin-art.has-photo::after{display:none}
+.pin-art .p-head{font-size:22px;line-height:1.42;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.pin-art .p-sub2{position:relative;font-size:12px;line-height:1.7;opacity:.92;margin-top:6px;text-shadow:0 1px 10px rgba(0,0,0,.4);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pin-art .p-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.pin-art .p-price{margin-top:0}
+.pin-art.cm .p-head{font-size:26px;line-height:1.5}
+.pin-art.cm .p-sub2{font-size:12.5px}
+.pin-art .p-meta-line{position:relative;font-size:11px;letter-spacing:.14em;opacity:.85;margin-top:10px}
+.pin-art .p-cta{flex:none;background:var(--orange);color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;padding:9px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.pin-badge{position:absolute;top:14px;left:14px;z-index:3;background:rgba(255,255,255,.94);color:var(--ink);font-size:10.5px;font-weight:700;letter-spacing:.14em;padding:5px 12px;border-radius:999px}
+.pin.featured{border-color:rgba(232,93,12,.45)}
+.pin.featured .pin-art .p-head{font-size:24px}
+.pin-use{position:absolute;left:50%;bottom:122px;transform:translate(-50%,10px);z-index:4;background:var(--ink);color:#fff;font-size:13px;font-weight:700;letter-spacing:.1em;padding:12px 22px;border-radius:999px;box-shadow:0 16px 36px rgba(20,16,12,.35);opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.22,.8,.32,1);white-space:nowrap;margin:0}
+.pin:hover .pin-use,.pin:focus-visible .pin-use{opacity:1;transform:translate(-50%,0)}
+@media(hover:none){.pin-use{display:none}}
+@media(prefers-reduced-motion:reduce){.pin:hover .pin-photo,.pin:focus-visible .pin-photo{transform:none}.pin-use{transition:none}}
+@media(max-width:860px){.pin-art.cm .p-head{font-size:20px}.pin-art .p-head{font-size:18px}.pin.featured .pin-art .p-head{font-size:20px}.pin-art .p-cta{padding:7px 12px;font-size:11px}}
+.g1{background:linear-gradient(155deg,#e8b06a,#c96f2e 60%,#a8541f)}
+.g2{background:linear-gradient(155deg,#5d7a68,#33503f 65%,#22382c)}
+.g3{background:linear-gradient(155deg,#d9c7a7,#b08d57 60%,#8a6a3e)}
+.g4{background:linear-gradient(155deg,#7d8aa5,#46536e 65%,#2f3a52)}
+.g5{background:linear-gradient(155deg,#c98a8a,#9c5558 60%,#773c40)}
+.g6{background:linear-gradient(155deg,#8fae94,#55755c 60%,#3a5540)}
+.g7{background:linear-gradient(155deg,#e0d3b8,#bfa87c 55%,#97804f)}
+.g8{background:linear-gradient(155deg,#6b6f7e,#3c404e 65%,#262a35)}
+.g9{background:linear-gradient(155deg,#dca57e,#b4703f 60%,#8c5227)}
+.r-tall{aspect-ratio:3/3.3}.r-mid{aspect-ratio:3/2.9}.r-short{aspect-ratio:3/2.45}.r-sq{aspect-ratio:1/.92}
+/* history as pins */
+.hist-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.history-wrap{max-width:1060px}
+.hist-item{display:block;margin:0;min-width:0;padding:0;overflow:hidden;border-radius:20px;position:relative}
+.hist-thumb{width:100%;height:auto;aspect-ratio:3/3.4;border:0;border-radius:0;font-size:11px}
+.hist-thumb.sq{aspect-ratio:1/1}.hist-thumb.story{aspect-ratio:3/4.6}
+.hist-main{padding:16px 18px 18px;text-align:left}
+.hist-title{white-space:normal;line-height:1.55}
+.hist-main .hist-meta{margin-top:8px;padding-top:10px;border-top:1px solid var(--line-soft);line-height:1.7}
+.hist-del{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.92);backdrop-filter:blur(4px)}
+.empty-note{grid-column:1/-1}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;letter-spacing:.06em;padding:13px 24px;border-radius:999px;box-shadow:0 18px 40px rgba(29,26,22,.28);opacity:0;pointer-events:none;transition:all .25s;z-index:60;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:2.5px solid var(--orange);outline-offset:2px;border-radius:6px}
+@media(max-width:860px){
+  .masonry{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .hist-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pin{border-radius:16px}
+  .pin-art{padding:14px}.pin-art .p-head{font-size:17px}
+  .pin.featured .pin-art .p-head{font-size:18px}
+  .pin-art .p-sub2{display:none}
+  .pin-meta span{font-size:9.5px;padding:3px 9px}
+  .pin-tags span{font-size:9.5px;padding:4px 9px}
+  .pin-body{padding:13px 14px 15px}
+  .pin-points{margin-top:11px;padding-top:10px}
+  .hist-item{padding:0}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){.masonry,.hist-list{gap:9px}.pin-art{padding:11px}.pin-art .p-head{font-size:15.5px}.pin-art .p-cta{padding:6px 9px;font-size:10px}}
+
+.poster.font-gothic .headline,.poster.font-gothic .voice,.poster.font-gothic .price{font-family:var(--sans)}
+.poster.font-gothic .headline{font-weight:700;letter-spacing:.02em}
+.poster.font-round .headline,.poster.font-round .voice,.poster.font-round .price{font-family:"Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","Yu Gothic UI","Noto Sans JP",sans-serif}
+.poster.font-round .headline{font-weight:700}
+.poster .is-empty{display:none!important}
+.poster [contenteditable]{outline:none;border-radius:4px;transition:box-shadow .15s;cursor:text;min-height:1em}
+.poster [contenteditable]:hover{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--poster-accent) 55%,transparent)}
+.poster [contenteditable]:focus{box-shadow:0 0 0 2px var(--poster-accent)}
+.poster [contenteditable]:empty::before{content:attr(data-ph);opacity:.35}
+/* Canva風デザインツールバー */
+.design-tools{width:min(460px,100%);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);display:grid;gap:12px}
+body[data-view="preview"] .design-tools{width:min(520px,100%)}
+.dt-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dt-label{flex:none;width:64px;font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--muted)}
+.dt-btn{min-height:38px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:#fcfaf6;font-size:13px;font-weight:600;color:var(--muted);transition:all .15s}
+.dt-btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dt-btn.f-serif{font-family:var(--serif)} .dt-btn.f-round{font-family:"Hiragino Maru Gothic ProN",sans-serif}
+.swatch{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);padding:0;transition:transform .12s}
+.swatch:active{transform:scale(.92)}
+.swatch.on{box-shadow:0 0 0 2px var(--ink)}
+.dt-hint{font-size:11.5px;color:var(--faint);line-height:1.7}
+/* Pinterest連携パネル */
+.pin-panel{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:#fcfaf6;padding:18px}
+.pin-panel h3{font-size:14px;font-weight:700;letter-spacing:.08em;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.pin-panel h3 .p-mark{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e60023;color:#fff;font-family:var(--serif);font-size:14px;font-weight:700}
+.pin-panel p{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 12px}
+.pin-row{display:flex;gap:8px;margin-top:10px}
+.pin-row input{flex:1;min-width:0;min-height:48px}
+.pin-row button{flex:none;min-height:48px;padding:10px 18px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;letter-spacing:.06em}
+.pin-row button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.pin-err{font-size:12.5px;color:#c0392b;font-weight:600;line-height:1.8;margin-top:10px}
+.pin-err:empty{display:none}
+.pin-rights{font-size:11.5px;color:#8a5a12;background:#fdf6e3;border:1px solid #f0e0b6;border-radius:12px;padding:10px 13px;line-height:1.8;margin-top:14px}
+.gallery-search{max-width:1060px;margin:0 auto 14px}
+
+/* ===== onboarding ===== */
+#onboard{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(29,26,22,.45);backdrop-filter:blur(8px)}
+#onboard[hidden]{display:none}
+.ob-card{width:min(440px,100%);background:var(--surface);border-radius:24px;padding:38px 34px 30px;box-shadow:0 40px 90px rgba(29,26,22,.3);text-align:center;animation:viewIn .4s cubic-bezier(.22,.8,.32,1) both}
+.ob-step-num{font-size:10px;letter-spacing:.36em;color:var(--orange);font-weight:700;text-transform:uppercase}
+.ob-art{font-family:var(--serif);font-size:44px;line-height:1;margin:22px 0 6px;color:var(--ink)}
+.ob-art .dot{color:var(--orange)}
+.ob-card h3{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.08em;margin:10px 0 10px}
+.ob-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.9;letter-spacing:.03em;min-height:76px}
+.ob-dots{display:flex;gap:8px;justify-content:center;margin:20px 0 24px}
+.ob-dots span{width:7px;height:7px;border-radius:50%;background:var(--line);transition:all .2s}
+.ob-dots span.on{background:var(--orange);width:22px;border-radius:99px}
+.ob-actions{display:flex;gap:10px}
+.ob-next{flex:1;min-height:54px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;letter-spacing:.18em;text-indent:.18em}
+.ob-skip{min-height:54px;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.1em}
+/* photo adjust */
+.dt-range{flex:1;min-width:120px;min-height:38px;padding:0;accent-color:var(--orange);background:transparent;border:0}
+.dt-val{flex:none;width:44px;text-align:right;font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+/* industry chips */
+.chips.ind{margin-top:-8px}
+.chips.ind .chip{min-height:36px;padding:6px 14px;font-size:12px}
+.chip-label{flex:none;align-self:center;font-size:10px;font-weight:700;letter-spacing:.28em;color:var(--faint);text-transform:uppercase;margin-right:2px}
+/* polish */
+.pin-body .p-sub{display:block}
+@media(max-width:860px){
+  .app-tab span{white-space:nowrap}
+  .chips{gap:6px}
+  .ob-card{padding:32px 24px 24px}
+}
+@media(max-width:400px){
+  .app-tab{font-size:9.5px;letter-spacing:.04em;text-indent:0;padding:7px 2px}
+  .app-tab svg{width:20px;height:20px}
+  header h1{font-size:15px}
+  .score-chip .chip-label{display:none}
+  #savePngMobile{padding:9px 12px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div id="authScreen" hidden>
+<div class="auth-card">
+<div class="en">Psychology Ad Studio</div>
+<h2>効く広告、はめ込むだけ<span class="dot">。</span></h2>
+<p class="lead">心理学と行動経済学の型に、はめ込むだけ。</p>
+<div class="auth-switch">
+<button id="authTabRegister" class="on" type="button">アカウント作成</button>
+<button id="authTabLogin" type="button">ログイン</button>
+</div>
+<div id="authNameRow"><label for="authName">名前</label><input id="authName" autocomplete="name" placeholder="例：栄基"></div>
+<label for="authEmail">メールアドレス</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+<label for="authPass">パスワード</label><input id="authPass" type="password" autocomplete="current-password" placeholder="4文字以上">
+<div class="auth-err" id="authErr" role="alert" aria-live="polite"></div>
+<button class="auth-main" id="authSubmit" type="button">アカウントを作成して始める</button>
+<button class="auth-guest" id="authGuest" type="button">ゲストで使う</button>
+<p class="auth-note">試作品：アカウント情報はこの端末の中だけに保存されます。<br>本番では安全なサーバーで管理します。<br><a href="terms.html">利用規約</a>　<a href="privacy.html">プライバシーポリシー</a></p>
+</div>
+</div>
+<header>
+<div class="brand"><span class="en">Psychology Ad Studio</span><h1>効く広告、はめ込むだけ<span class="dot">。</span></h1></div>
+<div class="appbar-actions"><div class="user-chip" id="userChip" hidden><span class="u-name" id="userName"></span><button id="logoutBtn" type="button">ログアウト</button></div>
+<button class="score-chip" id="toCheck" type="button"><span class="chip-label">心理学チェック</span><span class="b-score" id="bScore"></span></button>
+<button id="savePngMobile" type="button">PNG保存</button>
+</div>
+</header>
+<div class="shell">
+<nav class="side" aria-label="アプリの画面">
+<div class="nav-label">Menu</div>
+<button class="app-tab" data-view="discover" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="11" rx="2"/><rect x="13" y="3" width="8" height="7" rx="2"/><rect x="13" y="12" width="8" height="9" rx="2"/><rect x="3" y="16" width="8" height="5" rx="2"/></svg><span>見つける</span></button>
+<button class="app-tab" data-view="create" type="button"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>作る</span></button>
+<button class="app-tab" data-view="preview" type="button"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="9" r="2.4"/><path d="M5 17l4.5-3.5L13 16l2.5-2L19 16.5"/></svg><span>プレビュー</span></button>
+<button class="app-tab" data-view="check" type="button"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span>チェック</span></button>
+<button class="app-tab" data-view="history" type="button"><svg viewBox="0 0 24 24"><path d="M4 5a8 8 0 1 1-1 6"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg><span>履歴</span></button>
+<button class="app-tab" data-view="ai" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9Z"/></svg><span>AI</span></button>
+<div class="nav-foot">心理学と行動経済学の型に、<br>はめ込むだけで効く広告を。<br><a href="terms.html">利用規約</a>　<a href="privacy.html">プライバシー</a></div>
+</nav>
+<main>
+<section class="view view-discover">
+<div class="view-head"><div class="en">Templates</div><h2>効く型から、はじめよう。</h2><p>写真入りの完成形から選ぶだけ。気に入った広告をタップすれば、写真もデザインもそのまま「作る」に読み込まれます。あとは自分の言葉と写真にはめ替えるだけ。</p></div>
+<div class="gallery-search"><label for="gallerySearch" style="margin-top:0">テンプレートを探す</label><input id="gallerySearch" type="search" placeholder="例：カフェ、ジム、イベント、パン…"></div>
+<div class="chips" role="group" aria-label="作例の絞り込み">
+<button class="chip on" data-filter="all" type="button">すべて</button>
+<button class="chip" data-filter="event" type="button">イベント告知</button>
+<button class="chip" data-filter="product" type="button">商品販売</button>
+<button class="chip" data-filter="member" type="button">メンバー募集</button>
+<button class="chip" data-filter="brand" type="button">認知・CM風</button>
+</div>
+<div class="chips ind" id="industryChips" role="group" aria-label="業種の絞り込み"></div>
+<div class="masonry" id="galleryGrid"></div>
+<p class="hint" style="text-align:center;margin-top:8px">先頭の2件はこのアプリ自体の宣伝です。その他の作例はすべて架空のお店・団体です。値段なしの「認知・CM風」もあります。声・価格・締切は、自分の本当のものに置き換えてください。<br>作例写真: Unsplash（商用利用可のフリー素材）</p>
+</section>
+<section class="view view-create">
+<div class="view-head"><div class="en">Create</div><h2>広告を作る</h2><p>項目をはめ込むだけ。型が、効く形に整えます。</p></div>
+<div class="create-grid">
+<section class="card form">
+<div class="tabs">
+<button data-t="event" class="on">イベント告知</button><button data-t="product">商品販売</button><button data-t="member">メンバー募集</button><button data-t="brand">認知・CM風</button>
+</div>
+<div class="purpose-hint" id="purposeHint"></div>
+<label for="headline">見出し（15文字まで）</label><input id="headline" value="朝カフェ、はじめます"><div class="hint" id="count"></div>
+<div class="type-hint" id="typeHint"><span><b>数字</b>「3日で〜」</span><span><b>ベネフィット</b>「〜できる」</span><span><b>期限</b>「今月まで」</span><span><b>問いかけ</b>「〜してない？」</span></div>
+<label for="sub">サブコピー</label><textarea id="sub" rows="2">焼きたてパンとコーヒーで、いい朝を。</textarea>
+<label for="photo">写真</label><input id="photo" type="file" accept="image/*">
+<div class="pin-panel" aria-label="Pinterest連携">
+<h3><span class="p-mark" aria-hidden="true">P</span>Pinterestから探す・取り込む</h3>
+<p>参考にしたい雰囲気をPinterestで探したり、画像のURLを貼って写真として取り込めます（試作品版）。</p>
+<div class="pin-row"><input id="pinKeyword" type="search" placeholder="キーワード 例：カフェ ポスター" aria-label="Pinterest検索キーワード"><button id="pinSearchBtn" class="ghost" type="button">Pinterestで探す</button></div>
+<div class="pin-row"><input id="pinUrl" type="url" inputmode="url" placeholder="画像URLを貼る（i.pinimg.com など）" aria-label="取り込む画像URL"><button id="pinImportBtn" type="button">取り込む</button></div>
+<div class="pin-err" id="pinErr" role="alert" aria-live="polite"></div>
+<div class="pin-rights">権利の注意：Pinterestの画像は他人の作品です。商用利用は、権利者の許可があるものだけにしてください。参考・インスピレーションとしての利用を推奨します。</div>
+</div>
+<div class="row row-stack"><div><label for="meta">日時・場所</label><input id="meta" value="1/12（月）8:00〜 橋本駅前"></div>
+<div><label for="brand">店名・ブランド名</label><input id="brand" value="CAFE TSUMUGI"></div></div>
+<label class="check-row" for="noPrice"><input id="noPrice" type="checkbox" checked>値段を入れない<span class="sub-note">認知・CM風／値段なしの告知はこちら</span></label>
+<div class="row"><div><label for="price">価格（円・空欄なら出ません）</label><input id="price" type="number" value="" disabled></div>
+<div><label for="old">通常価格（円）</label><input id="old" type="number" value="" disabled></div></div>
+<label for="voice">お客さんの声（本物だけ・空欄なら出ません）</label><textarea id="voice" rows="2">「朝から元気が出ました」参加者12名</textarea>
+<label for="limit">締切・残り（本当のことだけ・空欄なら出ません）</label><input id="limit" value="申込は1/10まで・残り5席">
+<label for="cta">ボタンの言葉（空欄ならボタンなし）</label><input id="cta" value="申し込む">
+</section>
+<div id="stageSlotCreate"></div>
+</div>
+</section>
+<section class="view view-preview">
+<div class="view-head"><div class="en">Preview</div><h2>仕上がりを見る</h2><p>サイズを選んで、PNGで保存。そのまま投稿・印刷に使えます。</p></div>
+<div id="stageSlotPreview"></div>
+</section>
+<section class="stage" id="stageEl">
+<div class="design-tools" aria-label="デザインツール">
+<div class="dt-row"><span class="dt-label">フォント</span>
+<button class="dt-btn f-serif on" data-font="serif" type="button">明朝</button>
+<button class="dt-btn" data-font="gothic" type="button">ゴシック</button>
+<button class="dt-btn f-round" data-font="round" type="button">丸ゴシック</button></div>
+<div class="dt-row"><span class="dt-label">目立つ色</span><span id="accentSwatches" style="display:contents"></span></div>
+<div class="dt-row"><span class="dt-label">背景</span><span id="bgSwatches" style="display:contents"></span></div>
+<div class="dt-row"><span class="dt-label">写真の位置</span>
+<button class="dt-btn" data-photo-pos="top" type="button">上</button>
+<button class="dt-btn on" data-photo-pos="center" type="button">中央</button>
+<button class="dt-btn" data-photo-pos="bottom" type="button">下</button></div>
+<div class="dt-row"><span class="dt-label">写真の明るさ</span>
+<input class="dt-range" id="photoBright" type="range" min="70" max="130" step="1" value="100" aria-label="写真の明るさ">
+<span class="dt-val" id="photoBrightVal">100%</span></div>
+<div class="dt-hint">ポスターの文字は直接タップして編集できます。目立つ色はボタンと細線だけ——心理学の型は崩れません。空欄の項目はポスターに出ません。写真の位置・明るさはPNG保存にも反映されます。</div>
+</div>
+<div class="sizes"><button data-s="" class="on">縦ポスター</button><button data-s="square">Instagram正方形</button><button data-s="story">ストーリーズ</button></div>
+<div class="poster" id="poster">
+<div class="photo" id="photoBox">写真がここに入ります</div>
+<div class="body">
+<div class="kicker" id="pBrand" contenteditable="true" data-ph="店名" aria-label="店名（直接編集）"></div><div class="headline" id="pHead" contenteditable="true" data-ph="見出し" aria-label="見出し（直接編集）"></div><div class="sub" id="pSub" contenteditable="true" data-ph="サブコピー" aria-label="サブコピー（直接編集）"></div>
+<div class="meta" id="pMeta" contenteditable="true" data-ph="日時・場所" aria-label="日時・場所（直接編集）"></div><div class="voice" id="pVoice" contenteditable="true" data-ph="お客さんの声" aria-label="お客さんの声（直接編集）"></div>
+<div id="pPriceWrap"><span class="old" id="pOld"></span><span class="price" id="pPrice"></span></div>
+<div class="meta" id="pLimit" contenteditable="true" data-ph="締切・残り" aria-label="締切・残り（直接編集）"></div><div class="cta" id="pCta" contenteditable="true" data-ph="ボタン" aria-label="ボタンの言葉（直接編集）"></div>
+</div></div>
+<button class="save-btn" id="savePng" type="button">PNG画像で保存する</button>
+<div class="save-note" id="saveNote">選んだサイズで保存されます（縦1080×1440／正方形1080×1080／ストーリーズ1080×1920）。保存した画像はそのまま投稿・印刷に使えます。</div>
+</section>
+<section class="view view-check">
+<div class="view-head"><div class="en">Psychology Check</div><h2>効く理由を、確かめる</h2><p>8つの心理学の型で点検します。直し方も一緒に表示されます。</p></div>
+<section class="card score-card"><div class="score-head"><div class="score-title"><span class="en">Score</span>心理学チェック</div><div class="score" id="score" aria-live="polite" aria-label="心理学チェックの点数"></div></div><ul id="checks"></ul>
+<p class="hint">声・価格・締切は、本当のことだけを入れてください。</p></section>
+</section>
+
+<section class="view view-history">
+<div class="view-head"><div class="en">History</div><h2>作った広告の履歴</h2><p>保存した広告はここに残ります。タップすると、続きから編集できます。</p></div>
+<div class="history-wrap">
+<div class="history-actions"><button class="pill-btn" id="histSaveNow" type="button">今の広告を履歴に保存</button></div>
+<div class="hist-list" id="histList"></div>
+<p class="hint" style="margin-top:18px">試作品：履歴はこの端末の中だけに保存されます。PNG保存したときも自動で残ります。</p>
+</div>
+</section>
+<section class="view view-ai">
+<div class="view-head"><div class="en">AI Assistant</div><h2>AIに、案を出してもらう</h2><p>今の入力内容から、見出し案・サブコピー案・改善提案を作ります。案をタップすると反映されます。</p></div>
+<div class="ai-wrap">
+<div class="ai-card">
+<h3>見出し・サブコピーの案</h3>
+<p class="ai-sub">数字・ベネフィット・期限・問いかけ。認知・CM風なら、印象に残る一言を中心に案を出します。</p>
+<button class="pill-btn" id="aiGenerate" type="button">AIに案を出してもらう</button>
+<div class="ai-loading" id="aiLoading" role="status" aria-live="polite"><span class="ai-dot"></span>AIが考えています…</div>
+<div id="aiIdeas"><div class="empty-note" style="padding:28px">まだ案がありません。<br>「AIに案を出してもらう」を押すと、ここに案が並びます。</div></div>
+</div>
+<div class="ai-card">
+<h3>心理学チェックからの改善提案</h3>
+<p class="ai-sub">今の広告で、直すと効きそうなところです。</p>
+<div id="aiPoints"></div>
+</div>
+<p class="ai-note" id="aiNote">AIが案を作ります。つながらないときは、端末の中の型で案を作ります。<br>声・価格・締切は、本当のことだけを入れてください。</p>
+</div>
+</section>
+</main>
+</div>
+<div id="onboard" hidden role="dialog" aria-modal="true" aria-labelledby="obTitle">
+<div class="ob-card">
+<div class="ob-step-num" id="obNum">Step 1 / 3</div>
+<div class="ob-art" id="obArt">選<span class="dot">。</span></div>
+<h3 id="obTitle"></h3>
+<p id="obText"></p>
+<div class="ob-dots" id="obDots"><span class="on"></span><span></span><span></span></div>
+<div class="ob-actions"><button class="ob-skip" id="obSkip" type="button">スキップ</button><button class="ob-next" id="obNext" type="button">次へ</button></div>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id);
+const examples={
+event:{headline:"朝カフェ、はじめます",sub:"焼きたてパンとコーヒーで、いい朝を。",meta:"1/12（月）8:00〜 橋本駅前",price:"",old:"",voice:"「朝から元気が出ました」参加者12名",limit:"申込は1/10まで・残り5席",cta:"申し込む"},
+product:{headline:"積み上げる一杯",sub:"毎日のトレーニング後に。たんぱく質20g。",meta:"全国配送・送料無料",price:2980,old:3980,voice:"「続けやすい味でした」購入者128名",limit:"今月末までこの価格",cta:"今すぐ買う"},
+member:{headline:"一緒に走ろう",sub:"初心者歓迎。週1回、無理なく続けるラン会。",meta:"毎週土曜 7:00 高尾山口駅",price:"",old:"",voice:"「1人じゃ続かなかった」メンバー18名",limit:"今月の募集はあと3名",cta:"参加してみる"},
+brand:{headline:"朝は、ここから。",sub:"焼きたてパンとコーヒーの香りで、一日が始まる。",meta:"",price:"",old:"",voice:"",limit:"",cta:""}};
+const PURPOSE_HINT={
+event:"<b>イベント告知</b>：日時・場所を伝える型。参加費がなければ、値段は空欄でOKです。",
+product:"<b>商品販売</b>：価格とボタンで、購入につなげる型です。",
+member:"<b>メンバー募集</b>：仲間を募る型。会費がなければ、値段は空欄でOKです。",
+brand:"<b>認知・CM風</b>：テレビCMのように、目に入って覚えてもらう型。値段もボタンもなしで、写真と印象的な一言と店名で魅せます。"};
+const TYPE_HINT={
+brand:'<span><b>印象的な一言</b>「朝は、ここから。」</span><span><b>季節</b>「春が、来た。」</span><span><b>世界観</b>「香りで、覚えてほしい」</span><span><b>店名で締める</b>繰り返しで覚えてもらう</span>'};
+const TYPE_HINT_DEFAULT='<span><b>数字</b>「3日で〜」</span><span><b>ベネフィット</b>「〜できる」</span><span><b>期限</b>「今月まで」</span><span><b>問いかけ</b>「〜してない？」</span>';
+function purposeType(){const b=document.querySelector(".tabs button.on");return b?b.dataset.t:"event"}
+function syncNoPrice(){
+ const no=$("noPrice"),empty=String($("price").value).trim()===""&&String($("old").value).trim()==="";
+ no.checked=empty;$("price").disabled=empty;$("old").disabled=empty;
+}
+window.__syncNoPrice=syncNoPrice;
+function yen(n){return n>0?"¥"+Number(n).toLocaleString():""}
+function render(){
+ const h=$("headline").value;
+ $("count").textContent=h.length+" / 15文字"+(h.length>15?"　長すぎます。短くしましょう。":"");
+ $("count").className="hint"+(h.length>15?" warn":"");
+ const setT=(id,val)=>{const el=$(id);if(document.activeElement!==el&&el.textContent!==val)el.textContent=val};
+ setT("pBrand",$("brand").value);setT("pHead",h);setT("pSub",$("sub").value);
+ setT("pMeta",$("meta").value);setT("pVoice",$("voice").value);
+ const priceN=Number($("price").value),oldN=Number($("old").value);
+ $("pPrice").textContent=yen(priceN);$("pOld").textContent=(priceN>0&&oldN>priceN)?yen(oldN):"";
+ setT("pLimit",$("limit").value);setT("pCta",$("cta").value);
+ const type=purposeType(),isBrand=type==="brand";
+ $("poster").dataset.mode=isBrand?"brand":"";
+ // 空欄の項目はポスターに出さない（値段なし・ボタンなしの認知目的に対応）
+ const hide=(id,empty)=>$(id).classList.toggle("is-empty",empty);
+ hide("pBrand",!$("brand").value.trim());hide("pHead",!h.trim());hide("pSub",!$("sub").value.trim());
+ hide("pMeta",!$("meta").value.trim());hide("pVoice",!$("voice").value.trim());
+ hide("pPriceWrap",!(priceN>0));hide("pLimit",!$("limit").value.trim());hide("pCta",!$("cta").value.trim());
+ $("purposeHint").innerHTML=PURPOSE_HINT[type]||"";
+ const th=$("typeHint"),want=isBrand?"brand":"default";
+ if(th.dataset.mode!==want){th.dataset.mode=want;th.innerHTML=TYPE_HINT[want]||TYPE_HINT_DEFAULT}
+ const voice=$("voice").value.trim(),brand=$("brand").value.trim(),limit=$("limit").value.trim(),cta=$("cta").value.trim();
+ const price=Number($("price").value),old=Number($("old").value),hasPhoto=!!$("photoBox").dataset.img;
+ const sub=$("sub").value.trim();
+ const checks=[
+ ["処理の流暢性",h.length>0&&h.length<=15,
+  h.length===0?(isBrand?"印象に残る一言を入れましょう。短いほど覚えられます":"見出しを入れましょう。何の広告か一言で。読みやすいものほど好まれます"):
+  h.length>15?`あと${h.length-15}文字削ると15文字以内に。短いほど3秒で伝わります`:
+  isBrand?"短い一言で印象に残ります。読みやすいものほど好まれます":"15文字以内で3秒で伝わります。読みやすいものほど好まれます"],
+ ["フォン・レストルフ効果",true,cta.length>0?"目立つ色はボタンの1か所だけ。1つだけ目立つと覚えられます":"目立つ色は細線だけ。写真と一言に視線が集まり、覚えられます"],
+ ["視線誘導",hasPhoto,hasPhoto?"写真に視線が集まります。人の顔や商品が大きいとさらに効きます":"写真を1枚入れましょう。人の目や商品が大きく写るものだと視線が集まります"],
+ isBrand?
+ ["世界観の一言",sub.length>=8,
+  sub.length>=8?"世界観が伝わる一言があります。雰囲気ごと覚えてもらえます":
+  "サブコピーに世界観の一言を。どんな店か、雰囲気で伝わる文にしましょう"]:
+ ["社会的証明",voice.length>0,
+  voice.length===0?"本物のお客さんの声を1つ入れましょう。「感想」＋誰の声か（例：参加者12名）。みんなが選んでいると安心されます":
+  voice.length<8?"声にもう少し具体性を。「どう良かったか」と誰の声かを足しましょう":
+  "お客さんの声があります。みんなが選んでいると安心されます"],
+ ["単純接触効果",brand.length>0,brand.length===0?"店名・ロゴを入れましょう。毎回同じ位置で見せると、繰り返しで好きになってもらえます":isBrand?"店名があります。CMのように繰り返し見せるほど、覚えてもらえます":"店名があります。毎回同じ位置・同じ色で出すと覚えてもらえます"],
+ isBrand?
+ ["アンカリング",!(price>0),
+  price>0?"認知目的なら値段は外しましょう。売るより、覚えてもらう型です。「値段を入れない」にチェックを":
+  "値段なしでOK。売るより覚えてもらう、CMのような型です"]:
+ ["アンカリング",type!=="product"&&!(price>0)||old>price&&price>0,
+  old>price&&price>0?"通常価格と並んでいて、安さが伝わります。人は最初の数字と比べて判断します":
+  price>0?"通常価格があれば並べて書きましょう。最初の数字と比べて安く感じます。なければ空でOK（嘘の定価はNG）":
+  type==="product"?"価格を入れましょう。買うかどうかは、値段が見えて初めて判断できます":
+  "値段なしの告知でOKです。参加費・会費があるときだけ入れましょう"],
+ isBrand?
+ ["損失回避と希少性",limit.length===0,
+  limit.length===0?"締切なしでOK。急かさない方が、CMらしく印象に残ります":
+  "認知目的なら締切は外しましょう。急かすより、雰囲気で覚えてもらう型です"]:
+ ["損失回避と希少性",limit.length>0,limit.length===0?"本当の締切・残りがあれば書きましょう。なければ空でOKです（作らないこと）。人は逃すのが嫌いです":"締切・残りがあります。「逃したくない」気持ちが行動を後押しします"],
+ isBrand?
+ ["選びやすさ",cta.length===0,
+  cta.length===0?"ボタンなしでOK。最後は店名で締めると、名前が残ります":
+  "認知目的ならボタンは外すか、柔らかい一言だけに。押させるより、覚えてもらう型です"]:
+ ["選びやすさ",cta.length>0,
+  cta.length===0?"ボタンの言葉を1つ決めましょう（例：申し込む／今すぐ買う）。次にやることが1つだと迷いません":
+  cta.length>10?"ボタンは短い動詞にしましょう（例：申し込む）。次にやることが1つだと迷いません":
+  "ボタンが1つで迷いません。次にやることがはっきりしています"]];
+ const ok=checks.filter(c=>c[1]).length;
+ $("score").textContent=Math.round(ok/checks.length*100)+"点";
+ $("checks").innerHTML=checks.map(c=>`<li>${c[1]?"○":"△"} <b>${c[0]}</b>：${c[2]}</li>`).join("");
+}
+document.querySelectorAll("input,textarea").forEach(e=>e.addEventListener("input",render));
+let photoDataUrl="",photoImg=null;
+$("photo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>{photoDataUrl=r.result;photoImg=new Image();photoImg.src=photoDataUrl;
+  $("photoBox").style.backgroundImage=`url(${r.result})`;$("photoBox").textContent="";$("photoBox").dataset.img=1;render()};r.readAsDataURL(f)});
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ Object.entries(examples[b.dataset.t]).forEach(([k,v])=>$(k).value=v);syncNoPrice();render()});
+$("noPrice").addEventListener("change",e=>{
+ if(e.target.checked){$("price").value="";$("old").value=""}
+ $("price").disabled=e.target.checked;$("old").disabled=e.target.checked;render();
+ if(!e.target.checked)$("price").focus();
+});
+const fontCls=()=>window.__design&&window.__design.font!=="serif"?" font-"+window.__design.font:"";
+document.querySelectorAll(".sizes button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".sizes button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("poster").className="poster "+b.dataset.s+fontCls()});
+/* ---------- PNG保存（canvas直接描画・外部ライブラリなし） ---------- */
+const SERIF='"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif';
+const FONT='-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif';
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function wrap(ctx,text,maxW){
+ const lines=[];
+ for(const para of String(text).split("\n")){
+  if(!para){lines.push("");continue}
+  let line="";
+  for(const ch of para){
+   if(line&&ctx.measureText(line+ch).width>maxW){lines.push(line);line=ch}else line+=ch;
+  }
+  lines.push(line);
+ }
+ return lines;
+}
+async function savePng(){
+ const btns=[$("savePng"),$("savePngMobile")];
+ btns.forEach(b=>{b.disabled=true});
+ const orig=btns[0].textContent;btns[0].textContent="画像を作っています…";
+ try{
+  const cls=$("poster").className;
+  const W=1080,H=cls.includes("story")?1920:cls.includes("square")?1080:1440;
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  const ctx=cv.getContext("2d");
+  const D=window.__design||{};
+  const ink=D.ink||"#1d1a16",orange=D.accent||"#e85d0c",cream=D.bg==="#1d1a16"?"rgba(255,255,255,.09)":"#faf8f4";
+  const HEAD_FONT=D.font==="gothic"?FONT:D.font==="round"?'"Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif':SERIF;
+  const isBrand=purposeType()==="brand";
+  const pad=80,maxW=W-pad*2,radius=24;
+  const photoH=Math.round(H*(isBrand?(cls.includes("story")?0.52:cls.includes("square")?0.38:0.48):0.30));
+  // 本体（角丸・白地・枠）
+  rr(ctx,4,4,W-8,H-8,radius);ctx.fillStyle=D.bg||"#fff";ctx.fill();
+  ctx.save();rr(ctx,4,4,W-8,H-8,radius);ctx.clip();
+  // 写真エリア
+  let drawn=false;
+  if(photoDataUrl){
+   if(!photoImg||!photoImg.complete||!photoImg.naturalWidth){
+    photoImg=new Image();photoImg.crossOrigin="anonymous";photoImg.src=photoDataUrl;
+    await photoImg.decode().catch(()=>new Promise(res=>{photoImg.onload=res;photoImg.onerror=res}));
+   }
+   if(photoImg.naturalWidth){
+    const s=Math.max(W/photoImg.naturalWidth,photoH/photoImg.naturalHeight);
+    const dw=photoImg.naturalWidth*s,dh=photoImg.naturalHeight*s;
+    const adj=window.__photoAdj||{pos:"center",bright:100};
+    const dy=adj.pos==="top"?0:adj.pos==="bottom"?photoH-dh:(photoH-dh)/2;
+    try{ctx.filter=`brightness(${adj.bright}%)`}catch(e){}
+    ctx.drawImage(photoImg,(W-dw)/2,dy,dw,dh);
+    try{ctx.filter="none"}catch(e){}
+    drawn=true;
+   }
+  }
+  if(!drawn){
+   const g=ctx.createLinearGradient(0,0,W,photoH);g.addColorStop(0,"#f3e9d7");g.addColorStop(1,"#e7d3b4");
+   ctx.fillStyle=g;ctx.fillRect(0,0,W,photoH);
+   ctx.fillStyle="rgba(255,255,255,.55)";
+   for(let x=20;x<W;x+=42)for(let y=20;y<photoH;y+=42){ctx.beginPath();ctx.arc(x,y,3.5,0,7);ctx.fill()}
+   ctx.fillStyle="#a08b6d";ctx.font=`500 36px ${FONT}`;ctx.textAlign="center";ctx.textBaseline="middle";
+   ctx.fillText("写真がここに入ります",W/2,photoH/2);
+  }
+  ctx.textAlign="left";ctx.textBaseline="alphabetic";
+  // 本文ブロックを組み立て、入りきらなければ全体を少し縮める
+  const v=id=>$(id).value.trim();
+  const price=Number($("price").value),old=Number($("old").value);
+  const hasCta=v("cta").length>0;const ctaH=hasCta?150:0,ctaY=H-pad-ctaH;
+  let scale=1,blocks=null;
+  for(let attempt=0;attempt<8;attempt++){
+   const F=(w,s)=>`${w} ${Math.round(s*scale)}px ${FONT}`;
+   blocks=[];let total=0;
+   const add=(h,draw)=>{blocks.push({h,draw});total+=h};
+   if(v("brand")){ctx.font=F(900,41);const t=v("brand").toUpperCase();
+    add(58*scale,()=>{ctx.fillStyle=orange;rr(ctx,pad,0,62,12,6);ctx.fill();
+     ctx.fillStyle=ink;ctx.font=F(900,41);try{ctx.letterSpacing="6px"}catch(e){}
+     ctx.fillText(t,pad+84,42*scale);try{ctx.letterSpacing="0px"}catch(e){}})}
+   if(v("headline")){ctx.font=`600 ${Math.round((isBrand?118:104)*scale)}px ${HEAD_FONT}`;const ls=wrap(ctx,v("headline"),maxW);
+    add(ls.length*146*scale,()=>{ctx.fillStyle=ink;ctx.font=`600 ${Math.round((isBrand?118:104)*scale)}px ${HEAD_FONT}`;
+     ls.forEach((l,i)=>ctx.fillText(l,pad,(i+1)*122*scale+i*24*scale))})}
+   if(v("sub")){ctx.font=F(400,48);const ls=wrap(ctx,v("sub"),maxW);
+    add(ls.length*74*scale,()=>{ctx.fillStyle=ink;ctx.font=F(400,48);
+     ls.forEach((l,i)=>ctx.fillText(l,pad,(i+1)*58*scale+i*16*scale))})}
+   if(v("meta")){ctx.font=F(800,46);const ls=wrap(ctx,v("meta"),maxW);
+    add(ls.length*66*scale,()=>{ctx.fillStyle=ink;ctx.font=F(800,46);
+     ls.forEach((l,i)=>ctx.fillText(l,pad,(i+1)*54*scale+i*12*scale))})}
+   if(v("voice")){ctx.font=F(400,44);const ls=wrap(ctx,v("voice"),maxW-88);
+    const bh=ls.length*68*scale+56*scale;
+    add(bh,()=>{ctx.fillStyle=cream;rr(ctx,pad,0,maxW,bh,32);ctx.fill();
+     ctx.strokeStyle=D.bg==="#1d1a16"?"rgba(255,255,255,.25)":"#eadfc9";ctx.lineWidth=3;ctx.stroke();
+     ctx.fillStyle=ink;ctx.font=F(400,44);
+     ls.forEach((l,i)=>ctx.fillText(l,pad+44,28*scale+(i+1)*52*scale+i*16*scale))})}
+   if(price>0){add(104*scale,()=>{let x=pad;ctx.textBaseline="alphabetic";
+     if(old>price){ctx.font=F(700,50);ctx.fillStyle="#9a9184";const t=yen(old);
+      ctx.fillText(t,x,86*scale);const w=ctx.measureText(t).width;
+      ctx.strokeStyle="#9a9184";ctx.lineWidth=4;ctx.beginPath();
+      ctx.moveTo(x,70*scale);ctx.lineTo(x+w,70*scale);ctx.stroke();x+=w+26}
+     ctx.font=F(900,88);ctx.fillStyle=ink;ctx.fillText(yen(price),x,88*scale)})}
+   if(v("limit")){ctx.font=F(800,46);const ls=wrap(ctx,v("limit"),maxW);
+    add(ls.length*66*scale,()=>{ctx.fillStyle=ink;ctx.font=F(800,46);
+     ls.forEach((l,i)=>ctx.fillText(l,pad,(i+1)*54*scale+i*12*scale))})}
+   const gap=30*scale,avail=ctaY-photoH-pad*0.7;
+   if(total+gap*(blocks.length-1)<=avail||attempt===7)break;
+   scale*=0.92;
+  }
+  const totalH=blocks.reduce((a,b)=>a+b.h,0)+30*scale*Math.max(0,blocks.length-1);
+  const availH=ctaY-photoH-pad*0.7;
+  // ボタンなし（認知・CM風）は本文を少し中央寄せにして余白を活かす
+  let y=photoH+pad*0.7+(hasCta?0:Math.max(0,(availH-totalH)/2));
+  for(const b of blocks){ctx.save();ctx.translate(0,y);b.draw();ctx.restore();y+=b.h+30*scale}
+  // CTAボタン（空欄なら描かない。オレンジはここだけ目立たせる）
+  if(hasCta){
+   ctx.fillStyle=orange;rr(ctx,pad,ctaY,maxW,ctaH,16);ctx.fill();
+   ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";
+   let ctaSize=58;ctx.font=`900 ${ctaSize}px ${FONT}`;
+   while(ctx.measureText(v("cta")).width>maxW-120&&ctaSize>30){ctaSize-=4;ctx.font=`900 ${ctaSize}px ${FONT}`}
+   ctx.fillText(v("cta"),W/2,ctaY+ctaH/2+3);
+  }
+  ctx.restore();
+  rr(ctx,2,2,W-4,H-4,radius);ctx.strokeStyle="#e8e1d4";ctx.lineWidth=2;ctx.stroke();
+  const blob=await new Promise(res=>cv.toBlob(res,"image/png"));
+  if(!blob)throw new Error("toBlob failed");
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download=`kiku-koukoku-${W}x${H}.png`;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+  btns[0].textContent="保存しました！投稿・印刷に使えます";if(window.__addHistory)window.__addHistory(true);
+ }catch(err){
+  btns[0].textContent="保存できませんでした。もう一度押してください";
+ }
+ setTimeout(()=>{btns[0].textContent=orig;btns.forEach(b=>{b.disabled=false})},2600);
+}
+$("savePng").onclick=savePng;
+$("savePngMobile").onclick=savePng;
+render();
+new MutationObserver(()=>{$("bScore").textContent=$("score").textContent}).observe($("score"),{childList:true});
+$("bScore").textContent=$("score").textContent;
+$("toCheck").onclick=()=>document.querySelector(".score-card").scrollIntoView({behavior:"smooth"});
+</script>
+
+<script>
+(function(){
+ const stage=document.getElementById("stageEl");
+ const slotCreate=document.getElementById("stageSlotCreate");
+ const slotPreview=document.getElementById("stageSlotPreview");
+ const tabs=[...document.querySelectorAll(".app-tab")];
+ function placeStage(view){
+   const pc=window.innerWidth>860;
+   if(view==="preview"||!pc&&view!=="create") slotPreview.appendChild(stage);
+   else if(pc&&view==="create") slotCreate.appendChild(stage);
+   else slotPreview.appendChild(stage);
+ }
+ function setView(view,anim=true){
+   document.body.dataset.view=view;
+   tabs.forEach(t=>t.classList.toggle("on",t.dataset.view===view));
+   placeStage(view);
+   window.scrollTo({top:0,behavior:"instant"});
+   if(anim){
+     const el=document.querySelector(".view-"+view);
+     el.classList.remove("anim");void el.offsetWidth;el.classList.add("anim");
+   }
+ }
+ tabs.forEach(t=>t.onclick=()=>setView(t.dataset.view));
+ document.getElementById("toCheck").addEventListener("click",()=>setView("check"));
+ window.addEventListener("resize",()=>placeStage(document.body.dataset.view||"create"));
+ setView("discover",false);
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// ===== データ保存の受け口（DataStore）=====
+// 今は localStorage（この端末の中だけ）。本番でアカウント・履歴を本物にするときは、
+// この store の中身だけを Supabase 等のAPI呼び出しに差し替える（呼び出し側は変えない）。
+// キーの対応: kiku_users=アカウント, kiku_session=ログイン状態, kiku_history=作成履歴
+// 手順の詳細は README.md の「アカウント・履歴を本物にする」を参照。
+const store={
+ get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},
+ del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+let authMode="register";
+function setAuthMode(m){
+ authMode=m;
+ $("authTabRegister").classList.toggle("on",m==="register");
+ $("authTabLogin").classList.toggle("on",m==="login");
+ $("authNameRow").style.display=m==="register"?"":"none";
+ $("authSubmit").textContent=m==="register"?"アカウントを作成して始める":"ログインして始める";
+ $("authErr").textContent="";
+}
+$("authTabRegister").onclick=()=>setAuthMode("register");
+$("authTabLogin").onclick=()=>setAuthMode("login");
+function enterApp(user){
+ $("authScreen").hidden=true;
+ $("userChip").hidden=false;
+ $("userName").textContent=user.name+" さん";
+ maybeOnboard();
+}
+const OB_STEPS=[
+ {art:'選<span class="dot">。</span>',title:"テンプレートを選ぶ",text:"「見つける」で、目的と業種に合うテンプレートをタップ。心理学の型が効いたデザインごと読み込まれます。"},
+ {art:'込<span class="dot">。</span>',title:"自分の言葉をはめ込む",text:"見出し・写真・お客さんの声を入れるだけ。値段は目的に合わせて（認知・CM風は値段なし）。ポスターの文字は直接タップしても編集できます。声・価格・締切は本当のことだけを。"},
+ {art:'効<span class="dot">。</span>',title:"チェックして、保存する",text:"心理学チェックで点数と直し方を確認したら、PNGで保存。そのまま投稿・印刷に使えます。作った広告は履歴に残ります。"}
+];
+let obStep=0;
+function obRender(){
+ const st=OB_STEPS[obStep];
+ $("obNum").textContent=`Step ${obStep+1} / 3`;
+ $("obArt").innerHTML=st.art;$("obTitle").textContent=st.title;$("obText").textContent=st.text;
+ [...$("obDots").children].forEach((d,i)=>d.classList.toggle("on",i===obStep));
+ $("obNext").textContent=obStep===2?"はじめる":"次へ";
+}
+function obClose(){store.set("kiku_onboarded",true);$("onboard").hidden=true;
+ const tab=document.querySelector('.app-tab[data-view="discover"]');if(tab)tab.click();}
+function maybeOnboard(){
+ if(store.get("kiku_onboarded",false))return;
+ obStep=0;obRender();$("onboard").hidden=false;$("obNext").focus();
+}
+$("obNext").onclick=()=>{if(obStep<2){obStep++;obRender()}else obClose()};
+$("obSkip").onclick=obClose;
+$("authSubmit").onclick=()=>{
+ const name=$("authName").value.trim(),email=$("authEmail").value.trim().toLowerCase(),pass=$("authPass").value;
+ const err=t=>{$("authErr").textContent=t};
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err("メールアドレスの形を確認してください。");
+ if(pass.length<4)return err("パスワードは4文字以上にしてください。");
+ const users=store.get("kiku_users",[]);
+ if(authMode==="register"){
+  if(!name)return err("名前を入れてください。");
+  if(users.some(u=>u.email===email))return err("このメールは登録済みです。ログインしてください。");
+  users.push({name,email,pass});store.set("kiku_users",users);
+  store.set("kiku_session",{name,email});enterApp({name,email});
+ }else{
+  const u=users.find(u=>u.email===email&&u.pass===pass);
+  if(!u)return err("メールかパスワードが違います。");
+  store.set("kiku_session",{name:u.name,email});enterApp(u);
+ }
+};
+$("authGuest").onclick=()=>{store.set("kiku_session",{name:"ゲスト",email:""});enterApp({name:"ゲスト"})};
+$("logoutBtn").onclick=()=>{
+ store.del("kiku_session");$("userChip").hidden=true;
+ $("authPass").value="";setAuthMode("login");$("authScreen").hidden=false;
+};
+const session=store.get("kiku_session",null);
+if(session&&session.name)enterApp(session);else $("authScreen").hidden=false;
+
+const FIELDS=["headline","sub","meta","brand","price","old","voice","limit","cta"];
+const TYPE_LABEL={event:"イベント告知",product:"商品販売",member:"メンバー募集",brand:"認知・CM風"};
+function currentType(){const b=document.querySelector(".tabs button.on");return b?b.dataset.t:"event"}
+function snapshot(){
+ const data={};FIELDS.forEach(f=>data[f]=$(f).value);
+ const sizeBtn=document.querySelector(".sizes button.on");
+ return {id:Date.now(),at:new Date().toISOString(),type:currentType(),
+  size:sizeBtn?sizeBtn.dataset.s:"",data,design:window.__design?{...window.__design}:null,photoAdj:window.__photoAdj?{...window.__photoAdj}:null,
+  photo:(typeof photoDataUrl!=="undefined"&&photoDataUrl&&photoDataUrl.length<700000)?photoDataUrl:""};
+}
+function addHistory(silent){
+ const list=store.get("kiku_history",[]);
+ list.unshift(snapshot());
+ store.set("kiku_history",list.slice(0,50));
+ renderHistory();
+ if(!silent){const b=$("histSaveNow");const o=b.textContent;b.textContent="保存しました";setTimeout(()=>b.textContent=o,1800)}
+}
+window.__addHistory=addHistory;
+$("histSaveNow").onclick=()=>addHistory(false);
+function fmtDate(iso){const d=new Date(iso);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`}
+function renderHistory(){
+ const list=store.get("kiku_history",[]),el=$("histList");
+ if(!list.length){el.innerHTML='<div class="empty-note">まだ履歴がありません。<br>広告を作って「今の広告を履歴に保存」を押すか、PNG保存するとここに残ります。</div>';return}
+ el.innerHTML=list.map(h=>`
+  <div class="hist-item" data-id="${h.id}" role="button" tabindex="0" aria-label="この広告を再編集">
+   <div class="hist-thumb ${h.size==="square"?"sq":h.size==="story"?"story":""}" ${h.photo?`style="background-image:url(${h.photo})"`:""}>${h.photo?"":"写真なし"}</div>
+   <div class="hist-main">
+    <div class="hist-title">${esc(h.data.headline||"（見出しなし）")}</div>
+    <div class="hist-meta">${esc(TYPE_LABEL[h.type]||h.type)}　${esc(h.data.brand||"")}　${fmtDate(h.at)}</div>
+   </div>
+   <button class="hist-del" data-del="${h.id}" type="button">削除</button>
+  </div>`).join("");
+ el.querySelectorAll(".hist-item").forEach(item=>{
+  item.onclick=e=>{if(e.target.closest("[data-del]"))return;const h=list.find(x=>x.id==item.dataset.id);if(h)restore(h)};
+ });
+ el.querySelectorAll("[data-del]").forEach(b=>{
+  b.onclick=()=>{store.set("kiku_history",store.get("kiku_history",[]).filter(x=>x.id!=b.dataset.del));renderHistory()};
+ });
+}
+function restore(h){
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t===h.type));
+ FIELDS.forEach(f=>{if(h.data[f]!==undefined)$(f).value=h.data[f]});
+ document.querySelectorAll(".sizes button").forEach(x=>{
+  x.classList.toggle("on",x.dataset.s===(h.size||""));
+  if(x.dataset.s===(h.size||""))$("poster").className="poster "+x.dataset.s+(window.__design&&window.__design.font!=="serif"?" font-"+window.__design.font:"");
+ });
+ if(h.photo){
+  photoDataUrl=h.photo;photoImg=new Image();photoImg.crossOrigin="anonymous";photoImg.src=h.photo;
+  $("photoBox").style.backgroundImage=`url(${h.photo})`;$("photoBox").textContent="";$("photoBox").dataset.img=1;
+ }else{
+  photoDataUrl="";photoImg=null;
+  $("photoBox").style.backgroundImage="";$("photoBox").textContent="写真がここに入ります";delete $("photoBox").dataset.img;
+ }
+ if(h.design&&window.__applyDesign)window.__applyDesign(h.design);
+ if(window.__applyPhotoAdj)window.__applyPhotoAdj(h.photoAdj||{pos:"center",bright:100});
+ if(window.__syncNoPrice)window.__syncNoPrice();
+ render();
+ const tab=document.querySelector('.app-tab[data-view="create"]');if(tab)tab.click();
+}
+renderHistory();
+
+function aiIdeas(){
+ const brand=$("brand").value.trim(),meta=$("meta").value.trim(),limit=$("limit").value.trim();
+ const price=Number($("price").value),type=currentType();
+ if(type==="brand"){
+  // 認知・CM風: 値段・ボタンではなく、印象に残る一言中心
+  return [
+   {tag:"世界観",field:"headline",txt:"朝は、ここから。"},
+   {tag:"季節",field:"headline",txt:"春が、来た。"},
+   {tag:"単純接触",field:"headline",txt:brand?`${brand}のある、毎日。`:"いつもの場所に、灯りを。"},
+   {tag:"問いかけ",field:"headline",txt:"覚えてますか、この香り"},
+   {tag:"世界観",field:"sub",txt:"何気ない毎日に、小さな楽しみを。帰り道に思い出してください。"},
+   {tag:"単純接触",field:"sub",txt:brand?`${brand}は、街の景色の一部になりたい。繰り返し見せるほど、覚えてもらえます。`:"繰り返し見せるほど、覚えてもらえます。店名を最後に残しましょう。"}
+  ];
+ }
+ const core={event:"朝の時間",product:"毎日の習慣",member:"仲間との時間"}[type];
+ const ideas=[
+  {tag:"数字",field:"headline",txt:type==="member"?"週1回から、続く習慣":type==="product"?"3日で分かる、続けやすさ":"1日のはじまりを、変えよう"},
+  {tag:"ベネフィット",field:"headline",txt:type==="member"?"1人じゃ続かない人へ":type==="product"?"無理なく、毎日続けられる":"いい朝は、ここから始まる"},
+  {tag:"問いかけ",field:"headline",txt:type==="member"?"運動、後回しにしてない？":type==="product"?"続けられないのは、味のせい？":"朝、なんとなく過ごしてない？"},
+  {tag:"期限",field:"headline",txt:limit?"今だけの募集、始まります":"今月から、はじめませんか"},
+  {tag:"ベネフィット",field:"sub",txt:`${core}が少し楽しみになる。${brand?brand+"で、":""}無理なく続けられる形にしました。`},
+  {tag:"社会的証明",field:"sub",txt:"初めての人が多いので、安心して来てください。まずは1回、試してみてください。"}
+ ];
+ if(price>0)ideas.push({tag:"数字",field:"sub",txt:`参加費は¥${price.toLocaleString()}。${meta?meta+"。":""}気軽にどうぞ。`});
+ return ideas;
+}
+function renderAiPoints(){
+ const items=[...document.querySelectorAll("#checks li")];
+ const weak=items.filter(li=>li.textContent.trim().startsWith("△"));
+ const el=$("aiPoints");
+ if(!weak.length){
+  el.innerHTML='<div class="ai-point"><b>8項目すべて○です。</b>このまま保存して大丈夫。写真と見出しが3秒で伝わるか、最後に声に出して読んでみてください。</div>';
+  return;
+ }
+ el.innerHTML=weak.map(li=>{
+  const t=li.textContent.trim().replace(/^△\s*/,""),i=t.indexOf("：");
+  return `<div class="ai-point"><b>${esc(t.slice(0,i))}</b>：${esc(t.slice(i+1))}</div>`;
+ }).join("");
+}
+function renderIdeas(ideas,points){
+  $("aiIdeas").innerHTML=ideas.map((idea,i)=>`
+   <button class="ai-idea" data-i="${i}" type="button">
+    <span class="tag">${esc(idea.tag)}</span>
+    <span class="txt">${esc(idea.txt)}</span>
+    <span class="use">${idea.field==="headline"?"見出しに使う":"サブコピーに使う"}</span>
+   </button>`).join("");
+  $("aiIdeas").querySelectorAll(".ai-idea").forEach(b=>{
+   b.onclick=()=>{
+    const idea=ideas[Number(b.dataset.i)];
+    $(idea.field).value=idea.txt;render();renderAiPoints();
+    b.querySelector(".use").textContent="反映しました";
+   };
+  });
+  if(points&&points.length){
+   $("aiPoints").innerHTML=points.map(p=>`<div class="ai-point"><b>${esc(p.title)}</b>：${esc(p.advice)}</div>`).join("");
+  }else renderAiPoints();
+}
+async function fetchAiIdeas(){
+ // 本物のAI（Vercelの /api/ai → Gemini）。使えなければ例外を投げてルールベースへ
+ const weak=[...document.querySelectorAll("#checks li")]
+  .filter(li=>li.textContent.trim().startsWith("△"))
+  .map(li=>li.textContent.trim().replace(/^△\s*/,""));
+ const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);
+ try{
+  const r=await fetch("/api/ai",{method:"POST",headers:{"Content-Type":"application/json"},
+   signal:ctrl.signal,
+   body:JSON.stringify({type:currentType(),brand:$("brand").value,headline:$("headline").value,
+    sub:$("sub").value,meta:$("meta").value,price:$("price").value,old:$("old").value,
+    voice:$("voice").value,limit:$("limit").value,cta:$("cta").value,weakPoints:weak})});
+  if(!r.ok)throw new Error("ai "+r.status);
+  const data=await r.json();
+  if(!data.ideas||!data.ideas.length)throw new Error("ai empty");
+  return data;
+ }finally{clearTimeout(timer)}
+}
+$("aiGenerate").onclick=async()=>{
+ $("aiLoading").classList.add("show");$("aiIdeas").innerHTML="";
+ try{
+  const data=await fetchAiIdeas();
+  $("aiLoading").classList.remove("show");
+  renderIdeas(data.ideas,data.points);
+  $("aiNote").innerHTML="AI（Gemini）が案を作りました。声・価格・締切は、本当のことだけを入れてください。";
+ }catch(e){
+  // フォールバック: 端末の中の型で案を作る（ローカル試作品・オフライン時）
+  setTimeout(()=>{
+   $("aiLoading").classList.remove("show");
+   renderIdeas(aiIdeas(),null);
+   $("aiNote").innerHTML="今は端末の中の型で案を作っています（AIにつながると、もっと具体的な案が出ます）。<br>声・価格・締切は、本当のことだけを入れてください。";
+  },600);
+ }
+};
+
+// ===== 作例ギャラリー（架空の作例・自前用意）=====
+const EXAMPLES=[
+ {img:"https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80&auto=format&fit=crop",featured:1,industry:"アプリ",type:"brand",g:"g1",r:"r-tall",design:{font:"serif",accent:"#e85d0c",bg:"#ffffff"},tags:["処理の流暢性","単純接触"],data:{headline:"効く広告、はめ込むだけ。",sub:"心理学の型に、はめ込むだけ。",meta:"",brand:"PSYCHOLOGY AD STUDIO",price:"",old:"",voice:"",limit:"",cta:""}},
+ {img:"https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80&auto=format&fit=crop",featured:1,industry:"アプリ",type:"product",g:"g7",r:"r-mid",design:{font:"serif",accent:"#e85d0c",bg:"#faf8f4"},tags:["ベネフィット","処理の流暢性"],data:{headline:"広告づくり、迷わない。",sub:"はめ込むだけで、効く広告に。",meta:"",brand:"効く広告、はめ込むだけ。",price:"",old:"",voice:"",limit:"",cta:"作ってみる"}},
+ {img:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=80&auto=format&fit=crop",featured:1,industry:"カフェ",type:"event",g:"g1",r:"r-tall",design:{font:"serif",accent:"#e85d0c",bg:"#ffffff"},tags:["社会的証明","単純接触"],data:{headline:"朝カフェ、はじめます",sub:"焼きたてパンとコーヒーで、いい朝を。",meta:"1/12（月）8:00〜 橋本駅前",brand:"CAFE TSUMUGI",price:"",old:"",voice:"「朝から元気が出ました」参加者12名",limit:"申込は1/10まで・残り5席",cta:"申し込む"}},
+ {img:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80&auto=format&fit=crop",industry:"ジム",type:"member",g:"g8",r:"r-mid",design:{font:"gothic",accent:"#e85d0c",bg:"#1d1a16"},tags:["ベネフィット","損失回避"],data:{headline:"週1回から、続く習慣",sub:"トレーナーが付き添う少人数制ジム。",meta:"平日夜・土曜午前／駅から徒歩3分",brand:"STUDIO TSUMU",price:"4980",old:"6980",voice:"「無理なく続いてます」会員歴6ヶ月",limit:"1月の入会枠は残り4名",cta:"無料体験を予約"}},
+ {img:"https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80&auto=format&fit=crop",industry:"美容室",type:"product",g:"g5",r:"r-tall",design:{font:"serif",accent:"#9c5558",bg:"#faf8f4"},tags:["社会的証明","ベネフィット"],data:{headline:"髪が、軽くなる休日",sub:"カット＋トリートメント。忙しい毎日に、整う時間を。",meta:"駅前サロン・予約優先",brand:"SALON HINOKI",price:"6600",old:"8800",voice:"「手触りが変わりました」来店2回目のお客さま",limit:"平日限定価格は今月まで",cta:"予約する"}},
+ {img:"https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80&auto=format&fit=crop",industry:"塾・教室",type:"member",g:"g4",r:"r-mid",design:{font:"gothic",accent:"#46536e",bg:"#ffffff"},tags:["数字","社会的証明"],data:{headline:"1日15分、続く勉強",sub:"少人数で、つまずきをその場で解決。無料体験受付中。",meta:"平日16:00〜／駅から徒歩5分",brand:"MANABI JUKU",price:"9800",old:"",voice:"「家でも机に向かうようになりました」保護者の声",limit:"新学期の募集は残り6名",cta:"無料体験を申し込む"}},
+ {img:"https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=800&q=80&auto=format&fit=crop",featured:1,industry:"イベント",type:"event",g:"g4",r:"r-sq",design:{font:"serif",accent:"#46536e",bg:"#1d1a16"},tags:["損失回避","社会的証明"],data:{headline:"星空観察会、開催します",sub:"望遠鏡の貸出あり。手ぶらでどうぞ。",meta:"2/7（土）19:00〜 公園の丘",brand:"HOSHI NO KAI",price:"",old:"",voice:"「子どもが大喜びでした」参加した親子",limit:"定員20名・申込は2/5まで",cta:"申し込む"}},
+ {img:"https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=800&q=80&auto=format&fit=crop",industry:"物販",type:"product",g:"g3",r:"r-short",design:{font:"round",accent:"#b08d57",bg:"#ffffff"},tags:["数字","アンカリング"],data:{headline:"3日で分かる、続けやすさ",sub:"甘さ控えめ。毎朝の習慣にちょうどいいグラノーラ。",meta:"店頭・オンラインで販売中",brand:"HINATA GRANOLA",price:"1480",old:"1980",voice:"「朝食が楽しみになった」購入者レビュー",limit:"初回限定価格は今月まで",cta:"今すぐ買う"}},
+ {img:"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80&auto=format&fit=crop",featured:1,industry:"飲食",type:"product",g:"g9",r:"r-tall",design:{font:"round",accent:"#b4703f",bg:"#ffffff"},tags:["社会的証明","アンカリング"],data:{headline:"焼きたてを、朝の食卓へ",sub:"国産小麦と天然酵母。数量限定で焼いています。",meta:"毎朝7:00開店・売り切れ次第終了",brand:"PAN NO MORI",price:"680",old:"850",voice:"「週3で通ってます」常連のお客さま",limit:"人気パンは午前中で完売",cta:"お店に行く"}},
+ {img:"https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=800&q=80&auto=format&fit=crop",industry:"サークル",type:"member",g:"g2",r:"r-mid",design:{font:"gothic",accent:"#33503f",bg:"#faf8f4"},tags:["ベネフィット","問いかけ"],data:{headline:"1人じゃ続かない人へ",sub:"週1回、仲間と走る朝。初心者歓迎のラン会です。",meta:"毎週土曜 7:00〜 河川敷集合",brand:"RUN CLUB AOZORA",price:"",old:"",voice:"「3ヶ月続いてます」20代・会社員",limit:"今月の募集は残り3名",cta:"体験に参加する"}},
+ {img:"https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=80&auto=format&fit=crop",industry:"カフェ",type:"product",g:"g7",r:"r-short",design:{font:"serif",accent:"#97804f",bg:"#faf8f4"},tags:["単純接触","ベネフィット"],data:{headline:"いつもの席で、新しい豆を",sub:"今月のシングルオリジン入荷しました。試飲できます。",meta:"店内・豆の販売あり",brand:"CAFE TSUMUGI",price:"780",old:"",voice:"「香りが全然違う」常連のお客さま",limit:"入荷分がなくなり次第終了",cta:"お店で味わう"}},
+ {img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80&auto=format&fit=crop",industry:"ジム",type:"event",g:"g8",r:"r-sq",design:{font:"gothic",accent:"#e85d0c",bg:"#ffffff"},tags:["数字","処理の流暢性"],data:{headline:"30分の体験会、開催",sub:"動きやすい服装でどうぞ。タオル・水は貸出します。",meta:"1/18（日）10:00〜 スタジオA",brand:"STUDIO TSUMU",price:"0",old:"",voice:"「運動音痴でも大丈夫でした」体験参加者",limit:"各回6名まで・要予約",cta:"体験を予約する"}},
+ {img:"https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=800&q=80&auto=format&fit=crop",industry:"美容室",type:"event",g:"g5",r:"r-mid",design:{font:"serif",accent:"#9c5558",bg:"#ffffff"},tags:["ベネフィット","損失回避"],data:{headline:"春のヘア相談会",sub:"似合う髪型を一緒に考えます。相談だけでもどうぞ。",meta:"3/8（日）11:00〜 サロン店内",brand:"SALON HINOKI",price:"0",old:"",voice:"「迷いが晴れました」前回の参加者",limit:"予約枠は残り5枠",cta:"相談を予約する"}},
+ {img:"https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&q=80&auto=format&fit=crop",industry:"塾・教室",type:"event",g:"g7",r:"r-short",design:{font:"serif",accent:"#97804f",bg:"#faf8f4"},tags:["数字","処理の流暢性"],data:{headline:"15分で描く、水彩入門",sub:"道具は全部貸出。完成作品は持ち帰れます。",meta:"1/25（日）13:00〜 アトリエ2F",brand:"ATELIER KAZE",price:"2500",old:"3200",voice:"「絵心ゼロでも描けました」参加者",limit:"各回8名まで",cta:"予約する"}},
+ {img:"https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=800&q=80&auto=format&fit=crop",featured:1,industry:"イベント",type:"event",g:"g1",r:"r-tall",design:{font:"round",accent:"#e85d0c",bg:"#faf8f4"},tags:["社会的証明","問いかけ"],data:{headline:"まちの朝市、はじまります",sub:"地元のお店が30店。朝ごはんを食べに来てください。",meta:"毎月第1日曜 8:00〜 駅前広場",brand:"ASAICHI PROJECT",price:"0",old:"",voice:"「毎月の楽しみです」近所に住む方",limit:"雨天中止・当日朝に告知",cta:"詳しく見る"}},
+ {img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80&auto=format&fit=crop",industry:"物販",type:"product",g:"g6",r:"r-mid",design:{font:"serif",accent:"#55755c",bg:"#ffffff"},tags:["ベネフィット","社会的証明"],data:{headline:"部屋に、緑の休憩を",sub:"水やりは週1回。忙しい人でも育てられる観葉植物。",meta:"駅前店・毎週金曜入荷",brand:"MIDORIYA",price:"2200",old:"2800",voice:"「枯らさず育てられてます」購入者レビュー",limit:"人気品種は入荷分のみ",cta:"お店で見る"}},
+ {img:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80&auto=format&fit=crop",industry:"飲食",type:"event",g:"g9",r:"r-sq",design:{font:"serif",accent:"#b4703f",bg:"#faf8f4"},tags:["アンカリング","損失回避"],data:{headline:"週末だけの、特別定食",sub:"旬の野菜をたっぷり使った、土日限定のランチです。",meta:"土・日 11:30〜14:00",brand:"SHOKUDO TSUKI",price:"1280",old:"1580",voice:"「野菜が甘くて驚きました」来店したお客さま",limit:"1日20食限定",cta:"席を予約する"}},
+ {img:"https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=800&q=80&auto=format&fit=crop",industry:"サークル",type:"member",g:"g5",r:"r-tall",design:{font:"round",accent:"#9c5558",bg:"#faf8f4"},tags:["問いかけ","単純接触"],data:{headline:"歌うの、後回しにしてない？",sub:"月2回の合唱サークル。楽譜が読めなくても大丈夫。",meta:"第2・第4日曜 10:00〜 市民会館",brand:"UTAGOE CIRCLE",price:"",old:"",voice:"「毎回笑って帰れます」メンバー歴1年",limit:"見学は随時受付中",cta:"見学を申し込む"}},
+ {img:"https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&q=80&auto=format&fit=crop",industry:"カフェ",type:"member",g:"g2",r:"r-mid",design:{font:"serif",accent:"#33503f",bg:"#ffffff"},tags:["ベネフィット","社会的証明"],data:{headline:"一緒に働く仲間を募集",sub:"週2日からOK。コーヒーが好きな人、歓迎します。",meta:"シフト相談可・交通費支給",brand:"CAFE TSUMUGI",price:"0",old:"",voice:"「未経験から始められました」スタッフ歴1年",limit:"募集は2名まで",cta:"応募する"}},
+ {img:"https://images.unsplash.com/photo-1505252585461-04db1eb84625?w=800&q=80&auto=format&fit=crop",industry:"ジム",type:"product",g:"g3",r:"r-short",design:{font:"gothic",accent:"#b08d57",bg:"#faf8f4"},tags:["数字","アンカリング"],data:{headline:"積み上げる一杯",sub:"トレーニング後に。たんぱく質20gのプロテイン。",meta:"スタジオ店頭・全国配送",brand:"TSUMU PROTEIN",price:"2980",old:"3980",voice:"「続けやすい味でした」購入者レビュー",limit:"今月末までこの価格",cta:"今すぐ買う"}},
+ {img:"https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=800&q=80&auto=format&fit=crop",industry:"美容室",type:"member",g:"g6",r:"r-mid",design:{font:"round",accent:"#55755c",bg:"#ffffff"},tags:["ベネフィット","問いかけ"],data:{headline:"美容の仕事、好きですか",sub:"アシスタント募集。技術研修あり、週休2日。",meta:"駅前サロン・見学歓迎",brand:"SALON HINOKI",price:"0",old:"",voice:"「先輩が丁寧に教えてくれます」入社1年目",limit:"採用は1名のみ",cta:"見学を申し込む"}},
+ {img:"https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=800&q=80&auto=format&fit=crop",industry:"塾・教室",type:"product",g:"g4",r:"r-tall",design:{font:"serif",accent:"#46536e",bg:"#faf8f4"},tags:["社会的証明","数字"],data:{headline:"家で学べる、10分講座",sub:"動画とワークシートで、無理なく続くオンライン講座。",meta:"スマホ・パソコンで受講可",brand:"MANABI ONLINE",price:"1980",old:"2980",voice:"「スキマ時間で進みます」受講者レビュー",limit:"開講記念価格は今月まで",cta:"受講を始める"}},
+ {img:"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80&auto=format&fit=crop",featured:1,industry:"カフェ",type:"brand",g:"g1",r:"r-tall",design:{font:"serif",accent:"#e85d0c",bg:"#ffffff"},tags:["単純接触","処理の流暢性"],data:{headline:"朝は、ここから。",sub:"焼きたてパンとコーヒーの香りで、一日が始まる。",meta:"",brand:"CAFE TSUMUGI",price:"",old:"",voice:"",limit:"",cta:""}},
+ {img:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800&q=80&auto=format&fit=crop",industry:"物販",type:"brand",g:"g5",r:"r-mid",design:{font:"serif",accent:"#9c5558",bg:"#faf8f4"},tags:["単純接触","視線誘導"],data:{headline:"春が、来た。",sub:"季節の花束、店頭に並びました。いつもの街角で。",meta:"— 春のごあいさつ",brand:"HANAYA SORA",price:"",old:"",voice:"",limit:"",cta:""}},
+ {img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=800&q=80&auto=format&fit=crop",industry:"物販",type:"brand",g:"g7",r:"r-tall",design:{font:"serif",accent:"#97804f",bg:"#faf8f4"},tags:["視線誘導","処理の流暢性"],data:{headline:"香りで、覚えてほしい",sub:"新しいフレグランス、誕生。あなたの毎日に、静かな余韻を。",meta:"— 新作の世界観紹介",brand:"MAISON KAZE",price:"",old:"",voice:"",limit:"",cta:""}},
+ {img:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80&auto=format&fit=crop",industry:"ジム",type:"brand",g:"g8",r:"r-mid",design:{font:"gothic",accent:"#e85d0c",bg:"#1d1a16"},tags:["単純接触","ベネフィット"],data:{headline:"積み上げる、毎日を。",sub:"強さは、一日では作れない。だから、ここで。",meta:"",brand:"STUDIO TSUMU",price:"",old:"",voice:"",limit:"",cta:""}},
+ {img:"https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800&q=80&auto=format&fit=crop",industry:"美容室",type:"brand",g:"g5",r:"r-sq",design:{font:"serif",accent:"#9c5558",bg:"#ffffff"},tags:["視線誘導","単純接触"],data:{headline:"いつもの私に、光を。",sub:"窓辺の席で、ゆっくり整う時間をお届けします。",meta:"— 店の雰囲気紹介",brand:"SALON HINOKI",price:"",old:"",voice:"",limit:"",cta:""}},
+ {img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80&auto=format&fit=crop",industry:"イベント",type:"brand",g:"g4",r:"r-short",design:{font:"round",accent:"#46536e",bg:"#faf8f4"},tags:["処理の流暢性","単純接触"],data:{headline:"夏の知らせ、届きました",sub:"海の家、今年も開きます。また、あの浜辺で会いましょう。",meta:"— 季節の挨拶",brand:"UMI NO IE AO",price:"",old:"",voice:"",limit:"",cta:""}},
+ {img:"https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80&auto=format&fit=crop",industry:"飲食",type:"brand",g:"g2",r:"r-mid",design:{font:"serif",accent:"#33503f",bg:"#ffffff"},tags:["単純接触","視線誘導"],data:{headline:"街の景色に、なろう",sub:"通りの角の、小さな灯り。帰り道に思い出してください。",meta:"",brand:"SHOKUDO TSUKI",price:"",old:"",voice:"",limit:"",cta:""}}
+];
+function yen(v){const n=Number(v);return n>0?"¥"+n.toLocaleString():""}
+let galleryFilter="all",industryFilter="all";
+function renderGallery(filter){
+ galleryFilter=filter;
+ const q=($("gallerySearch")?$("gallerySearch").value.trim():"").toLowerCase();
+ const list=EXAMPLES.filter(e=>(filter==="all"||e.type===filter)&&(industryFilter==="all"||e.industry===industryFilter)&&
+  (!q||[e.industry,TYPE_LABEL[e.type],e.data.headline,e.data.brand,e.data.sub,...e.tags].join(" ").toLowerCase().includes(q)));
+ $("galleryGrid").innerHTML=list.length?list.map((e,i)=>`
+  <button class="pin${e.featured?" featured":""}" data-ex="${EXAMPLES.indexOf(e)}" type="button" aria-label="作例「${esc(e.data.headline)}」を読み込む">
+   ${e.featured?'<span class="pin-badge">★ 注目テンプレート</span>':""}
+   <span class="pin-art has-photo ${e.g} ${e.r}${e.type==="brand"?" cm":""}">
+    <img class="pin-photo" src="${e.img}" alt="" loading="lazy" onerror="this.remove();this.parentElement.classList.remove('has-photo')">
+    <span class="pin-shade"></span>
+    <span class="p-brand">${esc(e.data.brand)}</span>
+    <span class="p-head">${esc(e.data.headline)}</span>
+    <span class="p-sub2">${esc(e.data.sub)}</span>
+    ${e.type==="brand"&&e.data.meta?`<span class="p-meta-line">${esc(e.data.meta)}</span>`:""}
+    ${(yen(e.data.price)||e.data.cta)?`<span class="p-row">${yen(e.data.price)?`<span class="p-price">${yen(e.data.old)?`<s>${yen(e.data.old)}</s>`:""}${yen(e.data.price)}</span>`:'<span class="p-price"></span>'}${e.data.cta?`<span class="p-cta">${esc(e.data.cta)}</span>`:""}</span>`:""}
+   </span>
+   <span class="pin-body">
+    <span class="pin-meta"><span>${esc(e.industry)}</span><span>${esc(TYPE_LABEL[e.type])}</span></span>
+    <span class="pin-points"><span class="t-label">効くポイント</span><span class="pin-tags">${e.tags.slice(0,2).map(t=>`<span>${esc(t)}が効いてる</span>`).join("")}</span></span>
+   </span>
+   <span class="pin-use">この型で作る →</span>
+  </button>`).join("")
+  :'<div class="empty-note">条件に合うテンプレートがありません。<br>キーワードや種類を変えてみてください。</div>';
+ $("galleryGrid").querySelectorAll(".pin").forEach(b=>b.onclick=()=>applyExample(EXAMPLES[Number(b.dataset.ex)]));
+}
+function applyExample(e){
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t===e.type));
+ FIELDS.forEach(f=>{if(e.data[f]!==undefined)$(f).value=e.data[f]});
+ if(e.img){
+  photoDataUrl=e.img;photoImg=new Image();photoImg.crossOrigin="anonymous";
+  photoImg.onerror=()=>{photoDataUrl="";photoImg=null;$("photoBox").style.backgroundImage="";$("photoBox").textContent="写真がここに入ります";delete $("photoBox").dataset.img;render()};
+  photoImg.src=e.img;
+  $("photoBox").style.backgroundImage=`url(${e.img})`;$("photoBox").textContent="";$("photoBox").dataset.img=1;
+ }else{
+  photoDataUrl="";photoImg=null;
+  $("photoBox").style.backgroundImage="";$("photoBox").textContent="写真がここに入ります";delete $("photoBox").dataset.img;
+ }
+ if(e.design&&window.__applyDesign)window.__applyDesign(e.design);
+ if(window.__syncNoPrice)window.__syncNoPrice();
+ render();renderAiPoints();
+ const tab=document.querySelector('.app-tab[data-view="create"]');if(tab)tab.click();
+ const toast=$("toast");toast.textContent="写真入りの完成形を読み込みました。自分の言葉と写真にはめ替えてください";
+ toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2600);
+}
+document.querySelectorAll(".chip[data-filter]").forEach(c=>c.onclick=()=>{
+ document.querySelectorAll(".chip[data-filter]").forEach(x=>x.classList.toggle("on",x===c));
+ renderGallery(c.dataset.filter);
+});
+(function(){
+ const inds=["all",...new Set(EXAMPLES.map(e=>e.industry))];
+ $("industryChips").innerHTML='<span class="chip-label">業種</span>'+inds.map(i=>
+  `<button class="chip${i==="all"?" on":""}" data-industry="${esc(i)}" type="button">${i==="all"?"すべて":esc(i)}</button>`).join("");
+ $("industryChips").querySelectorAll("[data-industry]").forEach(c=>c.onclick=()=>{
+  industryFilter=c.dataset.industry;
+  $("industryChips").querySelectorAll("[data-industry]").forEach(x=>x.classList.toggle("on",x===c));
+  renderGallery(galleryFilter);
+ });
+})();
+if($("gallerySearch"))$("gallerySearch").addEventListener("input",()=>renderGallery(galleryFilter));
+renderGallery("all");
+
+renderAiPoints();
+document.querySelectorAll("input,textarea").forEach(e=>e.addEventListener("input",renderAiPoints));
+})();
+</script>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const ACCENTS=[["#e85d0c","オレンジ"],["#1d1a16","墨黒"],["#33503f","深緑"],["#46536e","藍"],["#9c5558","臙脂"],["#b08d57","金茶"]];
+const BGS=[["#ffffff","白"],["#faf8f4","クリーム"],["#f3e9d7","ベージュ"],["#1d1a16","墨黒（文字は白）"]];
+const DEFAULT={font:"serif",accent:"#e85d0c",bg:"#ffffff",ink:"#1d1a16"};
+let design={...DEFAULT};
+try{const saved=JSON.parse(localStorage.getItem("kiku_design")||"null");if(saved)design={...DEFAULT,...saved}}catch(e){}
+function applyDesign(d){
+ design={...DEFAULT,...d};
+ design.ink=design.bg==="#1d1a16"?"#faf8f4":"#1d1a16";
+ window.__design={...design};
+ const poster=$("poster");
+ poster.classList.toggle("font-gothic",design.font==="gothic");
+ poster.classList.toggle("font-round",design.font==="round");
+ poster.style.setProperty("--poster-accent",design.accent);
+ poster.style.setProperty("--poster-bg",design.bg);
+ poster.style.setProperty("--poster-ink",design.ink);
+ document.querySelectorAll("[data-font]").forEach(b=>b.classList.toggle("on",b.dataset.font===design.font));
+ document.querySelectorAll("#accentSwatches .swatch").forEach(b=>b.classList.toggle("on",b.dataset.c===design.accent));
+ document.querySelectorAll("#bgSwatches .swatch").forEach(b=>b.classList.toggle("on",b.dataset.c===design.bg));
+ try{localStorage.setItem("kiku_design",JSON.stringify(design))}catch(e){}
+}
+window.__applyDesign=applyDesign;
+$("accentSwatches").innerHTML=ACCENTS.map(([c,n])=>`<button class="swatch" data-c="${c}" type="button" title="${n}" aria-label="目立つ色：${n}" style="background:${c}"></button>`).join("");
+$("bgSwatches").innerHTML=BGS.map(([c,n])=>`<button class="swatch" data-c="${c}" type="button" title="${n}" aria-label="背景：${n}" style="background:${c}"></button>`).join("");
+document.querySelectorAll("[data-font]").forEach(b=>b.onclick=()=>applyDesign({...design,font:b.dataset.font}));
+document.querySelectorAll("#accentSwatches .swatch").forEach(b=>b.onclick=()=>applyDesign({...design,accent:b.dataset.c}));
+document.querySelectorAll("#bgSwatches .swatch").forEach(b=>b.onclick=()=>applyDesign({...design,bg:b.dataset.c}));
+applyDesign(design);
+
+/* 写真の位置・明るさ（PNG出力にも反映） */
+window.__photoAdj={pos:"center",bright:100};
+window.__applyPhotoAdj=function(adj){
+ window.__photoAdj={pos:(adj&&adj.pos)||"center",bright:(adj&&adj.bright)||100};
+ const box=$("photoBox");
+ box.style.backgroundPosition=`center ${window.__photoAdj.pos}`;
+ box.style.filter=`brightness(${window.__photoAdj.bright}%)`;
+ document.querySelectorAll("[data-photo-pos]").forEach(b=>b.classList.toggle("on",b.dataset.photoPos===window.__photoAdj.pos));
+ $("photoBright").value=window.__photoAdj.bright;
+ $("photoBrightVal").textContent=window.__photoAdj.bright+"%";
+};
+document.querySelectorAll("[data-photo-pos]").forEach(b=>b.onclick=()=>window.__applyPhotoAdj({...window.__photoAdj,pos:b.dataset.photoPos}));
+$("photoBright").addEventListener("input",e=>window.__applyPhotoAdj({...window.__photoAdj,bright:Number(e.target.value)}));
+window.__applyPhotoAdj(window.__photoAdj);
+
+/* ポスター直接編集 → 入力欄と同期 */
+const MAP={pBrand:"brand",pHead:"headline",pSub:"sub",pMeta:"meta",pVoice:"voice",pLimit:"limit",pCta:"cta"};
+Object.entries(MAP).forEach(([pid,fid])=>{
+ const el=$(pid);
+ el.addEventListener("input",()=>{
+  const v=el.innerText.replace(/\n+$/,"");
+  if($(fid).value!==v){$(fid).value=v;render()}
+ });
+ el.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&pid!=="pSub"&&pid!=="pVoice"){e.preventDefault();el.blur()}
+ });
+ el.addEventListener("paste",e=>{
+  e.preventDefault();
+  const t=(e.clipboardData||window.clipboardData).getData("text");
+  document.execCommand("insertText",false,t.replace(/\s*\n\s*/g," "));
+ });
+ el.addEventListener("blur",()=>render());
+});
+
+/* ===== Pinterest連携（試作品版）===== */
+const pinErr=t=>{$("pinErr").textContent=t};
+$("pinSearchBtn").onclick=()=>{
+ const q=$("pinKeyword").value.trim()||$("headline").value.trim()||"ポスター デザイン";
+ window.open("https://www.pinterest.com/search/pins/?q="+encodeURIComponent(q),"_blank","noopener");
+};
+function setPhotoFromDataUrl(dataUrl){
+ photoDataUrl=dataUrl;photoImg=new Image();photoImg.src=dataUrl;
+ $("photoBox").style.backgroundImage=`url(${dataUrl})`;$("photoBox").textContent="";$("photoBox").dataset.img=1;
+ render();
+ const toast=$("toast");toast.textContent="写真を取り込みました。権利を確認して使ってください";
+ toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2800);
+}
+async function importPinImage(){
+ const url=$("pinUrl").value.trim();pinErr("");
+ if(!url)return pinErr("画像URLを貼ってください。");
+ let u;try{u=new URL(url)}catch(e){return pinErr("URLの形を確認してください。")}
+ if(!/^https?:$/.test(u.protocol))return pinErr("http／httpsの画像URLを貼ってください。");
+ if(/(^|\.)pinterest\.[a-z.]+$/i.test(u.hostname)&&/\/pin\//.test(u.pathname)){
+  return pinErr("これはピンのページURLです。ブラウザの制限でここからは画像を取り出せません。ピンを開いて画像を保存し、上の「写真」からアップロードしてください。");
+ }
+ const btn=$("pinImportBtn");btn.disabled=true;btn.textContent="取り込み中…";
+ try{
+  // 1) fetchで取得できればそのまま使う
+  let blob=null;
+  try{const r=await fetch(url,{mode:"cors"});if(r.ok)blob=await r.blob()}catch(e){}
+  if(blob&&blob.type.startsWith("image/")){
+   const dataUrl=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(blob)});
+   setPhotoFromDataUrl(dataUrl);return;
+  }
+  // 2) CORS許可のある画像なら canvas 経由で取り込む
+  const dataUrl=await new Promise((res,rej)=>{
+   const img=new Image();img.crossOrigin="anonymous";
+   img.onload=()=>{try{
+     const cv=document.createElement("canvas");
+     const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+     cv.width=Math.round(img.naturalWidth*scale);cv.height=Math.round(img.naturalHeight*scale);
+     cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+     res(cv.toDataURL("image/jpeg",0.9));
+    }catch(e){rej(e)}};
+   img.onerror=rej;img.src=url;
+  });
+  setPhotoFromDataUrl(dataUrl);
+ }catch(e){
+  pinErr("この画像はブラウザの制限（CORS）で直接取り込めませんでした。画像を一度保存して、上の「写真」からアップロードしてください。");
+ }finally{btn.disabled=false;btn.textContent="取り込む"}
+}
+$("pinImportBtn").onclick=importPinImage;
+$("pinUrl").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();importPinImage()}});
+$("pinKeyword").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("pinSearchBtn").click()}});
+})();
+</script>
+<script>
+// PWA: ホーム画面に追加してアプリとして開けるようにする（https配信時のみ有効）
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
