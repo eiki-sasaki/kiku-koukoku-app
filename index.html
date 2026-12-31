@@ -488,6 +488,29 @@ body[data-view="preview"] .design-tools{width:min(520px,100%)}
   .score-chip .chip-label{display:none}
   #savePngMobile{padding:9px 12px;font-size:12px}
 }
+
+/* ===== share / draft / fix導線 ===== */
+.share-row{display:flex;gap:10px;width:min(460px,100%)}
+body[data-view="preview"] .share-row{width:min(520px,100%)}
+.share-row .save-btn{flex:1;width:auto;min-width:0}
+.share-btn{flex:none;min-height:58px;padding:0 26px;border:1px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:600;letter-spacing:.18em;text-indent:.18em;transition:transform .12s,opacity .15s}
+.share-btn:active{transform:scale(.98)}
+.share-btn:disabled{opacity:.55;cursor:wait}
+.intro-btn{border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;padding:8px 12px;min-height:40px}
+.fix-btn{margin-left:10px;border:1px solid var(--line);background:var(--orange-soft);color:var(--orange);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:700;letter-spacing:.08em;vertical-align:middle}
+.fix-btn:active{transform:scale(.96)}
+.draft-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line-soft);font-size:11.5px;color:var(--faint);letter-spacing:.03em}
+.draft-row button{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 16px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.08em;min-height:40px}
+.auth-guest{border-color:#cfc3ab;color:var(--ink);font-weight:600}
+#createFab{display:none}
+.field-flash{box-shadow:0 0 0 3px rgba(232,93,12,.45)!important;border-color:var(--orange)!important}
+@media(max-width:860px){
+ #createFab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:35;min-height:52px;padding:13px 30px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;letter-spacing:.14em;text-indent:.14em;box-shadow:0 18px 40px rgba(29,26,22,.3);white-space:nowrap}
+ body[data-view="create"] #createFab{display:block}
+ body[data-view="create"] main{padding-bottom:calc(176px + env(safe-area-inset-bottom))}
+ .share-btn{padding:0 20px}
+ .share-row .save-btn{letter-spacing:.12em;text-indent:.12em;font-size:14px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -507,15 +530,15 @@ body[data-view="preview"] .design-tools{width:min(520px,100%)}
 <label for="authPass">パスワード</label><input id="authPass" type="password" autocomplete="current-password" placeholder="4文字以上">
 <div class="auth-err" id="authErr" role="alert" aria-live="polite"></div>
 <button class="auth-main" id="authSubmit" type="button">アカウントを作成して始める</button>
-<button class="auth-guest" id="authGuest" type="button">ゲストで使う</button>
+<button class="auth-guest" id="authGuest" type="button">登録なしで今すぐ作る</button>
 <p class="auth-note">試作品：アカウント情報はこの端末の中だけに保存されます。<br>本番では安全なサーバーで管理します。<br><a href="terms.html">利用規約</a>　<a href="privacy.html">プライバシーポリシー</a></p>
 </div>
 </div>
 <header>
 <div class="brand"><span class="en">Psychology Ad Studio</span><h1>効く広告、はめ込むだけ<span class="dot">。</span></h1></div>
 <div class="appbar-actions"><div class="user-chip" id="userChip" hidden><span class="u-name" id="userName"></span><button id="logoutBtn" type="button">ログアウト</button></div>
-<button class="score-chip" id="toCheck" type="button"><span class="chip-label">心理学チェック</span><span class="b-score" id="bScore"></span></button>
-<button id="savePngMobile" type="button">PNG保存</button>
+<button class="score-chip" id="toCheck" type="button" aria-label="心理学チェックを見る"><span class="chip-label">心理学チェック</span><span class="b-score" id="bScore"></span></button>
+<button id="savePngMobile" type="button" aria-label="広告をPNG画像で保存する">PNG保存</button>
 </div>
 </header>
 <div class="shell">
@@ -552,9 +575,9 @@ body[data-view="preview"] .design-tools{width:min(520px,100%)}
 <button data-t="event" class="on">イベント告知</button><button data-t="product">商品販売</button><button data-t="member">メンバー募集</button><button data-t="brand">認知・CM風</button>
 </div>
 <div class="purpose-hint" id="purposeHint"></div>
-<label for="headline">見出し（15文字まで）</label><input id="headline" value="朝カフェ、はじめます"><div class="hint" id="count"></div>
+<label for="headline">見出し（15文字まで）</label><input id="headline" value="朝カフェ、はじめます" placeholder="例：朝カフェ、はじめます" autocomplete="off"><div class="hint" id="count"></div>
 <div class="type-hint" id="typeHint"><span><b>数字</b>「3日で〜」</span><span><b>ベネフィット</b>「〜できる」</span><span><b>期限</b>「今月まで」</span><span><b>問いかけ</b>「〜してない？」</span></div>
-<label for="sub">サブコピー</label><textarea id="sub" rows="2">焼きたてパンとコーヒーで、いい朝を。</textarea>
+<label for="sub">サブコピー</label><textarea id="sub" rows="2" placeholder="例：焼きたてパンとコーヒーで、いい朝を。">焼きたてパンとコーヒーで、いい朝を。</textarea>
 <label for="photo">写真</label><input id="photo" type="file" accept="image/*">
 <div class="pin-panel" aria-label="Pinterest連携">
 <h3><span class="p-mark" aria-hidden="true">P</span>Pinterestから探す・取り込む</h3>
@@ -564,14 +587,15 @@ body[data-view="preview"] .design-tools{width:min(520px,100%)}
 <div class="pin-err" id="pinErr" role="alert" aria-live="polite"></div>
 <div class="pin-rights">権利の注意：Pinterestの画像は他人の作品です。商用利用は、権利者の許可があるものだけにしてください。参考・インスピレーションとしての利用を推奨します。</div>
 </div>
-<div class="row row-stack"><div><label for="meta">日時・場所</label><input id="meta" value="1/12（月）8:00〜 橋本駅前"></div>
-<div><label for="brand">店名・ブランド名</label><input id="brand" value="CAFE TSUMUGI"></div></div>
+<div class="row row-stack"><div><label for="meta">日時・場所</label><input id="meta" value="1/12（月）8:00〜 橋本駅前" placeholder="例：1/12（月）8:00〜 橋本駅前" autocomplete="off"></div>
+<div><label for="brand">店名・ブランド名</label><input id="brand" value="CAFE TSUMUGI" placeholder="例：CAFE TSUMUGI" autocomplete="off"></div></div>
 <label class="check-row" for="noPrice"><input id="noPrice" type="checkbox" checked>値段を入れない<span class="sub-note">認知・CM風／値段なしの告知はこちら</span></label>
-<div class="row"><div><label for="price">価格（円・空欄なら出ません）</label><input id="price" type="number" value="" disabled></div>
-<div><label for="old">通常価格（円）</label><input id="old" type="number" value="" disabled></div></div>
-<label for="voice">お客さんの声（本物だけ・空欄なら出ません）</label><textarea id="voice" rows="2">「朝から元気が出ました」参加者12名</textarea>
-<label for="limit">締切・残り（本当のことだけ・空欄なら出ません）</label><input id="limit" value="申込は1/10まで・残り5席">
-<label for="cta">ボタンの言葉（空欄ならボタンなし）</label><input id="cta" value="申し込む">
+<div class="row"><div><label for="price">価格（円・空欄なら出ません）</label><input id="price" type="number" inputmode="numeric" value="" placeholder="例：2980" disabled></div>
+<div><label for="old">通常価格（円）</label><input id="old" type="number" inputmode="numeric" value="" placeholder="例：3980" disabled></div></div>
+<label for="voice">お客さんの声（本物だけ・空欄なら出ません）</label><textarea id="voice" rows="2" placeholder="本当の声だけ。例：「朝から元気が出ました」参加者12名">「朝から元気が出ました」参加者12名</textarea>
+<label for="limit">締切・残り（本当のことだけ・空欄なら出ません）</label><input id="limit" value="申込は1/10まで・残り5席" placeholder="本当のことだけ。例：申込は1/10まで・残り5席" autocomplete="off">
+<label for="cta">ボタンの言葉（空欄ならボタンなし）</label><input id="cta" value="申し込む" placeholder="例：申し込む" autocomplete="off">
+<div class="draft-row"><span>入力内容はこの端末に自動保存されます。閉じても続きから作れます。</span><button id="draftReset" type="button">リセット</button></div>
 </section>
 <div id="stageSlotCreate"></div>
 </div>
@@ -606,8 +630,9 @@ body[data-view="preview"] .design-tools{width:min(520px,100%)}
 <div id="pPriceWrap"><span class="old" id="pOld"></span><span class="price" id="pPrice"></span></div>
 <div class="meta" id="pLimit" contenteditable="true" data-ph="締切・残り" aria-label="締切・残り（直接編集）"></div><div class="cta" id="pCta" contenteditable="true" data-ph="ボタン" aria-label="ボタンの言葉（直接編集）"></div>
 </div></div>
-<button class="save-btn" id="savePng" type="button">PNG画像で保存する</button>
-<div class="save-note" id="saveNote">選んだサイズで保存されます（縦1080×1440／正方形1080×1080／ストーリーズ1080×1920）。保存した画像はそのまま投稿・印刷に使えます。</div>
+<div class="share-row"><button class="save-btn" id="savePng" type="button">PNG画像で保存する</button><button class="share-btn" id="sharePng" type="button" aria-label="作った広告の画像をシェアする">シェア</button></div>
+<div class="save-note" id="saveNote">選んだサイズで保存されます（縦1080×1440／正方形1080×1080／ストーリーズ1080×1920）。「シェア」なら画像をそのまま投稿先へ送れます。</div>
+<button class="intro-btn" id="shareApp" type="button">このアプリを友だちに紹介する</button>
 </section>
 <section class="view view-check">
 <div class="view-head"><div class="en">Psychology Check</div><h2>効く理由を、確かめる</h2><p>8つの心理学の型で点検します。直し方も一緒に表示されます。</p></div>
@@ -653,6 +678,7 @@ body[data-view="preview"] .design-tools{width:min(520px,100%)}
 <div class="ob-actions"><button class="ob-skip" id="obSkip" type="button">スキップ</button><button class="ob-next" id="obNext" type="button">次へ</button></div>
 </div>
 </div>
+<button id="createFab" type="button" aria-label="仕上がりプレビューを見る">仕上がりを見る →</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -677,9 +703,9 @@ function syncNoPrice(){
 window.__syncNoPrice=syncNoPrice;
 function yen(n){return n>0?"¥"+Number(n).toLocaleString():""}
 function render(){
- const h=$("headline").value;
- $("count").textContent=h.length+" / 15文字"+(h.length>15?"　長すぎます。短くしましょう。":"");
- $("count").className="hint"+(h.length>15?" warn":"");
+ const h=$("headline").value,hLen=[...h].length;
+ $("count").textContent=hLen+" / 15文字"+(hLen>15?"　長すぎます。短くしましょう。":"");
+ $("count").className="hint"+(hLen>15?" warn":"");
  const setT=(id,val)=>{const el=$(id);if(document.activeElement!==el&&el.textContent!==val)el.textContent=val};
  setT("pBrand",$("brand").value);setT("pHead",h);setT("pSub",$("sub").value);
  setT("pMeta",$("meta").value);setT("pVoice",$("voice").value);
@@ -700,9 +726,9 @@ function render(){
  const price=Number($("price").value),old=Number($("old").value),hasPhoto=!!$("photoBox").dataset.img;
  const sub=$("sub").value.trim();
  const checks=[
- ["処理の流暢性",h.length>0&&h.length<=15,
-  h.length===0?(isBrand?"印象に残る一言を入れましょう。短いほど覚えられます":"見出しを入れましょう。何の広告か一言で。読みやすいものほど好まれます"):
-  h.length>15?`あと${h.length-15}文字削ると15文字以内に。短いほど3秒で伝わります`:
+ ["処理の流暢性",hLen>0&&hLen<=15,
+  hLen===0?(isBrand?"印象に残る一言を入れましょう。短いほど覚えられます":"見出しを入れましょう。何の広告か一言で。読みやすいものほど好まれます"):
+  hLen>15?`あと${hLen-15}文字削ると15文字以内に。短いほど3秒で伝わります`:
   isBrand?"短い一言で印象に残ります。読みやすいものほど好まれます":"15文字以内で3秒で伝わります。読みやすいものほど好まれます"],
  ["フォン・レストルフ効果",true,cta.length>0?"目立つ色はボタンの1か所だけ。1つだけ目立つと覚えられます":"目立つ色は細線だけ。写真と一言に視線が集まり、覚えられます"],
  ["視線誘導",hasPhoto,hasPhoto?"写真に視線が集まります。人の顔や商品が大きいとさらに効きます":"写真を1枚入れましょう。人の目や商品が大きく写るものだと視線が集まります"],
@@ -739,13 +765,28 @@ function render(){
   "ボタンが1つで迷いません。次にやることがはっきりしています"]];
  const ok=checks.filter(c=>c[1]).length;
  $("score").textContent=Math.round(ok/checks.length*100)+"点";
- $("checks").innerHTML=checks.map(c=>`<li>${c[1]?"○":"△"} <b>${c[0]}</b>：${c[2]}</li>`).join("");
+ const fixFields=["headline","cta","photo",isBrand?"sub":"voice","brand","price","limit","cta"];
+ $("checks").innerHTML=checks.map((c,i)=>`<li>${c[1]?"○":"△"} <b>${c[0]}</b>：${c[2]}${c[1]?"":` <button class="fix-btn" type="button" data-fix="${fixFields[i]}">直す →</button>`}</li>`).join("");
 }
 document.querySelectorAll("input,textarea").forEach(e=>e.addEventListener("input",render));
 let photoDataUrl="",photoImg=null;
 $("photo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
- const r=new FileReader();r.onload=()=>{photoDataUrl=r.result;photoImg=new Image();photoImg.src=photoDataUrl;
-  $("photoBox").style.backgroundImage=`url(${r.result})`;$("photoBox").textContent="";$("photoBox").dataset.img=1;render()};r.readAsDataURL(f)});
+ const r=new FileReader();r.onload=()=>{const img=new Image();
+  img.onload=()=>{let url=r.result;
+   const maxSide=Math.max(img.naturalWidth,img.naturalHeight);
+   // スマホ写真はそのままだと履歴・下書きに保存できない大きさになるため、ポスターに十分な大きさへ整える
+   if(maxSide>1600||url.length>700000){
+    const sc=Math.min(1,1600/maxSide),cv=document.createElement("canvas");
+    cv.width=Math.round(img.naturalWidth*sc);cv.height=Math.round(img.naturalHeight*sc);
+    const cx=cv.getContext("2d");cx.fillStyle="#ffffff";cx.fillRect(0,0,cv.width,cv.height);
+    cx.drawImage(img,0,0,cv.width,cv.height);
+    try{url=cv.toDataURL("image/jpeg",0.88)}catch(err){}
+   }
+   photoDataUrl=url;photoImg=new Image();photoImg.src=url;
+   $("photoBox").style.backgroundImage=`url(${url})`;$("photoBox").textContent="";$("photoBox").dataset.img=1;render();
+   if(window.__toast&&url!==r.result)window.__toast("写真を読み込みました（履歴に残しやすいサイズに整えました）")};
+  img.onerror=()=>{if(window.__toast)window.__toast("この写真は読み込めませんでした。別の写真を選んでください")};
+  img.src=r.result};r.readAsDataURL(f)});
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
  Object.entries(examples[b.dataset.t]).forEach(([k,v])=>$(k).value=v);syncNoPrice();render()});
@@ -774,11 +815,7 @@ function wrap(ctx,text,maxW){
  }
  return lines;
 }
-async function savePng(){
- const btns=[$("savePng"),$("savePngMobile")];
- btns.forEach(b=>{b.disabled=true});
- const orig=btns[0].textContent;btns[0].textContent="画像を作っています…";
- try{
+async function buildPng(){
   const cls=$("poster").className;
   const W=1080,H=cls.includes("story")?1920:cls.includes("square")?1080:1440;
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;
@@ -788,7 +825,7 @@ async function savePng(){
   const HEAD_FONT=D.font==="gothic"?FONT:D.font==="round"?'"Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif':SERIF;
   const isBrand=purposeType()==="brand";
   const pad=80,maxW=W-pad*2,radius=24;
-  const photoH=Math.round(H*(isBrand?(cls.includes("story")?0.52:cls.includes("square")?0.38:0.48):0.30));
+  const photoH=Math.round(H*(isBrand?(cls.includes("story")?0.52:cls.includes("square")?0.38:0.48):(cls.includes("story")?0.34:cls.includes("square")?0.23:0.30)));
   // 本体（角丸・白地・枠）
   rr(ctx,4,4,W-8,H-8,radius);ctx.fillStyle=D.bg||"#fff";ctx.fill();
   ctx.save();rr(ctx,4,4,W-8,H-8,radius);ctx.clip();
@@ -877,22 +914,92 @@ async function savePng(){
   rr(ctx,2,2,W-4,H-4,radius);ctx.strokeStyle="#e8e1d4";ctx.lineWidth=2;ctx.stroke();
   const blob=await new Promise(res=>cv.toBlob(res,"image/png"));
   if(!blob)throw new Error("toBlob failed");
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");a.href=url;a.download=`kiku-koukoku-${W}x${H}.png`;
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),4000);
-  btns[0].textContent="保存しました！投稿・印刷に使えます";if(window.__addHistory)window.__addHistory(true);
- }catch(err){
-  btns[0].textContent="保存できませんでした。もう一度押してください";
+  return {blob,W,H};
+}
+function downloadBlob(blob,W,H){
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download=`kiku-koukoku-${W}x${H}.png`;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+const APP_URL="https://kiku-koukoku-app.vercel.app/";
+async function copyText(t){
+ try{await navigator.clipboard.writeText(t);return true}catch(e){
+  const ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();let ok=false;
+  try{ok=document.execCommand("copy")}catch(err){}
+  ta.remove();return ok;
  }
- setTimeout(()=>{btns[0].textContent=orig;btns.forEach(b=>{b.disabled=false})},2600);
+}
+function setSaveBusy(busy,label){
+ [$("savePng"),$("savePngMobile"),$("sharePng")].forEach(b=>{if(b)b.disabled=busy});
+ if(label)$("savePng").textContent=label;
+}
+async function savePng(){
+ setSaveBusy(true,"画像を作っています…");
+ try{
+  const {blob,W,H}=await buildPng();
+  downloadBlob(blob,W,H);
+  $("savePng").textContent="保存しました！投稿・印刷に使えます";
+  if(window.__addHistory)window.__addHistory(true);
+  if(window.__toast)window.__toast("保存しました。「シェア」からそのまま投稿もできます");
+ }catch(err){
+  $("savePng").textContent="保存できませんでした。もう一度押してください";
+ }
+ setTimeout(()=>setSaveBusy(false,"PNG画像で保存する"),2600);
+}
+async function sharePng(){
+ const shareBtn=$("sharePng"),orig=shareBtn.textContent;
+ setSaveBusy(true);shareBtn.textContent="準備中…";
+ try{
+  const {blob,W,H}=await buildPng();
+  const file=new File([blob],`kiku-koukoku-${W}x${H}.png`,{type:"image/png"});
+  const headline=$("headline").value.trim();
+  const text=(headline?`「${headline}」の広告を作りました。`:"広告を作りました。")+"心理学の型にはめ込むだけで、効く広告が作れるアプリです。";
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({files:[file],title:"効く広告、はめ込むだけ。",text,url:APP_URL});
+   if(window.__addHistory)window.__addHistory(true);
+   if(window.__toast)window.__toast("シェアしました");
+  }else{
+   // 直接シェアできない端末では、保存して投稿してもらう導線に切り替える
+   downloadBlob(blob,W,H);
+   if(window.__addHistory)window.__addHistory(true);
+   if(window.__toast)window.__toast("この端末では直接シェアできないため、PNGを保存しました。保存した画像を投稿してください");
+  }
+ }catch(err){
+  if((!err||err.name!=="AbortError")&&window.__toast)window.__toast("シェアできませんでした。PNG保存から投稿してください");
+ }finally{
+  shareBtn.textContent=orig;setSaveBusy(false);
+ }
+}
+async function shareApp(){
+ const data={title:"効く広告、はめ込むだけ。",text:"心理学の型にはめ込むだけで、効くポスター／ネット広告が作れるアプリ。",url:APP_URL};
+ if(navigator.share){
+  try{await navigator.share(data);return}catch(err){if(err&&err.name==="AbortError")return}
+ }
+ const ok=await copyText(data.text+" "+APP_URL);
+ if(window.__toast)window.__toast(ok?"紹介文とリンクをコピーしました。貼って送ってください":"コピーできませんでした。URLは "+APP_URL);
 }
 $("savePng").onclick=savePng;
 $("savePngMobile").onclick=savePng;
+$("sharePng").onclick=sharePng;
+$("shareApp").onclick=shareApp;
 render();
 new MutationObserver(()=>{$("bScore").textContent=$("score").textContent}).observe($("score"),{childList:true});
 $("bScore").textContent=$("score").textContent;
 $("toCheck").onclick=()=>document.querySelector(".score-card").scrollIntoView({behavior:"smooth"});
+window.__toast=msg=>{const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t.__timer);t.__timer=setTimeout(()=>t.classList.remove("show"),3400)};
+$("checks").addEventListener("click",e=>{
+ const b=e.target.closest("[data-fix]");if(!b)return;
+ const tab=document.querySelector('.app-tab[data-view="create"]');if(tab)tab.click();
+ setTimeout(()=>{
+  let el=$(b.dataset.fix);if(!el)return;
+  if(el.disabled&&b.dataset.fix==="price"){$("noPrice").click();el=$("price")}
+  el.scrollIntoView({behavior:"smooth",block:"center"});
+  el.classList.add("field-flash");setTimeout(()=>el.classList.remove("field-flash"),1800);
+  if(el.type!=="file")setTimeout(()=>{try{el.focus({preventScroll:true})}catch(err){el.focus()}},380);
+ },60);
+});
 </script>
 
 <script>
@@ -909,7 +1016,7 @@ $("toCheck").onclick=()=>document.querySelector(".score-card").scrollIntoView({b
  }
  function setView(view,anim=true){
    document.body.dataset.view=view;
-   tabs.forEach(t=>t.classList.toggle("on",t.dataset.view===view));
+   tabs.forEach(t=>{t.classList.toggle("on",t.dataset.view===view);if(t.dataset.view===view)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")});
    placeStage(view);
    window.scrollTo({top:0,behavior:"instant"});
    if(anim){
@@ -1183,7 +1290,16 @@ const EXAMPLES=[
  {img:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80&auto=format&fit=crop",industry:"ジム",type:"brand",g:"g8",r:"r-mid",design:{font:"gothic",accent:"#e85d0c",bg:"#1d1a16"},tags:["単純接触","ベネフィット"],data:{headline:"積み上げる、毎日を。",sub:"強さは、一日では作れない。だから、ここで。",meta:"",brand:"STUDIO TSUMU",price:"",old:"",voice:"",limit:"",cta:""}},
  {img:"https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800&q=80&auto=format&fit=crop",industry:"美容室",type:"brand",g:"g5",r:"r-sq",design:{font:"serif",accent:"#9c5558",bg:"#ffffff"},tags:["視線誘導","単純接触"],data:{headline:"いつもの私に、光を。",sub:"窓辺の席で、ゆっくり整う時間をお届けします。",meta:"— 店の雰囲気紹介",brand:"SALON HINOKI",price:"",old:"",voice:"",limit:"",cta:""}},
  {img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80&auto=format&fit=crop",industry:"イベント",type:"brand",g:"g4",r:"r-short",design:{font:"round",accent:"#46536e",bg:"#faf8f4"},tags:["処理の流暢性","単純接触"],data:{headline:"夏の知らせ、届きました",sub:"海の家、今年も開きます。また、あの浜辺で会いましょう。",meta:"— 季節の挨拶",brand:"UMI NO IE AO",price:"",old:"",voice:"",limit:"",cta:""}},
- {img:"https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80&auto=format&fit=crop",industry:"飲食",type:"brand",g:"g2",r:"r-mid",design:{font:"serif",accent:"#33503f",bg:"#ffffff"},tags:["単純接触","視線誘導"],data:{headline:"街の景色に、なろう",sub:"通りの角の、小さな灯り。帰り道に思い出してください。",meta:"",brand:"SHOKUDO TSUKI",price:"",old:"",voice:"",limit:"",cta:""}}
+ {img:"https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80&auto=format&fit=crop",industry:"飲食",type:"brand",g:"g2",r:"r-mid",design:{font:"serif",accent:"#33503f",bg:"#ffffff"},tags:["単純接触","視線誘導"],data:{headline:"街の景色に、なろう",sub:"通りの角の、小さな灯り。帰り道に思い出してください。",meta:"",brand:"SHOKUDO TSUKI",price:"",old:"",voice:"",limit:"",cta:""}},
+{img:"https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=800&q=80&auto=format&fit=crop",industry:"宿泊",type:"product",g:"g4",r:"r-tall",design:{font:"serif",accent:"#46536e",bg:"#faf8f4"},tags:["ベネフィット","アンカリング"],data:{headline:"雪の宿で、深呼吸",sub:"朝食付きの小さな宿。雪景色を眺めて、ゆっくり過ごす週末を。",meta:"週末・祝前日も同料金／駅から送迎あり",brand:"YADO YUKINO",price:"12800",old:"15800",voice:"",limit:"冬の週末は早めの予約がおすすめ",cta:"空きを見る"}},
+ {img:"https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=800&q=80&auto=format&fit=crop",industry:"リラクゼーション",type:"product",g:"g5",r:"r-mid",design:{font:"serif",accent:"#9c5558",bg:"#faf8f4"},tags:["数字","ベネフィット"],data:{headline:"60分、からだを休める",sub:"初回限定の全身ケア。仕事帰りに寄れる、駅近くの小さなサロンです。",meta:"平日21時まで受付／駅から徒歩4分",brand:"YASUMI SALON",price:"3980",old:"5500",voice:"",limit:"初回価格は今月末まで",cta:"予約する"}},
+ {img:"https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=800&q=80&auto=format&fit=crop",industry:"ペット",type:"member",g:"g6",r:"r-mid",design:{font:"gothic",accent:"#33503f",bg:"#ffffff"},tags:["問いかけ","ベネフィット"],data:{headline:"愛犬と、もっと仲良く",sub:"少人数のしつけ教室。散歩の引っ張りや吠えを、一緒に練習します。",meta:"毎週日曜 10:00〜 公園の広場・1回参加OK",brand:"DOG CLASS SORA",price:"3000",old:"",voice:"",limit:"見学・体験は随時受付中",cta:"体験を申し込む"}},
+ {img:"https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?w=800&q=80&auto=format&fit=crop",industry:"農家・直売",type:"product",g:"g1",r:"r-tall",design:{font:"round",accent:"#e85d0c",bg:"#ffffff"},tags:["アンカリング","損失回避"],data:{headline:"秋の実りを、贈り物に",sub:"収穫したてのりんご詰め合わせ。ご自宅用にも、贈り物にもどうぞ。",meta:"全国配送・熨斗対応可",brand:"HATAKE DIRECT",price:"2980",old:"3480",voice:"",limit:"収穫分がなくなり次第終了",cta:"注文する"}},
+ {img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80&auto=format&fit=crop",industry:"写真館",type:"event",g:"g4",r:"r-sq",design:{font:"serif",accent:"#46536e",bg:"#ffffff"},tags:["ベネフィット","損失回避"],data:{headline:"卒業の笑顔、残そう",sub:"卒業・入学の記念撮影会。家族みんなで写れる、春の特別プランです。",meta:"3月の土・日 10:00〜17:00 スタジオにて",brand:"PHOTO STUDIO HIKARI",price:"9800",old:"12800",voice:"",limit:"予約は撮影希望日の1週間前まで",cta:"予約する"}},
+ {img:"https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800&q=80&auto=format&fit=crop",industry:"地域活動",type:"member",g:"g2",r:"r-mid",design:{font:"round",accent:"#33503f",bg:"#faf8f4"},tags:["問いかけ","単純接触"],data:{headline:"届ける手、一緒に",sub:"食品の仕分け・配達をお手伝いするボランティアを募集しています。",meta:"月2回・土曜午前／公民館集合",brand:"MACHI NO WA",price:"",old:"",voice:"",limit:"見学だけでも歓迎です",cta:"参加を申し込む"}},
+ {img:"https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=800&q=80&auto=format&fit=crop",industry:"スイーツ",type:"product",g:"g5",r:"r-tall",design:{font:"serif",accent:"#9c5558",bg:"#faf8f4"},tags:["損失回避","視線誘導"],data:{headline:"大切な人へ、甘い気持ち",sub:"バレンタイン限定のチョコレート詰め合わせ。手書きカードを添えられます。",meta:"店頭販売・オンライン注文可",brand:"AMAI JIKAN",price:"2480",old:"",voice:"",limit:"2月14日までの限定販売",cta:"注文する"}},
+ {img:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80&auto=format&fit=crop",industry:"本屋・雑貨",type:"brand",g:"g7",r:"r-tall",design:{font:"serif",accent:"#b08d57",bg:"#faf8f4"},tags:["単純接触","視線誘導"],data:{headline:"秋の夜は、本と。",sub:"灯りの下で出会う一冊が、季節を少し豊かにしてくれる。",meta:"— 秋の読書のごあいさつ",brand:"BOOKS AKARI",price:"",old:"",voice:"",limit:"",cta:""}},
+ {img:"https://images.unsplash.com/photo-1498931299472-f7a63a5a1cfa?w=800&q=80&auto=format&fit=crop",industry:"イベント",type:"event",g:"g8",r:"r-mid",design:{font:"round",accent:"#e85d0c",bg:"#1d1a16"},tags:["単純接触","損失回避"],data:{headline:"夏まつり、今年も開催",sub:"屋台と盆踊り、そして花火。家族みんなで、夏の夜を楽しもう。",meta:"8月第1土曜 17:00〜 公園広場",brand:"MACHI NATSU MATSURI",price:"0",old:"",voice:"",limit:"雨天の場合は翌日に順延",cta:"詳しく見る"}}
 ];
 function yen(v){const n=Number(v);return n>0?"¥"+n.toLocaleString():""}
 let galleryFilter="all",industryFilter="all";
@@ -1228,8 +1344,10 @@ function applyExample(e){
  if(e.design&&window.__applyDesign)window.__applyDesign(e.design);
  if(window.__syncNoPrice)window.__syncNoPrice();
  render();renderAiPoints();
- const tab=document.querySelector('.app-tab[data-view="create"]');if(tab)tab.click();
- const toast=$("toast");toast.textContent="写真入りの完成形を読み込みました。自分の言葉と写真にはめ替えてください";
+ // スマホは「作る」でポスターが見えないため、完成形が見えるプレビューへ直行する
+ const mobile=window.innerWidth<=860;
+ const tab=document.querySelector('.app-tab[data-view="'+(mobile?"preview":"create")+'"]');if(tab)tab.click();
+ const toast=$("toast");toast.textContent=mobile?"完成形を読み込みました。気に入ったらそのまま保存・シェア、直すときは「作る」へ":"写真入りの完成形を読み込みました。自分の言葉と写真にはめ替えてください";
  toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2600);
 }
 document.querySelectorAll(".chip[data-filter]").forEach(c=>c.onclick=()=>{
@@ -1369,6 +1487,73 @@ async function importPinImage(){
 $("pinImportBtn").onclick=importPinImage;
 $("pinUrl").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();importPinImage()}});
 $("pinKeyword").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("pinSearchBtn").click()}});
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const FIELDS=["headline","sub","meta","brand","price","old","voice","limit","cta"];
+const KEY="kiku_draft_v1";
+let timer=null,restoring=true;
+function currentType(){const b=document.querySelector(".tabs button.on");return b?b.dataset.t:"event"}
+function currentSize(){const b=document.querySelector(".sizes button.on");return b?b.dataset.s:""}
+function saveDraft(){
+ if(restoring)return;
+ const data={};FIELDS.forEach(f=>data[f]=$(f).value);
+ const photo=(typeof photoDataUrl!=="undefined"&&photoDataUrl&&photoDataUrl.length<700000)?photoDataUrl:"";
+ try{localStorage.setItem(KEY,JSON.stringify({type:currentType(),size:currentSize(),data,photo,at:Date.now()}))}catch(e){}
+}
+function schedule(){clearTimeout(timer);timer=setTimeout(saveDraft,400)}
+/* 下書き復元（リロード・誤って閉じても続きから作れる） */
+try{
+ const d=JSON.parse(localStorage.getItem(KEY)||"null");
+ if(d&&d.data){
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t===d.type));
+  FIELDS.forEach(f=>{if(d.data[f]!==undefined)$(f).value=d.data[f]});
+  document.querySelectorAll(".sizes button").forEach(x=>x.classList.toggle("on",x.dataset.s===(d.size||"")));
+  $("poster").className="poster "+(d.size||"")+(window.__design&&window.__design.font!=="serif"?" font-"+window.__design.font:"");
+  if(d.photo){
+   photoDataUrl=d.photo;photoImg=new Image();photoImg.crossOrigin="anonymous";photoImg.src=d.photo;
+   $("photoBox").style.backgroundImage="url("+d.photo+")";$("photoBox").textContent="";$("photoBox").dataset.img=1;
+  }
+  if(window.__syncNoPrice)window.__syncNoPrice();
+  render();
+  $("headline").dispatchEvent(new Event("input",{bubbles:true}));
+ }
+}catch(e){}
+restoring=false;
+FIELDS.forEach(f=>$(f).addEventListener("input",schedule));
+$("poster").addEventListener("input",schedule);
+document.querySelectorAll(".tabs button,.sizes button,.app-tab").forEach(b=>b.addEventListener("click",schedule));
+new MutationObserver(schedule).observe($("photoBox"),{attributes:true,attributeFilter:["style","data-img"]});
+/* リセット */
+$("draftReset").onclick=()=>{
+ try{localStorage.removeItem(KEY)}catch(e){}
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t==="event"));
+ const def={headline:"朝カフェ、はじめます",sub:"焼きたてパンとコーヒーで、いい朝を。",meta:"1/12（月）8:00〜 橋本駅前",brand:"CAFE TSUMUGI",price:"",old:"",voice:"「朝から元気が出ました」参加者12名",limit:"申込は1/10まで・残り5席",cta:"申し込む"};
+ FIELDS.forEach(f=>$(f).value=def[f]);
+ photoDataUrl="";photoImg=null;$("photo").value="";
+ $("photoBox").style.backgroundImage="";$("photoBox").textContent="写真がここに入ります";delete $("photoBox").dataset.img;
+ if(window.__syncNoPrice)window.__syncNoPrice();
+ render();$("headline").dispatchEvent(new Event("input",{bubbles:true}));
+ if(window.__toast)window.__toast("最初から作り直せます");
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+/* スマホ「作る」画面から完成形へ1タップ */
+$("createFab").onclick=()=>{const tab=document.querySelector('.app-tab[data-view="preview"]');if(tab)tab.click()};
+/* 認証フォームでEnter送信 */
+["authName","authEmail","authPass"].forEach(id=>$(id).addEventListener("keydown",e=>{
+ if(e.key==="Enter"){e.preventDefault();$("authSubmit").click()}
+}));
+/* オンボーディングをEscで閉じる */
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&!$("onboard").hidden)$("obSkip").click();
+});
+/* 選択状態（.on）を支援技術にも伝える */
+const pressedSel=".tabs button,.sizes button,.chip,.dt-btn,[data-photo-pos]";
+function syncPressed(){document.querySelectorAll(pressedSel).forEach(b=>b.setAttribute("aria-pressed",b.classList.contains("on")?"true":"false"))}
+syncPressed();
+new MutationObserver(syncPressed).observe(document.body,{attributes:true,attributeFilter:["class"],subtree:true});
 })();
 </script>
 <script>
