@@ -4,8 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>プライバシーポリシー｜効く広告、はめ込むだけ。</title>
+<meta name="description" content="「効く広告、はめ込むだけ。」のプライバシーポリシー。現在は端末内保存であること、AI利用時にGeminiへ送信される範囲を説明しています。">
+<link rel="canonical" href="https://kiku-koukoku-app.vercel.app/privacy.html">
 <meta name="theme-color" content="#faf8f4">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kiku-koukoku-app.vercel.app/privacy.html">
+<meta property="og:site_name" content="効く広告、はめ込むだけ。">
+<meta property="og:title" content="プライバシーポリシー｜効く広告、はめ込むだけ。">
+<meta property="og:description" content="現在は端末内保存であること、AI利用時にGeminiへ送信される範囲を説明しています。">
+<meta property="og:image" content="https://kiku-koukoku-app.vercel.app/icons/icon-512.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="プライバシーポリシー｜効く広告、はめ込むだけ。">
+<meta name="twitter:description" content="現在は端末内保存であること、AI利用時にGeminiへ送信される範囲を説明しています。">
+<meta name="twitter:image" content="https://kiku-koukoku-app.vercel.app/icons/icon-512.png">
 <style>
 :root{--bg:#faf8f4;--ink:#1d1a16;--muted:#8a8175;--line:#e8e1d4;--orange:#e85d0c;
 --serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
@@ -18,47 +31,64 @@ h1{font-family:var(--serif);font-size:30px;font-weight:600;margin:8px 0 4px}
 h2{font-family:var(--serif);font-size:18px;margin:36px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
 p,li{font-size:14.5px}ul{padding-left:1.3em}
 a{color:var(--orange);text-decoration:none}
+a:hover{text-decoration:underline}
 .back{display:inline-block;margin-top:48px;font-size:14px}
 .note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:13.5px}
+.note p:first-child{margin-top:0}.note p:last-child{margin-bottom:0}
+.foot-links{margin-top:16px;font-size:14px;color:var(--muted)}
 </style>
 </head>
 <body>
 <main>
 <div class="en">Privacy Policy</div>
 <h1>プライバシーポリシー<span class="dot">。</span></h1>
-<p class="date">最終更新：2026年12月30日（下書き）</p>
+<p class="date">制定日：2026年12月31日</p>
 
-<p>「効く広告、はめ込むだけ。」（以下「本アプリ」）における、利用者の情報の取り扱いについて説明します。</p>
+<p>「効く広告、はめ込むだけ。」（以下「本アプリ」）における、利用者の情報の取り扱いについて説明します。本アプリは、集める情報をできるだけ少なくすることを方針としています。</p>
 
-<h2>1. 取得する情報</h2>
-<ul>
-<li>アカウント情報：名前、メールアドレス</li>
-<li>作成した広告の内容：見出し、写真、価格などの入力内容と履歴</li>
-<li>AI機能を使うときに入力された広告の内容（見出し案の生成のため）</li>
-</ul>
-
-<h2>2. 現在の保存方法について</h2>
+<h2>1. 現在の保存方法（端末内保存です）</h2>
 <div class="note">
-<p>現在の試作品版では、アカウント情報と作成履歴は、利用者の端末の中（ブラウザのlocalStorage）にだけ保存されます。運営者のサーバーには送信されません。ブラウザのデータを削除すると、これらの情報も消えます。</p>
+<p>現在、アカウント情報（名前・メールアドレス・パスワード）、作成履歴（見出し・写真・価格などの入力内容）、デザイン設定は、<strong>利用者の端末の中（ブラウザのlocalStorage）にだけ保存</strong>されます。運営者のサーバーには送信・保存されず、運営者がその内容を見ることもできません。</p>
+<p>そのため、ブラウザのデータを削除すると、これらの情報も消えます。端末を変えた場合も引き継がれません。運営者側で復旧することはできませんので、大切な広告はPNG保存などで手元にも残してください。また、他の人と共有する端末では、保存された内容を他の人が見られる可能性があることにご注意ください。</p>
 </div>
-<p>将来、サーバー保存（アカウントの本物化）に切り替える場合は、このポリシーを更新し、保存先と管理方法を明記します。</p>
 
-<h2>3. AI機能と外部送信</h2>
-<p>AI機能を使うと、入力した広告の内容（店名、見出し、価格など）が、案の生成のためにAIサービス提供者（Google Gemini API）へ送信されます。個人を特定する情報（パスワードなど）は送信しません。AIにつながらない場合は、端末の中の型で案を作り、外部送信は行いません。</p>
+<h2>2. AI機能と外部送信（Geminiへの送信範囲）</h2>
+<p>AI機能（見出し案・サブコピー案・改善提案の生成）を使うと、案を作るために、次の入力内容だけが本アプリのサーバー（Vercel上の処理）を経由して、AIサービス提供者であるGoogleのGemini APIへ送信されます。</p>
+<ul>
+<li>広告の種類（イベント告知／商品販売／メンバー募集／認知・CM風）</li>
+<li>店名・ブランド名、今の見出し、サブコピー</li>
+<li>日時・場所、価格・通常価格、お客さんの声、締切・残り、ボタンの言葉</li>
+<li>心理学チェックで弱いと判定された項目</li>
+</ul>
+<p><strong>アカウントの名前・メールアドレス・パスワード、アップロードした写真は、AIへ送信されません。</strong>送信された内容の取り扱いは、Googleの利用規約・プライバシーポリシーに従います。個人情報や秘密にすべき情報は、AIへの入力欄に書かないでください。</p>
+<p>AIにつながらない場合は、端末の中の型（ルールベース）で案を作り、外部送信は行いません。</p>
 
-<h2>4. 写真について</h2>
-<p>アップロードした写真は、広告のプレビューとPNG保存のために端末の中で使われます。履歴に保存した場合も、現在の試作品版では端末の中だけに残ります。</p>
+<h2>3. 写真について</h2>
+<p>アップロードした写真は、広告のプレビューとPNG保存のために端末の中で使われます。履歴に保存した場合も、現在は端末の中だけに残り、運営者のサーバーやAIへ送信されることはありません。</p>
+<p>テンプレートの作例写真は、フリー素材サービスUnsplashから読み込んでいます。読み込みの際、通信に必要な情報（IPアドレスなど）がUnsplash側へ伝わる場合があります。また、Pinterest検索などの外部リンクを開いた場合、その先のサービスの取り扱いは各サービスのポリシーに従います。</p>
+
+<h2>4. アクセス情報・Cookieについて</h2>
+<p>本アプリ自体は、アクセス解析ツールや広告配信のためのCookieを使用していません。ただし、本アプリの配信基盤（Vercel）や前項の外部サービスの仕組み上、IPアドレスなどの通信情報が各事業者側で記録される場合があります。</p>
 
 <h2>5. 第三者への提供</h2>
-<p>法令に基づく場合を除き、利用者の情報を第三者に販売・提供することはありません。</p>
+<p>法令に基づく場合、および第2条・第3条に記載した外部送信・外部読み込みの場合を除き、利用者の情報を第三者に販売・提供することはありません。</p>
 
-<h2>6. お問い合わせ</h2>
-<p>このポリシーに関するお問い合わせ先は、正式公開時にここへ記載します。</p>
+<h2>6. 将来のサーバー保存（Supabase導入）について</h2>
+<p>将来、アカウントや履歴をサーバーで保存する仕組み（Supabaseの導入など）に切り替える場合は、<strong>その導入時に本ポリシーを更新し、保存先・保存する情報・管理方法・削除方法を明記</strong>します。更新前に、現在の端末内データが自動でサーバーへ移行されることはありません。</p>
 
 <h2>7. ポリシーの変更</h2>
-<p>このポリシーは、必要に応じて変更する場合があります。変更後は、本ページへの掲載をもって効力を生じます。</p>
+<p>このポリシーは、必要に応じて変更する場合があります。変更後は、本ページへの掲載をもって効力を生じます。重要な変更の場合は、可能な範囲で本アプリ内や公式Instagramでもお知らせします。</p>
+
+<h2>8. お問い合わせ</h2>
+<p>このポリシーに関するお問い合わせは、公式Instagramアカウントへのダイレクトメッセージで受け付けています。</p>
+<div class="note">
+<p>公式Instagram：<a href="https://www.instagram.com/giraffe.2739047/" target="_blank" rel="noopener noreferrer">@giraffe.2739047</a><br>
+※ユーザー名は今後 <strong>@kiku.koukoku</strong> への変更を予定しています。リンクが開けない場合は、Instagramで「kiku.koukoku」を検索してください。</p>
+</div>
+<p>返信までお時間をいただく場合があります。個人のメールアドレスでのお問い合わせは受け付けていません。なお現在は端末内保存のため、運営者が利用者の保存データを開示・削除することはできません（データは利用者の端末の中にあります）。</p>
 
 <a class="back" href="index.html">← アプリに戻る</a>
+<div class="foot-links"><a href="terms.html">利用規約</a></div>
 </main>
 </body>
 </html>
