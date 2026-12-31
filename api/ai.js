@@ -58,7 +58,7 @@ export default async function handler(req, res) {
 {"ideas":[{"tag":"数字|ベネフィット|問いかけ|期限|社会的証明|世界観|季節|単純接触","field":"headline|sub","txt":"案の文"}],"points":[{"title":"項目名","advice":"直し方と、なぜ効くか"}]}
 ideas は見出し案4つ＋サブコピー案2つの計6つ。points は弱い点の数だけ（なければ空配列）。`;
 
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   try {
     const r = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
@@ -67,7 +67,7 @@ ideas は見出し案4つ＋サブコピー案2つの計6つ。points は弱い�
         headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: "application/json", temperature: 0.8 }
+          generationConfig: { responseMimeType: "application/json" }
         })
       }
     );
