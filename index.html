@@ -512,6 +512,182 @@ body[data-view="preview"] .share-row{width:min(520px,100%)}
  .share-row .save-btn{letter-spacing:.12em;text-indent:.12em;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== デザインタイプ（レイアウトの型）===== */
+.poster{position:relative}
+.dt-btn[data-layout-btn]{padding:7px 12px;font-size:12.5px}
+/* --- 全面写真型 full --- */
+.poster[data-layout="full"] .photo{position:absolute;inset:0;height:100%}
+.poster[data-layout="full"] .photo:not([data-img]){background:linear-gradient(160deg,#8a6a4a,#3d2c1e);color:rgba(255,255,255,.8);align-content:start;padding-top:6cqw;font-size:11px}
+.poster[data-layout="full"] .body{position:relative;z-index:1;justify-content:flex-end;color:#fff;padding:10cqw 7.5cqw 6.5cqw;background:linear-gradient(180deg,transparent 16%,rgba(12,9,6,.45) 48%,rgba(12,9,6,.9) 78%)}
+.poster[data-layout="full"] .kicker{opacity:.92}
+.poster[data-layout="full"] .sub{opacity:.94}
+.poster[data-layout="full"] .meta{align-self:flex-start;background:rgba(255,255,255,.16);padding:1.4cqw 3.8cqw;border-radius:999px;font-size:3.6cqw}
+.poster[data-layout="full"] .old{color:rgba(255,255,255,.65)}
+.poster[data-layout="full"].story .headline{font-size:9cqw}
+/* --- 大文字タイポ型 typo --- */
+.poster[data-layout="typo"] .body{order:1;padding:8cqw 7.5cqw 5.5cqw;gap:2.6cqw}
+.poster[data-layout="typo"] .photo{order:2;height:15%;margin:0 7.5cqw 7.5cqw;border-radius:6px;font-size:11px;letter-spacing:.22em}
+.poster[data-layout="typo"] .kicker{color:var(--poster-accent);opacity:1}
+.poster[data-layout="typo"] .headline{font-size:12.5cqw;line-height:1.28;font-weight:800;letter-spacing:.01em}
+.poster[data-layout="typo"] .sub{font-size:4.2cqw}
+.poster[data-layout="typo"] .price{font-size:8.6cqw;font-weight:800}
+.poster[data-layout="typo"] .cta{min-height:13cqw;font-size:4.8cqw}
+.poster[data-layout="typo"].square .photo{height:13%}
+.poster[data-layout="typo"].square .headline{font-size:11cqw}
+.poster[data-layout="typo"][data-mode="brand"] .headline{font-size:13.5cqw}
+/* --- 左右分割型 split --- */
+.poster[data-layout="split"]{flex-direction:row}
+.poster[data-layout="split"] .photo{width:45%;height:auto;align-self:stretch;padding:14px;font-size:11px;letter-spacing:.22em;line-height:2}
+.poster[data-layout="split"] .body{padding:7cqw 6cqw 6.5cqw;gap:2.2cqw}
+.poster[data-layout="split"] .headline{font-size:7.6cqw;line-height:1.45}
+.poster[data-layout="split"] .sub{font-size:3.7cqw}
+.poster[data-layout="split"] .meta{font-size:3.6cqw}
+.poster[data-layout="split"] .voice{font-size:3.7cqw}
+.poster[data-layout="split"] .price{font-size:6.8cqw}
+.poster[data-layout="split"] .cta{min-height:11.5cqw;font-size:4cqw;letter-spacing:.18em;text-indent:.18em}
+.poster[data-layout="split"].square .photo{width:42%}
+.poster[data-layout="split"].square .headline{font-size:7cqw}
+.poster[data-layout="split"].story .photo{width:43%}
+.poster[data-layout="split"].story .body{padding:8cqw 5.5cqw 7cqw}
+.poster[data-layout="split"][data-mode="brand"] .photo{width:50%}
+.poster[data-layout="split"][data-mode="brand"] .headline{font-size:8.4cqw}
+/* --- 余白ミニマル型 minimal --- */
+.poster[data-layout="minimal"] .photo{height:25%;margin:8.5cqw 8.5cqw 0;border-radius:4px}
+.poster[data-layout="minimal"] .body{padding:7.5cqw 9cqw 8cqw;gap:3cqw}
+.poster[data-layout="minimal"] .kicker{font-size:2.8cqw;letter-spacing:.42em;opacity:.55}
+.poster[data-layout="minimal"] .kicker::before{width:6cqw}
+.poster[data-layout="minimal"] .headline{font-size:7.6cqw;line-height:1.55;font-weight:500;letter-spacing:.06em}
+.poster[data-layout="minimal"] .sub{font-size:3.7cqw;line-height:1.95;opacity:.7}
+.poster[data-layout="minimal"] .meta{font-size:3.5cqw;font-weight:500;letter-spacing:.18em}
+.poster[data-layout="minimal"] .voice{border-left:0;border-top:1px solid color-mix(in srgb,var(--poster-ink) 22%,transparent);padding:3cqw 0 0;font-size:3.7cqw}
+.poster[data-layout="minimal"] .price{font-size:6.4cqw;font-weight:500}
+.poster[data-layout="minimal"] .cta{background:transparent;color:var(--poster-ink);border:1px solid var(--poster-ink);border-radius:4px;min-height:11cqw;font-size:3.9cqw;letter-spacing:.34em;text-indent:.34em}
+.poster[data-layout="minimal"].square .photo{height:21%;margin:7cqw 7cqw 0}
+.poster[data-layout="minimal"].story .photo{height:27%}
+.poster[data-layout="minimal"][data-mode="brand"] .photo{height:34%}
+.poster[data-layout="minimal"][data-mode="brand"] .headline{font-size:8.6cqw}
+/* --- 枠ポスター型 frame --- */
+.poster[data-layout="frame"]::after{content:"";position:absolute;inset:3cqw;border:1.25cqw solid var(--poster-ink);border-radius:2cqw;pointer-events:none;z-index:3}
+.poster[data-layout="frame"] .photo{height:27%;margin:7.5cqw 7.5cqw 0;border-radius:3cqw}
+.poster[data-layout="frame"] .body{padding:5.5cqw 9cqw 9.5cqw;gap:2.4cqw}
+.poster[data-layout="frame"] .kicker{align-self:flex-start;background:var(--poster-accent);color:#fff;padding:1.6cqw 4.5cqw;border-radius:999px;transform:rotate(-3deg);transform-origin:left center;opacity:1;letter-spacing:.22em;font-size:3cqw}
+.poster[data-layout="frame"] .kicker::before{display:none}
+.poster[data-layout="frame"] .headline{font-size:9cqw;line-height:1.38;font-weight:800}
+.poster[data-layout="frame"] .price{color:var(--poster-accent);font-weight:800}
+.poster[data-layout="frame"] .cta{border-radius:999px}
+.poster[data-layout="frame"].square .photo{height:22%}
+.poster[data-layout="frame"].square .headline{font-size:8.2cqw}
+.poster[data-layout="frame"].story .photo{height:30%}
+.poster[data-layout="frame"][data-mode="brand"] .photo{height:36%}
+.poster[data-layout="frame"][data-mode="brand"] .headline{font-size:9.6cqw}
+/* --- 黒背景シネマ型 cinema --- */
+.poster[data-layout="cinema"]{--poster-bg:#1d1a16;--poster-ink:#f3ecdd;background:#1d1a16;color:#f3ecdd}
+.poster[data-layout="cinema"] .photo{height:44%;position:relative}
+.poster[data-layout="cinema"] .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,#1d1a16 98%)}
+.poster[data-layout="cinema"] .photo:not([data-img]){background:linear-gradient(160deg,#4a3a28,#211a12);color:rgba(243,236,221,.75)}
+.poster[data-layout="cinema"] .body{align-items:center;text-align:center;padding:4cqw 9cqw 7.5cqw;gap:2.6cqw}
+.poster[data-layout="cinema"] .kicker{justify-content:center;letter-spacing:.44em;text-indent:.44em;opacity:.75}
+.poster[data-layout="cinema"] .kicker::before{width:7cqw}
+.poster[data-layout="cinema"] .headline{letter-spacing:.1em;line-height:1.55;font-weight:500}
+.poster[data-layout="cinema"] .sub{opacity:.78;line-height:1.95}
+.poster[data-layout="cinema"] .meta{letter-spacing:.22em;font-weight:500}
+.poster[data-layout="cinema"] .voice{border-left:0;border-top:1px solid var(--poster-accent);padding:3cqw 2cqw 0;max-width:100%}
+.poster[data-layout="cinema"] .price{font-weight:500}
+.poster[data-layout="cinema"] .old{color:rgba(243,236,221,.55)}
+.poster[data-layout="cinema"] .cta{align-self:stretch;background:transparent;border:1px solid var(--poster-accent);color:#f3ecdd;border-radius:4px;letter-spacing:.4em;text-indent:.4em}
+.poster[data-layout="cinema"].square .photo{height:36%}
+.poster[data-layout="cinema"].story .photo{height:48%}
+.poster[data-layout="cinema"][data-mode="brand"] .photo{height:52%}
+.poster[data-layout="cinema"][data-mode="brand"] .headline{font-size:9.2cqw}
+
+
+/* 正方形は高さが短いので、各型とも文字を詰めて溢れを防ぐ */
+.poster[data-layout="full"].square .body{gap:1.3cqw;padding:6cqw 6.5cqw 5cqw}
+.poster[data-layout="full"].square .headline{font-size:6.6cqw}
+.poster[data-layout="full"].square .sub,.poster[data-layout="full"].square .voice{font-size:3.3cqw}
+.poster[data-layout="full"].square .price{font-size:6cqw}
+.poster[data-layout="full"].square .cta{min-height:10cqw;font-size:3.8cqw}
+.poster[data-layout="typo"].square .body{gap:1.8cqw;padding:6cqw 6.5cqw 4.5cqw}
+.poster[data-layout="typo"].square .headline{font-size:9.5cqw}
+.poster[data-layout="typo"].square .sub{font-size:3.6cqw}
+.poster[data-layout="typo"].square .price{font-size:7cqw}
+.poster[data-layout="typo"].square .cta{min-height:11cqw;font-size:4.2cqw}
+.poster[data-layout="split"].square .body{gap:1.5cqw;padding:5.5cqw 5cqw 5cqw}
+.poster[data-layout="split"].square .headline{font-size:6.2cqw}
+.poster[data-layout="split"].square .sub,.poster[data-layout="split"].square .voice{font-size:3.3cqw}
+.poster[data-layout="split"].square .meta{font-size:3.2cqw}
+.poster[data-layout="split"].square .price{font-size:5.8cqw}
+.poster[data-layout="split"].square .cta{min-height:10cqw;font-size:3.6cqw}
+.poster[data-layout="minimal"].square .photo{height:18%}
+.poster[data-layout="minimal"].square .body{gap:2cqw;padding:5.5cqw 7.5cqw 6cqw}
+.poster[data-layout="minimal"].square .headline{font-size:6.6cqw}
+.poster[data-layout="minimal"].square .sub,.poster[data-layout="minimal"].square .voice{font-size:3.3cqw}
+.poster[data-layout="minimal"].square .price{font-size:5.6cqw}
+.poster[data-layout="minimal"].square .cta{min-height:9.5cqw}
+.poster[data-layout="frame"].square .photo{height:19%}
+.poster[data-layout="frame"].square .body{gap:1.6cqw;padding:4.5cqw 8cqw 8cqw}
+.poster[data-layout="frame"].square .headline{font-size:7.4cqw}
+.poster[data-layout="frame"].square .sub,.poster[data-layout="frame"].square .voice{font-size:3.4cqw}
+.poster[data-layout="frame"].square .price{font-size:6.2cqw}
+.poster[data-layout="cinema"].square .photo{height:32%}
+.poster[data-layout="cinema"].square .body{gap:1.8cqw;padding:3cqw 8cqw 6cqw}
+.poster[data-layout="cinema"].square .headline{font-size:7cqw}
+.poster[data-layout="cinema"].square .sub,.poster[data-layout="cinema"].square .voice{font-size:3.4cqw}
+.poster[data-layout="cinema"].square .price{font-size:6.2cqw}
+
+/* ===== ギャラリーカード：型ごとの見た目 ===== */
+.pin-art{--pin-bg:#ffffff;--pin-ink:#1d1a16;--pin-accent:#e85d0c}
+.pin.lay-standard .pin-art,.pin.lay-typo .pin-art,.pin.lay-split .pin-art,.pin.lay-minimal .pin-art,.pin.lay-frame .pin-art{background:var(--pin-bg);color:var(--pin-ink)}
+.pin.lay-standard .pin-shade,.pin.lay-typo .pin-shade,.pin.lay-split .pin-shade,.pin.lay-minimal .pin-shade,.pin.lay-frame .pin-shade{display:none}
+.pin.lay-standard .p-head,.pin.lay-typo .p-head,.pin.lay-split .p-head,.pin.lay-minimal .p-head,.pin.lay-frame .p-head{text-shadow:none}
+.pin.lay-standard .p-sub2,.pin.lay-typo .p-sub2,.pin.lay-split .p-sub2,.pin.lay-minimal .p-sub2,.pin.lay-frame .p-sub2{text-shadow:none;opacity:.72}
+.pin.lay-standard .p-brand,.pin.lay-typo .p-brand,.pin.lay-split .p-brand,.pin.lay-minimal .p-brand,.pin.lay-frame .p-brand{opacity:.6}
+.pin.lay-standard .p-cta,.pin.lay-typo .p-cta,.pin.lay-split .p-cta,.pin.lay-frame .p-cta,.pin.lay-full .p-cta{background:var(--pin-accent)}
+.pin.lay-standard .pin-art{aspect-ratio:3/3.9}
+.pin.lay-standard .pin-photo{height:50%}
+.pin.lay-standard .p-head{font-size:20px}
+.pin.lay-standard .p-sub2{-webkit-line-clamp:1}
+.pin.lay-full .pin-shade{background:linear-gradient(180deg,rgba(20,16,12,.1),rgba(20,16,12,0) 34%,rgba(20,16,12,.6) 72%,rgba(20,16,12,.88))}
+.pin.lay-full .p-head{font-size:24px}
+.pin.lay-typo .pin-art{aspect-ratio:3/3.9;justify-content:flex-start;padding-bottom:36%}
+.pin.lay-typo .pin-photo{top:auto;bottom:0;height:24%}
+.pin.lay-typo .p-brand{color:var(--pin-accent);opacity:1}
+.pin.lay-typo .p-head{font-family:var(--sans);font-size:30px;font-weight:800;line-height:1.3}
+.pin.lay-split .pin-art{aspect-ratio:3/3.6;padding-left:calc(44% + 16px)}
+.pin.lay-split .pin-photo{width:44%}
+.pin.lay-split .p-head{font-size:19px}
+.pin.lay-minimal .pin-art{aspect-ratio:3/3.9;padding:18px 20px 20px}
+.pin.lay-minimal .pin-photo{top:16px;left:16px;width:calc(100% - 32px);height:40%;border-radius:6px}
+.pin.lay-minimal .p-brand{letter-spacing:.42em}
+.pin.lay-minimal .p-head{font-size:20px;font-weight:500;line-height:1.55}
+.pin.lay-minimal .p-cta{background:transparent;color:var(--pin-ink);border:1px solid var(--pin-ink);box-shadow:none}
+.pin.lay-frame .pin-art{aspect-ratio:3/3.9;padding:18px 26px 24px}
+.pin.lay-frame .pin-art.has-photo::before{display:block;content:"";position:absolute;inset:10px;width:auto;height:auto;aspect-ratio:auto;border-radius:10px;border:3px solid var(--pin-ink);background:none;top:10px;right:10px;z-index:3;pointer-events:none}
+.pin.lay-frame .pin-photo{top:24px;left:24px;width:calc(100% - 48px);height:42%;border-radius:6px}
+.pin.lay-frame .p-brand{align-self:flex-start;background:var(--pin-accent);color:#fff;opacity:1;padding:3px 12px;border-radius:999px;transform:rotate(-3deg);letter-spacing:.18em}
+.pin.lay-frame .p-head{font-size:21px;font-weight:800}
+.pin.lay-frame .p-price{color:var(--pin-accent);font-weight:700}
+.pin.lay-cinema .pin-art{aspect-ratio:3/3.6;background:#1d1a16;color:#f3ecdd;align-items:center;text-align:center}
+.pin.lay-cinema .pin-photo{height:46%}
+.pin.lay-cinema .pin-shade{background:linear-gradient(180deg,transparent 26%,#1d1a16 60%)}
+.pin.lay-cinema .p-brand{letter-spacing:.4em;text-indent:.4em;opacity:.75}
+.pin.lay-cinema .p-head{font-weight:500;letter-spacing:.1em;line-height:1.55}
+.pin.lay-cinema .p-sub2{opacity:.8}
+.pin.lay-cinema .p-row{justify-content:center}
+.pin.lay-cinema .p-cta{background:transparent;border:1px solid var(--pin-accent);color:#f3ecdd;box-shadow:none}
+@media(max-width:860px){
+ .pin.lay-standard .p-head{font-size:16px}
+ .pin.lay-full .p-head{font-size:19px}
+ .pin.lay-typo .p-head{font-size:22px}
+ .pin.lay-split .p-head{font-size:15.5px}
+ .pin.lay-minimal .p-head{font-size:16px}
+ .pin.lay-frame .p-head{font-size:17px}
+ .pin.lay-minimal .pin-photo{top:11px;left:11px;width:calc(100% - 22px)}
+ .pin.lay-frame .pin-photo{top:17px;left:17px;width:calc(100% - 34px)}
+ .pin.lay-frame .pin-art{padding:14px 20px 18px}
+ .pin.lay-split .pin-art{padding-left:calc(44% + 11px)}
+}
 </style>
 </head>
 <body>
@@ -554,7 +730,7 @@ body[data-view="preview"] .share-row{width:min(520px,100%)}
 </nav>
 <main>
 <section class="view view-discover">
-<div class="view-head"><div class="en">Templates</div><h2>効く型から、はじめよう。</h2><p>写真入りの完成形から選ぶだけ。気に入った広告をタップすれば、写真もデザインもそのまま「作る」に読み込まれます。あとは自分の言葉と写真にはめ替えるだけ。</p></div>
+<div class="view-head"><div class="en">Templates</div><h2>効く型から、はじめよう。</h2><p>写真入りの完成形から選ぶだけ。標準・全面写真・大文字・左右分割・余白・枠・シネマの7つの型があります。気に入った広告をタップすれば、写真も型もそのまま「作る」に読み込まれます。あとは自分の言葉と写真にはめ替えるだけ。</p></div>
 <div class="gallery-search"><label for="gallerySearch" style="margin-top:0">テンプレートを探す</label><input id="gallerySearch" type="search" placeholder="例：カフェ、ジム、イベント、パン…"></div>
 <div class="chips" role="group" aria-label="作例の絞り込み">
 <button class="chip on" data-filter="all" type="button">すべて</button>
@@ -564,6 +740,7 @@ body[data-view="preview"] .share-row{width:min(520px,100%)}
 <button class="chip" data-filter="brand" type="button">認知・CM風</button>
 </div>
 <div class="chips ind" id="industryChips" role="group" aria-label="業種の絞り込み"></div>
+<div class="chips ind" id="layoutChips" role="group" aria-label="デザインタイプの絞り込み"></div>
 <div class="masonry" id="galleryGrid"></div>
 <p class="hint" style="text-align:center;margin-top:8px">先頭の2件はこのアプリ自体の宣伝です。その他の作例はすべて架空のお店・団体です。値段なしの「認知・CM風」もあります。声・価格・締切は、自分の本当のものに置き換えてください。<br>作例写真: Unsplash（商用利用可のフリー素材）</p>
 </section>
@@ -606,6 +783,14 @@ body[data-view="preview"] .share-row{width:min(520px,100%)}
 </section>
 <section class="stage" id="stageEl">
 <div class="design-tools" aria-label="デザインツール">
+<div class="dt-row"><span class="dt-label">型</span>
+<button class="dt-btn on" data-layout-btn="standard" type="button">標準</button>
+<button class="dt-btn" data-layout-btn="full" type="button">全面写真</button>
+<button class="dt-btn" data-layout-btn="typo" type="button">大文字</button>
+<button class="dt-btn" data-layout-btn="split" type="button">左右分割</button>
+<button class="dt-btn" data-layout-btn="minimal" type="button">余白</button>
+<button class="dt-btn" data-layout-btn="frame" type="button">枠ポスター</button>
+<button class="dt-btn" data-layout-btn="cinema" type="button">シネマ</button></div>
 <div class="dt-row"><span class="dt-label">フォント</span>
 <button class="dt-btn f-serif on" data-font="serif" type="button">明朝</button>
 <button class="dt-btn" data-font="gothic" type="button">ゴシック</button>
@@ -619,7 +804,7 @@ body[data-view="preview"] .share-row{width:min(520px,100%)}
 <div class="dt-row"><span class="dt-label">写真の明るさ</span>
 <input class="dt-range" id="photoBright" type="range" min="70" max="130" step="1" value="100" aria-label="写真の明るさ">
 <span class="dt-val" id="photoBrightVal">100%</span></div>
-<div class="dt-hint">ポスターの文字は直接タップして編集できます。目立つ色はボタンと細線だけ——心理学の型は崩れません。空欄の項目はポスターに出ません。写真の位置・明るさはPNG保存にも反映されます。</div>
+<div class="dt-hint">「型」でレイアウトそのものを切り替えられます。ポスターの文字は直接タップして編集できます。目立つ色はボタンと細線だけ——心理学の型は崩れません。空欄の項目はポスターに出ません。型・写真の位置・明るさはPNG保存にも反映されます。</div>
 </div>
 <div class="sizes"><button data-s="" class="on">縦ポスター</button><button data-s="square">Instagram正方形</button><button data-s="story">ストーリーズ</button></div>
 <div class="poster" id="poster">
@@ -767,6 +952,7 @@ function render(){
  $("score").textContent=Math.round(ok/checks.length*100)+"点";
  const fixFields=["headline","cta","photo",isBrand?"sub":"voice","brand","price","limit","cta"];
  $("checks").innerHTML=checks.map((c,i)=>`<li>${c[1]?"○":"△"} <b>${c[0]}</b>：${c[2]}${c[1]?"":` <button class="fix-btn" type="button" data-fix="${fixFields[i]}">直す →</button>`}</li>`).join("");
+ if(window.__fitPoster)window.__fitPoster();
 }
 document.querySelectorAll("input,textarea").forEach(e=>e.addEventListener("input",render));
 let photoDataUrl="",photoImg=null;
@@ -798,7 +984,7 @@ $("noPrice").addEventListener("change",e=>{
 const fontCls=()=>window.__design&&window.__design.font!=="serif"?" font-"+window.__design.font:"";
 document.querySelectorAll(".sizes button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll(".sizes button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
- $("poster").className="poster "+b.dataset.s+fontCls()});
+ $("poster").className="poster "+b.dataset.s+fontCls();if(window.__fitPoster)window.__fitPoster()});
 /* ---------- PNG保存（canvas直接描画・外部ライブラリなし） ---------- */
 const SERIF='"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif';
 const FONT='-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif';
@@ -809,13 +995,13 @@ function wrap(ctx,text,maxW){
   if(!para){lines.push("");continue}
   let line="";
   for(const ch of para){
-   if(line&&ctx.measureText(line+ch).width>maxW){lines.push(line);line=ch}else line+=ch;
+   if(line&&ctx.measureText(line+ch).width>maxW&&!"、。！？）」』・…ー".includes(ch)){lines.push(line);line=ch}else line+=ch;
   }
   lines.push(line);
  }
  return lines;
 }
-async function buildPng(){
+async function buildPngStandard(){
   const cls=$("poster").className;
   const W=1080,H=cls.includes("story")?1920:cls.includes("square")?1080:1440;
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;
@@ -841,9 +1027,11 @@ async function buildPng(){
     const dw=photoImg.naturalWidth*s,dh=photoImg.naturalHeight*s;
     const adj=window.__photoAdj||{pos:"center",bright:100};
     const dy=adj.pos==="top"?0:adj.pos==="bottom"?photoH-dh:(photoH-dh)/2;
+    ctx.save();ctx.beginPath();ctx.rect(0,0,W,photoH);ctx.clip();
     try{ctx.filter=`brightness(${adj.bright}%)`}catch(e){}
     ctx.drawImage(photoImg,(W-dw)/2,dy,dw,dh);
     try{ctx.filter="none"}catch(e){}
+    ctx.restore();
     drawn=true;
    }
   }
@@ -915,6 +1103,285 @@ async function buildPng(){
   const blob=await new Promise(res=>cv.toBlob(res,"image/png"));
   if(!blob)throw new Error("toBlob failed");
   return {blob,W,H};
+}
+
+/* ---------- デザインタイプ別 PNG描画（標準型以外。プレビューと同じ構図で描く） ---------- */
+async function loadPhotoImg(){
+ if(!photoDataUrl)return null;
+ if(!photoImg||!photoImg.complete||!photoImg.naturalWidth){
+  photoImg=new Image();photoImg.crossOrigin="anonymous";photoImg.src=photoDataUrl;
+  await photoImg.decode().catch(()=>new Promise(res=>{photoImg.onload=res;photoImg.onerror=res}));
+ }
+ return photoImg&&photoImg.naturalWidth?photoImg:null;
+}
+function drawPhotoCover(ctx,img,x,y,w,h,radius){
+ ctx.save();
+ if(radius>0){rr(ctx,x,y,w,h,radius);ctx.clip()}else{ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip()}
+ const sc=Math.max(w/img.naturalWidth,h/img.naturalHeight);
+ const dw=img.naturalWidth*sc,dh=img.naturalHeight*sc;
+ const adj=window.__photoAdj||{pos:"center",bright:100};
+ const dy=adj.pos==="top"?y:adj.pos==="bottom"?y+h-dh:y+(h-dh)/2;
+ try{ctx.filter=`brightness(${adj.bright}%)`}catch(e){}
+ ctx.drawImage(img,x+(w-dw)/2,dy,dw,dh);
+ try{ctx.filter="none"}catch(e){}
+ ctx.restore();
+}
+function drawPhotoPlaceholder(ctx,x,y,w,h,opts){
+ const o=opts||{};
+ ctx.save();
+ if(o.radius>0){rr(ctx,x,y,w,h,o.radius);ctx.clip()}else{ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip()}
+ const g=ctx.createLinearGradient(x,y,x+w,y+h);
+ if(o.dark){g.addColorStop(0,o.dark[0]);g.addColorStop(1,o.dark[1])}
+ else{g.addColorStop(0,"#f3e9d7");g.addColorStop(1,"#e7d3b4")}
+ ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
+ ctx.fillStyle=o.dark?"rgba(255,255,255,.14)":"rgba(255,255,255,.55)";
+ for(let dx=x+20;dx<x+w;dx+=42)for(let dy=y+20;dy<y+h;dy+=42){ctx.beginPath();ctx.arc(dx,dy,3.5,0,7);ctx.fill()}
+ ctx.fillStyle=o.dark?"rgba(255,255,255,.82)":"#a08b6d";
+ let fs=Math.min(36,Math.max(22,w*0.085));
+ ctx.font=`500 ${fs}px ${FONT}`;ctx.textAlign="center";ctx.textBaseline="middle";
+ try{ctx.letterSpacing="8px"}catch(e){}
+ while(ctx.measureText("写真がここに入ります").width>w-32&&fs>16){fs-=2;ctx.font=`500 ${fs}px ${FONT}`}
+ ctx.fillText("写真がここに入ります",x+w/2,o.textY!==undefined?o.textY:y+h/2);
+ try{ctx.letterSpacing="0px"}catch(e){}
+ ctx.restore();
+}
+async function buildPngLayout(layout){
+ const cls=$("poster").className;
+ const isSquare=cls.includes("square"),isStory=cls.includes("story");
+ const W=1080,H=isStory?1920:isSquare?1080:1440;
+ const cv=document.createElement("canvas");cv.width=W;cv.height=H;
+ const ctx=cv.getContext("2d");
+ const D=window.__design||{};
+ const accent=D.accent||"#e85d0c";
+ const HEAD_FONT=D.font==="gothic"?FONT:D.font==="round"?'"Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif':SERIF;
+ const isBrand=purposeType()==="brand";
+ const v=id=>$(id).value.trim();
+ const price=Number($("price").value),old=Number($("old").value);
+ const hasCta=v("cta").length>0;
+ const pad=80;
+ // 型ごとの構図（プレビューCSSと対応）
+ let cfg;
+ if(layout==="full"){
+  cfg={bg:"#241a12",ink:"#ffffff",photo:{x:0,y:0,w:W,h:H,r:0},dark:["#8a6a4a","#3d2c1e"],phTextY:H*0.2,
+   bodyX:pad,bodyW:W-pad*2,top:H*0.32,bottom:H-pad,anchor:"bottom",headline:isBrand?118:104,headWeight:600,
+   gap:34,kicker:"line",voice:"line",metaStyle:"pill",ctaStyle:"fill",priceSize:88,priceColor:"#ffffff",oldColor:"rgba(255,255,255,.65)"};
+ }else if(layout==="typo"){
+  const ph=Math.round(H*0.13);
+  cfg={bg:D.bg||"#fff",ink:D.ink||"#1d1a16",photo:{x:pad,y:H-pad-ph,w:W-pad*2,h:ph,r:14},
+   bodyX:pad,bodyW:W-pad*2,top:96,bottom:H-pad-ph-44,anchor:"top",headline:isBrand?156:148,headWeight:800,headLH:1.28,
+   gap:36,kicker:"line",kickerColor:accent,voice:"line",ctaStyle:"fill",priceSize:96,priceWeight:800};
+ }else if(layout==="split"){
+  const pw=Math.round(W*(isSquare?0.42:isStory?0.43:isBrand?0.50:0.45));
+  cfg={bg:D.bg||"#fff",ink:D.ink||"#1d1a16",photo:{x:0,y:0,w:pw,h:H,r:0},
+   bodyX:pw+64,bodyW:W-pw-64-72,top:110,bottom:H-pad,anchor:"top",headline:isBrand?96:92,headWeight:600,
+   gap:32,kicker:"line",voice:"line",ctaStyle:"fill",priceSize:80};
+ }else if(layout==="minimal"){
+  const ph=Math.round(H*(isBrand?0.34:isSquare?0.21:isStory?0.27:0.25));
+  cfg={bg:D.bg||"#fff",ink:D.ink||"#1d1a16",photo:{x:96,y:104,w:W-192,h:ph,r:10},
+   bodyX:108,bodyW:W-216,top:104+ph+84,bottom:H-92,anchor:"top",headline:isBrand?100:92,headWeight:600,headLH:1.55,
+   gap:40,kicker:"line",kickerSize:34,kickerLS:12,voice:"rule",ctaStyle:"outline",ctaColor:null,priceSize:76};
+ }else if(layout==="frame"){
+  const ph=Math.round(H*(isBrand?0.36:isSquare?0.22:isStory?0.30:0.27));
+  cfg={bg:D.bg||"#fff",ink:D.ink||"#1d1a16",photo:{x:88,y:88,w:W-176,h:ph,r:36},
+   bodyX:106,bodyW:W-212,top:88+ph+64,bottom:H-112,anchor:"top",headline:isBrand?112:108,headWeight:800,headLH:1.38,
+   gap:34,kicker:"badge",voice:"line",ctaStyle:"pill",priceSize:88,priceWeight:800,priceColor:accent,frame:true};
+ }else{ // cinema（墨黒基調・中央揃え）
+  const ph=Math.round(H*(isBrand?0.52:isSquare?0.36:isStory?0.48:0.44));
+  cfg={bg:"#1d1a16",ink:"#f3ecdd",photo:{x:0,y:0,w:W,h:ph,r:0},dark:["#4a3a28","#211a12"],fade:true,
+   bodyX:108,bodyW:W-216,top:ph+44,bottom:H-84,anchor:"top",align:"center",headline:isBrand?104:100,headWeight:600,headLH:1.55,
+   gap:36,kicker:"center",kickerSize:36,kickerLS:14,voice:"centerRule",ctaStyle:"outline",ctaColor:accent,priceSize:84,oldColor:"rgba(243,236,221,.55)"};
+ }
+ const ink=cfg.ink,bodyX=cfg.bodyX,bodyW=cfg.bodyW,center=cfg.align==="center";
+ const ctaH=132,ctaY=cfg.bottom-ctaH;
+ const availBottom=hasCta?ctaY-36:cfg.bottom;
+ // 本体（角丸クリップ）
+ rr(ctx,4,4,W-8,H-8,24);ctx.fillStyle=cfg.bg;ctx.fill();
+ ctx.save();rr(ctx,4,4,W-8,H-8,24);ctx.clip();
+ // 写真
+ const img=await loadPhotoImg();
+ const pr=cfg.photo;
+ if(img)drawPhotoCover(ctx,img,pr.x,pr.y,pr.w,pr.h,pr.r);
+ else drawPhotoPlaceholder(ctx,pr.x,pr.y,pr.w,pr.h,{radius:pr.r,dark:cfg.dark,textY:cfg.phTextY});
+ if(layout==="full"){
+  const g=ctx.createLinearGradient(0,H*0.16,0,H);
+  g.addColorStop(0,"rgba(12,9,6,0)");g.addColorStop(0.42,"rgba(12,9,6,.45)");g.addColorStop(0.78,"rgba(12,9,6,.9)");g.addColorStop(1,"rgba(12,9,6,.92)");
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ }
+ if(cfg.fade){
+  const g=ctx.createLinearGradient(0,pr.h*0.52,0,pr.h);
+  g.addColorStop(0,"rgba(29,26,22,0)");g.addColorStop(1,"#1d1a16");
+  ctx.fillStyle=g;ctx.fillRect(0,pr.h*0.52,W,pr.h*0.48);
+ }
+ ctx.textBaseline="alphabetic";
+ // 本文ブロック（入りきらなければ全体を縮める）
+ let scale=1,blocks=null,totalH=0;
+ for(let attempt=0;attempt<9;attempt++){
+  blocks=[];
+  const add=(h,draw)=>blocks.push({h,draw});
+  const textBlock=(text,size,weight,font,lhRatio,alpha,ls)=>{
+   ctx.font=`${weight} ${Math.round(size*scale)}px ${font}`;
+   try{ctx.letterSpacing=(ls||0)+"px"}catch(e){}
+   const ls2=wrap(ctx,text,bodyW-(ls?ls*2:0));
+   try{ctx.letterSpacing="0px"}catch(e){}
+   const lh=size*lhRatio*scale,h=ls2.length*lh-size*0.28*scale;
+   add(h,()=>{
+    ctx.font=`${weight} ${Math.round(size*scale)}px ${font}`;
+    ctx.fillStyle=ink;ctx.globalAlpha=alpha===undefined?1:alpha;
+    ctx.textAlign=center?"center":"left";
+    try{ctx.letterSpacing=(ls||0)+"px"}catch(e){}
+    ls2.forEach((l,i)=>ctx.fillText(l,center?bodyX+bodyW/2:bodyX,size*1.02*scale+i*lh));
+    try{ctx.letterSpacing="0px"}catch(e){}
+    ctx.globalAlpha=1;
+   });
+  };
+  if(v("brand")){
+   const t=v("brand").toUpperCase(),ks=cfg.kickerSize||38,kls=cfg.kickerLS===undefined?8:cfg.kickerLS;
+   ctx.font=`900 ${Math.round(ks*scale)}px ${FONT}`;
+   try{ctx.letterSpacing=kls+"px"}catch(e){}
+   const tw=ctx.measureText(t).width;
+   try{ctx.letterSpacing="0px"}catch(e){}
+   if(cfg.kicker==="badge"){
+    const bw=Math.min(bodyW,tw+104*scale),bh=66*scale;
+    add(bh+8*scale,()=>{
+     ctx.save();ctx.translate(bodyX,bh/2);ctx.rotate(-0.052);
+     ctx.fillStyle=accent;rr(ctx,0,-bh/2,bw,bh,bh/2);ctx.fill();
+     ctx.fillStyle="#fff";ctx.font=`900 ${Math.round(36*scale)}px ${FONT}`;ctx.textAlign="center";ctx.textBaseline="middle";
+     try{ctx.letterSpacing="6px"}catch(e){}
+     ctx.fillText(t,bw/2+3,2);
+     try{ctx.letterSpacing="0px"}catch(e){}
+     ctx.restore();ctx.textBaseline="alphabetic";
+    });
+   }else if(cfg.kicker==="center"){
+    add(56*scale,()=>{
+     const total=74*scale+26*scale+tw,x0=bodyX+(bodyW-total)/2;
+     ctx.fillStyle=accent;rr(ctx,x0,14*scale,74*scale,10,5);ctx.fill();
+     ctx.fillStyle=ink;ctx.globalAlpha=.8;ctx.font=`900 ${Math.round(ks*scale)}px ${FONT}`;ctx.textAlign="left";
+     try{ctx.letterSpacing=kls+"px"}catch(e){}
+     ctx.fillText(t,x0+100*scale,42*scale);
+     try{ctx.letterSpacing="0px"}catch(e){}
+     ctx.globalAlpha=1;
+    });
+   }else{
+    add(56*scale,()=>{
+     ctx.fillStyle=accent;rr(ctx,bodyX,0,62*scale,12,6);ctx.fill();
+     ctx.fillStyle=cfg.kickerColor||ink;ctx.globalAlpha=cfg.kickerColor?1:.85;
+     ctx.font=`900 ${Math.round(ks*scale)}px ${FONT}`;ctx.textAlign="left";
+     try{ctx.letterSpacing=kls+"px"}catch(e){}
+     ctx.fillText(t,bodyX+84*scale,42*scale);
+     try{ctx.letterSpacing="0px"}catch(e){}
+     ctx.globalAlpha=1;
+    });
+   }
+  }
+  if(v("headline"))textBlock(v("headline"),cfg.headline,cfg.headWeight,HEAD_FONT,cfg.headLH||1.42,1,layout==="cinema"?6:0);
+  if(v("sub"))textBlock(v("sub"),46,400,FONT,layout==="minimal"||layout==="cinema"?1.9:1.68,layout==="full"?.94:.78);
+  const metaBlock=text=>{
+   if(cfg.metaStyle==="pill"){
+    ctx.font=`800 ${Math.round(44*scale)}px ${FONT}`;
+    const ls2=wrap(ctx,text,bodyW-64*scale);
+    const pw=Math.min(bodyW,Math.max(...ls2.map(l=>ctx.measureText(l).width))+64*scale);
+    const ph2=ls2.length*58*scale+30*scale;
+    add(ph2,()=>{
+     ctx.fillStyle="rgba(255,255,255,.16)";rr(ctx,bodyX,0,pw,ph2,Math.min(34*scale,ph2/2));ctx.fill();
+     ctx.fillStyle="#fff";ctx.font=`800 ${Math.round(44*scale)}px ${FONT}`;ctx.textAlign="left";
+     ls2.forEach((l,i)=>ctx.fillText(l,bodyX+32*scale,15*scale+(i+1)*46*scale+i*12*scale));
+    });
+   }else textBlock(text,44,layout==="minimal"||layout==="cinema"?500:800,FONT,1.5,1,layout==="cinema"?8:layout==="minimal"?6:0);
+  };
+  if(v("meta"))metaBlock(v("meta"));
+  if(v("voice")){
+   const vs=44;
+   if(cfg.voice==="line"){
+    ctx.font=`400 ${Math.round(vs*scale)}px ${HEAD_FONT}`;
+    const ls2=wrap(ctx,v("voice"),bodyW-44*scale),lh=vs*1.72*scale,h=ls2.length*lh-vs*0.28*scale;
+    add(h,()=>{
+     ctx.fillStyle=accent;ctx.fillRect(bodyX,4*scale,5,Math.max(10,h-8*scale));
+     ctx.fillStyle=ink;ctx.globalAlpha=.92;ctx.font=`400 ${Math.round(vs*scale)}px ${HEAD_FONT}`;ctx.textAlign="left";
+     ls2.forEach((l,i)=>ctx.fillText(l,bodyX+44*scale,vs*1.02*scale+i*lh));
+     ctx.globalAlpha=1;
+    });
+   }else if(cfg.voice==="centerRule"){
+    ctx.font=`400 ${Math.round(vs*scale)}px ${HEAD_FONT}`;
+    const ls2=wrap(ctx,v("voice"),bodyW),lh=vs*1.72*scale,h=34*scale+ls2.length*lh-vs*0.28*scale;
+    add(h,()=>{
+     ctx.fillStyle=accent;ctx.fillRect(bodyX+bodyW/2-70*scale,0,140*scale,3);
+     ctx.fillStyle=ink;ctx.globalAlpha=.92;ctx.font=`400 ${Math.round(vs*scale)}px ${HEAD_FONT}`;ctx.textAlign="center";
+     ls2.forEach((l,i)=>ctx.fillText(l,bodyX+bodyW/2,34*scale+vs*1.02*scale+i*lh));
+     ctx.globalAlpha=1;
+    });
+   }else{ // rule（余白型：細罫の上に声）
+    ctx.font=`400 ${Math.round(vs*scale)}px ${HEAD_FONT}`;
+    const ls2=wrap(ctx,v("voice"),bodyW),lh=vs*1.72*scale,h=36*scale+ls2.length*lh-vs*0.28*scale;
+    add(h,()=>{
+     ctx.fillStyle=ink;ctx.globalAlpha=.25;ctx.fillRect(bodyX,0,bodyW,2);ctx.globalAlpha=1;
+     ctx.fillStyle=ink;ctx.globalAlpha=.9;ctx.font=`400 ${Math.round(vs*scale)}px ${HEAD_FONT}`;ctx.textAlign="left";
+     ls2.forEach((l,i)=>ctx.fillText(l,bodyX,36*scale+vs*1.02*scale+i*lh));
+     ctx.globalAlpha=1;
+    });
+   }
+  }
+  if(price>0){
+   const ps=cfg.priceSize;
+   add(ps*1.18*scale,()=>{
+    ctx.textAlign="left";
+    let oldW=0;
+    if(old>price){ctx.font=`700 ${Math.round(46*scale)}px ${FONT}`;oldW=ctx.measureText(yen(old)).width+30*scale}
+    ctx.font=`${cfg.priceWeight||600} ${Math.round(ps*scale)}px ${HEAD_FONT}`;
+    const pw2=ctx.measureText(yen(price)).width;
+    let x=center?bodyX+(bodyW-oldW-pw2)/2:bodyX;
+    if(old>price){
+     ctx.font=`700 ${Math.round(46*scale)}px ${FONT}`;ctx.fillStyle=cfg.oldColor||"#9a9184";
+     ctx.fillText(yen(old),x,ps*0.98*scale);
+     const w=ctx.measureText(yen(old)).width;
+     ctx.strokeStyle=cfg.oldColor||"#9a9184";ctx.lineWidth=4;ctx.beginPath();
+     ctx.moveTo(x,ps*0.98*scale-16*scale);ctx.lineTo(x+w,ps*0.98*scale-16*scale);ctx.stroke();
+     x+=w+30*scale;
+    }
+    ctx.font=`${cfg.priceWeight||600} ${Math.round(ps*scale)}px ${HEAD_FONT}`;
+    ctx.fillStyle=cfg.priceColor||ink;ctx.fillText(yen(price),x,ps*1.02*scale);
+   });
+  }
+  if(v("limit"))metaBlock(v("limit"));
+  totalH=blocks.reduce((a,b)=>a+b.h,0)+cfg.gap*scale*Math.max(0,blocks.length-1);
+  if(totalH<=availBottom-cfg.top||attempt===8)break;
+  scale*=0.92;
+ }
+ let y;
+ if(cfg.anchor==="bottom")y=availBottom-totalH;
+ else if(!hasCta&&isBrand)y=cfg.top+Math.max(0,(availBottom-cfg.top-totalH)/2);
+ else y=cfg.top;
+ for(const b of blocks){ctx.save();ctx.translate(0,y);b.draw();ctx.restore();y+=b.h+cfg.gap*scale}
+ // CTA（空欄なら描かない）
+ if(hasCta){
+  const r=cfg.ctaStyle==="pill"?ctaH/2:cfg.ctaStyle==="outline"?10:16;
+  if(cfg.ctaStyle==="outline"){
+   ctx.strokeStyle=cfg.ctaColor||ink;ctx.lineWidth=3;rr(ctx,bodyX+2,ctaY+2,bodyW-4,ctaH-4,r);ctx.stroke();
+   ctx.fillStyle=ink;
+  }else{
+   ctx.fillStyle=accent;rr(ctx,bodyX,ctaY,bodyW,ctaH,r);ctx.fill();
+   ctx.fillStyle="#fff";
+  }
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  const lsCta=cfg.ctaStyle==="outline"?12:6;
+  let cs=54;ctx.font=`900 ${cs}px ${FONT}`;
+  try{ctx.letterSpacing=lsCta+"px"}catch(e){}
+  while(ctx.measureText(v("cta")).width>bodyW-110&&cs>28){cs-=4;ctx.font=`900 ${cs}px ${FONT}`}
+  ctx.fillText(v("cta"),bodyX+bodyW/2+lsCta/2,ctaY+ctaH/2+3);
+  try{ctx.letterSpacing="0px"}catch(e){}
+  ctx.textBaseline="alphabetic";
+ }
+ ctx.restore();
+ if(cfg.frame){
+  ctx.strokeStyle=ink;ctx.lineWidth=15;rr(ctx,36,36,W-72,H-72,26);ctx.stroke();
+ }
+ rr(ctx,2,2,W-4,H-4,24);ctx.strokeStyle="#e8e1d4";ctx.lineWidth=2;ctx.stroke();
+ const blob=await new Promise(res=>cv.toBlob(res,"image/png"));
+ if(!blob)throw new Error("toBlob failed");
+ return {blob,W,H};
+}
+async function buildPng(){
+ const layout=(window.__design&&window.__design.layout)||"standard";
+ return layout==="standard"?buildPngStandard():buildPngLayout(layout);
 }
 function downloadBlob(blob,W,H){
  const url=URL.createObjectURL(blob);
@@ -1109,6 +1576,7 @@ if(session&&session.name)enterApp(session);else $("authScreen").hidden=false;
 
 const FIELDS=["headline","sub","meta","brand","price","old","voice","limit","cta"];
 const TYPE_LABEL={event:"イベント告知",product:"商品販売",member:"メンバー募集",brand:"認知・CM風"};
+const LAYOUT_LABEL={standard:"標準型",full:"全面写真型",typo:"大文字タイポ型",split:"左右分割型",minimal:"余白ミニマル型",frame:"枠ポスター型",cinema:"シネマ型"};
 function currentType(){const b=document.querySelector(".tabs button.on");return b?b.dataset.t:"event"}
 function snapshot(){
  const data={};FIELDS.forEach(f=>data[f]=$(f).value);
@@ -1135,7 +1603,7 @@ function renderHistory(){
    <div class="hist-thumb ${h.size==="square"?"sq":h.size==="story"?"story":""}" ${h.photo?`style="background-image:url(${h.photo})"`:""}>${h.photo?"":"写真なし"}</div>
    <div class="hist-main">
     <div class="hist-title">${esc(h.data.headline||"（見出しなし）")}</div>
-    <div class="hist-meta">${esc(TYPE_LABEL[h.type]||h.type)}　${esc(h.data.brand||"")}　${fmtDate(h.at)}</div>
+    <div class="hist-meta">${esc(TYPE_LABEL[h.type]||h.type)}　${esc(LAYOUT_LABEL[(h.design&&h.design.layout)||"standard"]||"")}　${esc(h.data.brand||"")}　${fmtDate(h.at)}</div>
    </div>
    <button class="hist-del" data-del="${h.id}" type="button">削除</button>
   </div>`).join("");
@@ -1160,7 +1628,7 @@ function restore(h){
   photoDataUrl="";photoImg=null;
   $("photoBox").style.backgroundImage="";$("photoBox").textContent="写真がここに入ります";delete $("photoBox").dataset.img;
  }
- if(h.design&&window.__applyDesign)window.__applyDesign(h.design);
+ if(window.__applyDesign)window.__applyDesign(h.design||{...(window.__design||{}),layout:"standard"});
  if(window.__applyPhotoAdj)window.__applyPhotoAdj(h.photoAdj||{pos:"center",bright:100});
  if(window.__syncNoPrice)window.__syncNoPrice();
  render();
@@ -1262,57 +1730,57 @@ $("aiGenerate").onclick=async()=>{
 
 // ===== 作例ギャラリー（架空の作例・自前用意）=====
 const EXAMPLES=[
- {img:"https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80&auto=format&fit=crop",featured:1,industry:"アプリ",type:"brand",g:"g1",r:"r-tall",design:{font:"serif",accent:"#e85d0c",bg:"#ffffff"},tags:["処理の流暢性","単純接触"],data:{headline:"効く広告、はめ込むだけ。",sub:"心理学の型に、はめ込むだけ。",meta:"",brand:"PSYCHOLOGY AD STUDIO",price:"",old:"",voice:"",limit:"",cta:""}},
- {img:"https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80&auto=format&fit=crop",featured:1,industry:"アプリ",type:"product",g:"g7",r:"r-mid",design:{font:"serif",accent:"#e85d0c",bg:"#faf8f4"},tags:["ベネフィット","処理の流暢性"],data:{headline:"広告づくり、迷わない。",sub:"はめ込むだけで、効く広告に。",meta:"",brand:"効く広告、はめ込むだけ。",price:"",old:"",voice:"",limit:"",cta:"作ってみる"}},
- {img:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=80&auto=format&fit=crop",featured:1,industry:"カフェ",type:"event",g:"g1",r:"r-tall",design:{font:"serif",accent:"#e85d0c",bg:"#ffffff"},tags:["社会的証明","単純接触"],data:{headline:"朝カフェ、はじめます",sub:"焼きたてパンとコーヒーで、いい朝を。",meta:"1/12（月）8:00〜 橋本駅前",brand:"CAFE TSUMUGI",price:"",old:"",voice:"「朝から元気が出ました」参加者12名",limit:"申込は1/10まで・残り5席",cta:"申し込む"}},
- {img:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80&auto=format&fit=crop",industry:"ジム",type:"member",g:"g8",r:"r-mid",design:{font:"gothic",accent:"#e85d0c",bg:"#1d1a16"},tags:["ベネフィット","損失回避"],data:{headline:"週1回から、続く習慣",sub:"トレーナーが付き添う少人数制ジム。",meta:"平日夜・土曜午前／駅から徒歩3分",brand:"STUDIO TSUMU",price:"4980",old:"6980",voice:"「無理なく続いてます」会員歴6ヶ月",limit:"1月の入会枠は残り4名",cta:"無料体験を予約"}},
- {img:"https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80&auto=format&fit=crop",industry:"美容室",type:"product",g:"g5",r:"r-tall",design:{font:"serif",accent:"#9c5558",bg:"#faf8f4"},tags:["社会的証明","ベネフィット"],data:{headline:"髪が、軽くなる休日",sub:"カット＋トリートメント。忙しい毎日に、整う時間を。",meta:"駅前サロン・予約優先",brand:"SALON HINOKI",price:"6600",old:"8800",voice:"「手触りが変わりました」来店2回目のお客さま",limit:"平日限定価格は今月まで",cta:"予約する"}},
- {img:"https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80&auto=format&fit=crop",industry:"塾・教室",type:"member",g:"g4",r:"r-mid",design:{font:"gothic",accent:"#46536e",bg:"#ffffff"},tags:["数字","社会的証明"],data:{headline:"1日15分、続く勉強",sub:"少人数で、つまずきをその場で解決。無料体験受付中。",meta:"平日16:00〜／駅から徒歩5分",brand:"MANABI JUKU",price:"9800",old:"",voice:"「家でも机に向かうようになりました」保護者の声",limit:"新学期の募集は残り6名",cta:"無料体験を申し込む"}},
- {img:"https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=800&q=80&auto=format&fit=crop",featured:1,industry:"イベント",type:"event",g:"g4",r:"r-sq",design:{font:"serif",accent:"#46536e",bg:"#1d1a16"},tags:["損失回避","社会的証明"],data:{headline:"星空観察会、開催します",sub:"望遠鏡の貸出あり。手ぶらでどうぞ。",meta:"2/7（土）19:00〜 公園の丘",brand:"HOSHI NO KAI",price:"",old:"",voice:"「子どもが大喜びでした」参加した親子",limit:"定員20名・申込は2/5まで",cta:"申し込む"}},
- {img:"https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=800&q=80&auto=format&fit=crop",industry:"物販",type:"product",g:"g3",r:"r-short",design:{font:"round",accent:"#b08d57",bg:"#ffffff"},tags:["数字","アンカリング"],data:{headline:"3日で分かる、続けやすさ",sub:"甘さ控えめ。毎朝の習慣にちょうどいいグラノーラ。",meta:"店頭・オンラインで販売中",brand:"HINATA GRANOLA",price:"1480",old:"1980",voice:"「朝食が楽しみになった」購入者レビュー",limit:"初回限定価格は今月まで",cta:"今すぐ買う"}},
- {img:"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80&auto=format&fit=crop",featured:1,industry:"飲食",type:"product",g:"g9",r:"r-tall",design:{font:"round",accent:"#b4703f",bg:"#ffffff"},tags:["社会的証明","アンカリング"],data:{headline:"焼きたてを、朝の食卓へ",sub:"国産小麦と天然酵母。数量限定で焼いています。",meta:"毎朝7:00開店・売り切れ次第終了",brand:"PAN NO MORI",price:"680",old:"850",voice:"「週3で通ってます」常連のお客さま",limit:"人気パンは午前中で完売",cta:"お店に行く"}},
- {img:"https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=800&q=80&auto=format&fit=crop",industry:"サークル",type:"member",g:"g2",r:"r-mid",design:{font:"gothic",accent:"#33503f",bg:"#faf8f4"},tags:["ベネフィット","問いかけ"],data:{headline:"1人じゃ続かない人へ",sub:"週1回、仲間と走る朝。初心者歓迎のラン会です。",meta:"毎週土曜 7:00〜 河川敷集合",brand:"RUN CLUB AOZORA",price:"",old:"",voice:"「3ヶ月続いてます」20代・会社員",limit:"今月の募集は残り3名",cta:"体験に参加する"}},
- {img:"https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=80&auto=format&fit=crop",industry:"カフェ",type:"product",g:"g7",r:"r-short",design:{font:"serif",accent:"#97804f",bg:"#faf8f4"},tags:["単純接触","ベネフィット"],data:{headline:"いつもの席で、新しい豆を",sub:"今月のシングルオリジン入荷しました。試飲できます。",meta:"店内・豆の販売あり",brand:"CAFE TSUMUGI",price:"780",old:"",voice:"「香りが全然違う」常連のお客さま",limit:"入荷分がなくなり次第終了",cta:"お店で味わう"}},
- {img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80&auto=format&fit=crop",industry:"ジム",type:"event",g:"g8",r:"r-sq",design:{font:"gothic",accent:"#e85d0c",bg:"#ffffff"},tags:["数字","処理の流暢性"],data:{headline:"30分の体験会、開催",sub:"動きやすい服装でどうぞ。タオル・水は貸出します。",meta:"1/18（日）10:00〜 スタジオA",brand:"STUDIO TSUMU",price:"0",old:"",voice:"「運動音痴でも大丈夫でした」体験参加者",limit:"各回6名まで・要予約",cta:"体験を予約する"}},
- {img:"https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=800&q=80&auto=format&fit=crop",industry:"美容室",type:"event",g:"g5",r:"r-mid",design:{font:"serif",accent:"#9c5558",bg:"#ffffff"},tags:["ベネフィット","損失回避"],data:{headline:"春のヘア相談会",sub:"似合う髪型を一緒に考えます。相談だけでもどうぞ。",meta:"3/8（日）11:00〜 サロン店内",brand:"SALON HINOKI",price:"0",old:"",voice:"「迷いが晴れました」前回の参加者",limit:"予約枠は残り5枠",cta:"相談を予約する"}},
- {img:"https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&q=80&auto=format&fit=crop",industry:"塾・教室",type:"event",g:"g7",r:"r-short",design:{font:"serif",accent:"#97804f",bg:"#faf8f4"},tags:["数字","処理の流暢性"],data:{headline:"15分で描く、水彩入門",sub:"道具は全部貸出。完成作品は持ち帰れます。",meta:"1/25（日）13:00〜 アトリエ2F",brand:"ATELIER KAZE",price:"2500",old:"3200",voice:"「絵心ゼロでも描けました」参加者",limit:"各回8名まで",cta:"予約する"}},
- {img:"https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=800&q=80&auto=format&fit=crop",featured:1,industry:"イベント",type:"event",g:"g1",r:"r-tall",design:{font:"round",accent:"#e85d0c",bg:"#faf8f4"},tags:["社会的証明","問いかけ"],data:{headline:"まちの朝市、はじまります",sub:"地元のお店が30店。朝ごはんを食べに来てください。",meta:"毎月第1日曜 8:00〜 駅前広場",brand:"ASAICHI PROJECT",price:"0",old:"",voice:"「毎月の楽しみです」近所に住む方",limit:"雨天中止・当日朝に告知",cta:"詳しく見る"}},
- {img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80&auto=format&fit=crop",industry:"物販",type:"product",g:"g6",r:"r-mid",design:{font:"serif",accent:"#55755c",bg:"#ffffff"},tags:["ベネフィット","社会的証明"],data:{headline:"部屋に、緑の休憩を",sub:"水やりは週1回。忙しい人でも育てられる観葉植物。",meta:"駅前店・毎週金曜入荷",brand:"MIDORIYA",price:"2200",old:"2800",voice:"「枯らさず育てられてます」購入者レビュー",limit:"人気品種は入荷分のみ",cta:"お店で見る"}},
- {img:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80&auto=format&fit=crop",industry:"飲食",type:"event",g:"g9",r:"r-sq",design:{font:"serif",accent:"#b4703f",bg:"#faf8f4"},tags:["アンカリング","損失回避"],data:{headline:"週末だけの、特別定食",sub:"旬の野菜をたっぷり使った、土日限定のランチです。",meta:"土・日 11:30〜14:00",brand:"SHOKUDO TSUKI",price:"1280",old:"1580",voice:"「野菜が甘くて驚きました」来店したお客さま",limit:"1日20食限定",cta:"席を予約する"}},
- {img:"https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=800&q=80&auto=format&fit=crop",industry:"サークル",type:"member",g:"g5",r:"r-tall",design:{font:"round",accent:"#9c5558",bg:"#faf8f4"},tags:["問いかけ","単純接触"],data:{headline:"歌うの、後回しにしてない？",sub:"月2回の合唱サークル。楽譜が読めなくても大丈夫。",meta:"第2・第4日曜 10:00〜 市民会館",brand:"UTAGOE CIRCLE",price:"",old:"",voice:"「毎回笑って帰れます」メンバー歴1年",limit:"見学は随時受付中",cta:"見学を申し込む"}},
- {img:"https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&q=80&auto=format&fit=crop",industry:"カフェ",type:"member",g:"g2",r:"r-mid",design:{font:"serif",accent:"#33503f",bg:"#ffffff"},tags:["ベネフィット","社会的証明"],data:{headline:"一緒に働く仲間を募集",sub:"週2日からOK。コーヒーが好きな人、歓迎します。",meta:"シフト相談可・交通費支給",brand:"CAFE TSUMUGI",price:"0",old:"",voice:"「未経験から始められました」スタッフ歴1年",limit:"募集は2名まで",cta:"応募する"}},
- {img:"https://images.unsplash.com/photo-1505252585461-04db1eb84625?w=800&q=80&auto=format&fit=crop",industry:"ジム",type:"product",g:"g3",r:"r-short",design:{font:"gothic",accent:"#b08d57",bg:"#faf8f4"},tags:["数字","アンカリング"],data:{headline:"積み上げる一杯",sub:"トレーニング後に。たんぱく質20gのプロテイン。",meta:"スタジオ店頭・全国配送",brand:"TSUMU PROTEIN",price:"2980",old:"3980",voice:"「続けやすい味でした」購入者レビュー",limit:"今月末までこの価格",cta:"今すぐ買う"}},
- {img:"https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=800&q=80&auto=format&fit=crop",industry:"美容室",type:"member",g:"g6",r:"r-mid",design:{font:"round",accent:"#55755c",bg:"#ffffff"},tags:["ベネフィット","問いかけ"],data:{headline:"美容の仕事、好きですか",sub:"アシスタント募集。技術研修あり、週休2日。",meta:"駅前サロン・見学歓迎",brand:"SALON HINOKI",price:"0",old:"",voice:"「先輩が丁寧に教えてくれます」入社1年目",limit:"採用は1名のみ",cta:"見学を申し込む"}},
- {img:"https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=800&q=80&auto=format&fit=crop",industry:"塾・教室",type:"product",g:"g4",r:"r-tall",design:{font:"serif",accent:"#46536e",bg:"#faf8f4"},tags:["社会的証明","数字"],data:{headline:"家で学べる、10分講座",sub:"動画とワークシートで、無理なく続くオンライン講座。",meta:"スマホ・パソコンで受講可",brand:"MANABI ONLINE",price:"1980",old:"2980",voice:"「スキマ時間で進みます」受講者レビュー",limit:"開講記念価格は今月まで",cta:"受講を始める"}},
- {img:"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80&auto=format&fit=crop",featured:1,industry:"カフェ",type:"brand",g:"g1",r:"r-tall",design:{font:"serif",accent:"#e85d0c",bg:"#ffffff"},tags:["単純接触","処理の流暢性"],data:{headline:"朝は、ここから。",sub:"焼きたてパンとコーヒーの香りで、一日が始まる。",meta:"",brand:"CAFE TSUMUGI",price:"",old:"",voice:"",limit:"",cta:""}},
- {img:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800&q=80&auto=format&fit=crop",industry:"物販",type:"brand",g:"g5",r:"r-mid",design:{font:"serif",accent:"#9c5558",bg:"#faf8f4"},tags:["単純接触","視線誘導"],data:{headline:"春が、来た。",sub:"季節の花束、店頭に並びました。いつもの街角で。",meta:"— 春のごあいさつ",brand:"HANAYA SORA",price:"",old:"",voice:"",limit:"",cta:""}},
- {img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=800&q=80&auto=format&fit=crop",industry:"物販",type:"brand",g:"g7",r:"r-tall",design:{font:"serif",accent:"#97804f",bg:"#faf8f4"},tags:["視線誘導","処理の流暢性"],data:{headline:"香りで、覚えてほしい",sub:"新しいフレグランス、誕生。あなたの毎日に、静かな余韻を。",meta:"— 新作の世界観紹介",brand:"MAISON KAZE",price:"",old:"",voice:"",limit:"",cta:""}},
- {img:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80&auto=format&fit=crop",industry:"ジム",type:"brand",g:"g8",r:"r-mid",design:{font:"gothic",accent:"#e85d0c",bg:"#1d1a16"},tags:["単純接触","ベネフィット"],data:{headline:"積み上げる、毎日を。",sub:"強さは、一日では作れない。だから、ここで。",meta:"",brand:"STUDIO TSUMU",price:"",old:"",voice:"",limit:"",cta:""}},
- {img:"https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800&q=80&auto=format&fit=crop",industry:"美容室",type:"brand",g:"g5",r:"r-sq",design:{font:"serif",accent:"#9c5558",bg:"#ffffff"},tags:["視線誘導","単純接触"],data:{headline:"いつもの私に、光を。",sub:"窓辺の席で、ゆっくり整う時間をお届けします。",meta:"— 店の雰囲気紹介",brand:"SALON HINOKI",price:"",old:"",voice:"",limit:"",cta:""}},
- {img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80&auto=format&fit=crop",industry:"イベント",type:"brand",g:"g4",r:"r-short",design:{font:"round",accent:"#46536e",bg:"#faf8f4"},tags:["処理の流暢性","単純接触"],data:{headline:"夏の知らせ、届きました",sub:"海の家、今年も開きます。また、あの浜辺で会いましょう。",meta:"— 季節の挨拶",brand:"UMI NO IE AO",price:"",old:"",voice:"",limit:"",cta:""}},
- {img:"https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80&auto=format&fit=crop",industry:"飲食",type:"brand",g:"g2",r:"r-mid",design:{font:"serif",accent:"#33503f",bg:"#ffffff"},tags:["単純接触","視線誘導"],data:{headline:"街の景色に、なろう",sub:"通りの角の、小さな灯り。帰り道に思い出してください。",meta:"",brand:"SHOKUDO TSUKI",price:"",old:"",voice:"",limit:"",cta:""}},
-{img:"https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=800&q=80&auto=format&fit=crop",industry:"宿泊",type:"product",g:"g4",r:"r-tall",design:{font:"serif",accent:"#46536e",bg:"#faf8f4"},tags:["ベネフィット","アンカリング"],data:{headline:"雪の宿で、深呼吸",sub:"朝食付きの小さな宿。雪景色を眺めて、ゆっくり過ごす週末を。",meta:"週末・祝前日も同料金／駅から送迎あり",brand:"YADO YUKINO",price:"12800",old:"15800",voice:"",limit:"冬の週末は早めの予約がおすすめ",cta:"空きを見る"}},
- {img:"https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=800&q=80&auto=format&fit=crop",industry:"リラクゼーション",type:"product",g:"g5",r:"r-mid",design:{font:"serif",accent:"#9c5558",bg:"#faf8f4"},tags:["数字","ベネフィット"],data:{headline:"60分、からだを休める",sub:"初回限定の全身ケア。仕事帰りに寄れる、駅近くの小さなサロンです。",meta:"平日21時まで受付／駅から徒歩4分",brand:"YASUMI SALON",price:"3980",old:"5500",voice:"",limit:"初回価格は今月末まで",cta:"予約する"}},
- {img:"https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=800&q=80&auto=format&fit=crop",industry:"ペット",type:"member",g:"g6",r:"r-mid",design:{font:"gothic",accent:"#33503f",bg:"#ffffff"},tags:["問いかけ","ベネフィット"],data:{headline:"愛犬と、もっと仲良く",sub:"少人数のしつけ教室。散歩の引っ張りや吠えを、一緒に練習します。",meta:"毎週日曜 10:00〜 公園の広場・1回参加OK",brand:"DOG CLASS SORA",price:"3000",old:"",voice:"",limit:"見学・体験は随時受付中",cta:"体験を申し込む"}},
- {img:"https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?w=800&q=80&auto=format&fit=crop",industry:"農家・直売",type:"product",g:"g1",r:"r-tall",design:{font:"round",accent:"#e85d0c",bg:"#ffffff"},tags:["アンカリング","損失回避"],data:{headline:"秋の実りを、贈り物に",sub:"収穫したてのりんご詰め合わせ。ご自宅用にも、贈り物にもどうぞ。",meta:"全国配送・熨斗対応可",brand:"HATAKE DIRECT",price:"2980",old:"3480",voice:"",limit:"収穫分がなくなり次第終了",cta:"注文する"}},
- {img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80&auto=format&fit=crop",industry:"写真館",type:"event",g:"g4",r:"r-sq",design:{font:"serif",accent:"#46536e",bg:"#ffffff"},tags:["ベネフィット","損失回避"],data:{headline:"卒業の笑顔、残そう",sub:"卒業・入学の記念撮影会。家族みんなで写れる、春の特別プランです。",meta:"3月の土・日 10:00〜17:00 スタジオにて",brand:"PHOTO STUDIO HIKARI",price:"9800",old:"12800",voice:"",limit:"予約は撮影希望日の1週間前まで",cta:"予約する"}},
- {img:"https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800&q=80&auto=format&fit=crop",industry:"地域活動",type:"member",g:"g2",r:"r-mid",design:{font:"round",accent:"#33503f",bg:"#faf8f4"},tags:["問いかけ","単純接触"],data:{headline:"届ける手、一緒に",sub:"食品の仕分け・配達をお手伝いするボランティアを募集しています。",meta:"月2回・土曜午前／公民館集合",brand:"MACHI NO WA",price:"",old:"",voice:"",limit:"見学だけでも歓迎です",cta:"参加を申し込む"}},
- {img:"https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=800&q=80&auto=format&fit=crop",industry:"スイーツ",type:"product",g:"g5",r:"r-tall",design:{font:"serif",accent:"#9c5558",bg:"#faf8f4"},tags:["損失回避","視線誘導"],data:{headline:"大切な人へ、甘い気持ち",sub:"バレンタイン限定のチョコレート詰め合わせ。手書きカードを添えられます。",meta:"店頭販売・オンライン注文可",brand:"AMAI JIKAN",price:"2480",old:"",voice:"",limit:"2月14日までの限定販売",cta:"注文する"}},
- {img:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80&auto=format&fit=crop",industry:"本屋・雑貨",type:"brand",g:"g7",r:"r-tall",design:{font:"serif",accent:"#b08d57",bg:"#faf8f4"},tags:["単純接触","視線誘導"],data:{headline:"秋の夜は、本と。",sub:"灯りの下で出会う一冊が、季節を少し豊かにしてくれる。",meta:"— 秋の読書のごあいさつ",brand:"BOOKS AKARI",price:"",old:"",voice:"",limit:"",cta:""}},
- {img:"https://images.unsplash.com/photo-1498931299472-f7a63a5a1cfa?w=800&q=80&auto=format&fit=crop",industry:"イベント",type:"event",g:"g8",r:"r-mid",design:{font:"round",accent:"#e85d0c",bg:"#1d1a16"},tags:["単純接触","損失回避"],data:{headline:"夏まつり、今年も開催",sub:"屋台と盆踊り、そして花火。家族みんなで、夏の夜を楽しもう。",meta:"8月第1土曜 17:00〜 公園広場",brand:"MACHI NATSU MATSURI",price:"0",old:"",voice:"",limit:"雨天の場合は翌日に順延",cta:"詳しく見る"}}
+ {img:"https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80&auto=format&fit=crop",featured:1,industry:"アプリ",type:"brand",g:"g1",r:"r-tall",design:{layout:"minimal",font:"serif",accent:"#e85d0c",bg:"#ffffff"},tags:["処理の流暢性","単純接触"],data:{headline:"効く広告、はめ込むだけ。",sub:"心理学の型に、はめ込むだけ。",meta:"",brand:"PSYCHOLOGY AD STUDIO",price:"",old:"",voice:"",limit:"",cta:""}},
+ {img:"https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80&auto=format&fit=crop",featured:1,industry:"アプリ",type:"product",g:"g7",r:"r-mid",design:{layout:"split",font:"serif",accent:"#e85d0c",bg:"#faf8f4"},tags:["ベネフィット","処理の流暢性"],data:{headline:"広告づくり、迷わない。",sub:"はめ込むだけで、効く広告に。",meta:"",brand:"効く広告、はめ込むだけ。",price:"",old:"",voice:"",limit:"",cta:"作ってみる"}},
+ {img:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=80&auto=format&fit=crop",featured:1,industry:"カフェ",type:"event",g:"g1",r:"r-tall",design:{layout:"typo",font:"serif",accent:"#e85d0c",bg:"#ffffff"},tags:["社会的証明","単純接触"],data:{headline:"朝カフェ、はじめます",sub:"焼きたてパンとコーヒーで、いい朝を。",meta:"1/12（月）8:00〜 橋本駅前",brand:"CAFE TSUMUGI",price:"",old:"",voice:"「朝から元気が出ました」参加者12名",limit:"申込は1/10まで・残り5席",cta:"申し込む"}},
+ {img:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80&auto=format&fit=crop",industry:"ジム",type:"member",g:"g8",r:"r-mid",design:{layout:"cinema",font:"gothic",accent:"#e85d0c",bg:"#1d1a16"},tags:["ベネフィット","損失回避"],data:{headline:"週1回から、続く習慣",sub:"トレーナーが付き添う少人数制ジム。",meta:"平日夜・土曜午前／駅から徒歩3分",brand:"STUDIO TSUMU",price:"4980",old:"6980",voice:"「無理なく続いてます」会員歴6ヶ月",limit:"1月の入会枠は残り4名",cta:"無料体験を予約"}},
+ {img:"https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80&auto=format&fit=crop",industry:"美容室",type:"product",g:"g5",r:"r-tall",design:{layout:"frame",font:"serif",accent:"#9c5558",bg:"#faf8f4"},tags:["社会的証明","ベネフィット"],data:{headline:"髪が、軽くなる休日",sub:"カット＋トリートメント。忙しい毎日に、整う時間を。",meta:"駅前サロン・予約優先",brand:"SALON HINOKI",price:"6600",old:"8800",voice:"「手触りが変わりました」来店2回目のお客さま",limit:"平日限定価格は今月まで",cta:"予約する"}},
+ {img:"https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80&auto=format&fit=crop",industry:"塾・教室",type:"member",g:"g4",r:"r-mid",design:{layout:"standard",font:"gothic",accent:"#46536e",bg:"#ffffff"},tags:["数字","社会的証明"],data:{headline:"1日15分、続く勉強",sub:"少人数で、つまずきをその場で解決。無料体験受付中。",meta:"平日16:00〜／駅から徒歩5分",brand:"MANABI JUKU",price:"9800",old:"",voice:"「家でも机に向かうようになりました」保護者の声",limit:"新学期の募集は残り6名",cta:"無料体験を申し込む"}},
+ {img:"https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=800&q=80&auto=format&fit=crop",featured:1,industry:"イベント",type:"event",g:"g4",r:"r-sq",design:{layout:"full",font:"serif",accent:"#46536e",bg:"#1d1a16"},tags:["損失回避","社会的証明"],data:{headline:"星空観察会、開催します",sub:"望遠鏡の貸出あり。手ぶらでどうぞ。",meta:"2/7（土）19:00〜 公園の丘",brand:"HOSHI NO KAI",price:"",old:"",voice:"「子どもが大喜びでした」参加した親子",limit:"定員20名・申込は2/5まで",cta:"申し込む"}},
+ {img:"https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=800&q=80&auto=format&fit=crop",industry:"物販",type:"product",g:"g3",r:"r-short",design:{layout:"split",font:"round",accent:"#b08d57",bg:"#ffffff"},tags:["数字","アンカリング"],data:{headline:"3日で分かる、続けやすさ",sub:"甘さ控えめ。毎朝の習慣にちょうどいいグラノーラ。",meta:"店頭・オンラインで販売中",brand:"HINATA GRANOLA",price:"1480",old:"1980",voice:"「朝食が楽しみになった」購入者レビュー",limit:"初回限定価格は今月まで",cta:"今すぐ買う"}},
+ {img:"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80&auto=format&fit=crop",featured:1,industry:"飲食",type:"product",g:"g9",r:"r-tall",design:{layout:"full",font:"round",accent:"#b4703f",bg:"#ffffff"},tags:["社会的証明","アンカリング"],data:{headline:"焼きたてを、朝の食卓へ",sub:"国産小麦と天然酵母。数量限定で焼いています。",meta:"毎朝7:00開店・売り切れ次第終了",brand:"PAN NO MORI",price:"680",old:"850",voice:"「週3で通ってます」常連のお客さま",limit:"人気パンは午前中で完売",cta:"お店に行く"}},
+ {img:"https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=800&q=80&auto=format&fit=crop",industry:"サークル",type:"member",g:"g2",r:"r-mid",design:{layout:"typo",font:"gothic",accent:"#33503f",bg:"#faf8f4"},tags:["ベネフィット","問いかけ"],data:{headline:"1人じゃ続かない人へ",sub:"週1回、仲間と走る朝。初心者歓迎のラン会です。",meta:"毎週土曜 7:00〜 河川敷集合",brand:"RUN CLUB AOZORA",price:"",old:"",voice:"「3ヶ月続いてます」20代・会社員",limit:"今月の募集は残り3名",cta:"体験に参加する"}},
+ {img:"https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=80&auto=format&fit=crop",industry:"カフェ",type:"product",g:"g7",r:"r-short",design:{layout:"cinema",font:"serif",accent:"#97804f",bg:"#faf8f4"},tags:["単純接触","ベネフィット"],data:{headline:"いつもの席で、新しい豆を",sub:"今月のシングルオリジン入荷しました。試飲できます。",meta:"店内・豆の販売あり",brand:"CAFE TSUMUGI",price:"780",old:"",voice:"「香りが全然違う」常連のお客さま",limit:"入荷分がなくなり次第終了",cta:"お店で味わう"}},
+ {img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80&auto=format&fit=crop",industry:"ジム",type:"event",g:"g8",r:"r-sq",design:{layout:"frame",font:"gothic",accent:"#e85d0c",bg:"#ffffff"},tags:["数字","処理の流暢性"],data:{headline:"30分の体験会、開催",sub:"動きやすい服装でどうぞ。タオル・水は貸出します。",meta:"1/18（日）10:00〜 スタジオA",brand:"STUDIO TSUMU",price:"0",old:"",voice:"「運動音痴でも大丈夫でした」体験参加者",limit:"各回6名まで・要予約",cta:"体験を予約する"}},
+ {img:"https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=800&q=80&auto=format&fit=crop",industry:"美容室",type:"event",g:"g5",r:"r-mid",design:{layout:"standard",font:"serif",accent:"#9c5558",bg:"#ffffff"},tags:["ベネフィット","損失回避"],data:{headline:"春のヘア相談会",sub:"似合う髪型を一緒に考えます。相談だけでもどうぞ。",meta:"3/8（日）11:00〜 サロン店内",brand:"SALON HINOKI",price:"0",old:"",voice:"「迷いが晴れました」前回の参加者",limit:"予約枠は残り5枠",cta:"相談を予約する"}},
+ {img:"https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&q=80&auto=format&fit=crop",industry:"塾・教室",type:"event",g:"g7",r:"r-short",design:{layout:"split",font:"serif",accent:"#97804f",bg:"#faf8f4"},tags:["数字","処理の流暢性"],data:{headline:"15分で描く、水彩入門",sub:"道具は全部貸出。完成作品は持ち帰れます。",meta:"1/25（日）13:00〜 アトリエ2F",brand:"ATELIER KAZE",price:"2500",old:"3200",voice:"「絵心ゼロでも描けました」参加者",limit:"各回8名まで",cta:"予約する"}},
+ {img:"https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=800&q=80&auto=format&fit=crop",featured:1,industry:"イベント",type:"event",g:"g1",r:"r-tall",design:{layout:"typo",font:"round",accent:"#e85d0c",bg:"#faf8f4"},tags:["社会的証明","問いかけ"],data:{headline:"まちの朝市、はじまります",sub:"地元のお店が30店。朝ごはんを食べに来てください。",meta:"毎月第1日曜 8:00〜 駅前広場",brand:"ASAICHI PROJECT",price:"0",old:"",voice:"「毎月の楽しみです」近所に住む方",limit:"雨天中止・当日朝に告知",cta:"詳しく見る"}},
+ {img:"https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80&auto=format&fit=crop",industry:"物販",type:"product",g:"g6",r:"r-mid",design:{layout:"full",font:"serif",accent:"#55755c",bg:"#ffffff"},tags:["ベネフィット","社会的証明"],data:{headline:"部屋に、緑の休憩を",sub:"水やりは週1回。忙しい人でも育てられる観葉植物。",meta:"駅前店・毎週金曜入荷",brand:"MIDORIYA",price:"2200",old:"2800",voice:"「枯らさず育てられてます」購入者レビュー",limit:"人気品種は入荷分のみ",cta:"お店で見る"}},
+ {img:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80&auto=format&fit=crop",industry:"飲食",type:"event",g:"g9",r:"r-sq",design:{layout:"frame",font:"serif",accent:"#b4703f",bg:"#faf8f4"},tags:["アンカリング","損失回避"],data:{headline:"週末だけの、特別定食",sub:"旬の野菜をたっぷり使った、土日限定のランチです。",meta:"土・日 11:30〜14:00",brand:"SHOKUDO TSUKI",price:"1280",old:"1580",voice:"「野菜が甘くて驚きました」来店したお客さま",limit:"1日20食限定",cta:"席を予約する"}},
+ {img:"https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=800&q=80&auto=format&fit=crop",industry:"サークル",type:"member",g:"g5",r:"r-tall",design:{layout:"standard",font:"round",accent:"#9c5558",bg:"#faf8f4"},tags:["問いかけ","単純接触"],data:{headline:"歌うの、後回しにしてない？",sub:"月2回の合唱サークル。楽譜が読めなくても大丈夫。",meta:"第2・第4日曜 10:00〜 市民会館",brand:"UTAGOE CIRCLE",price:"",old:"",voice:"「毎回笑って帰れます」メンバー歴1年",limit:"見学は随時受付中",cta:"見学を申し込む"}},
+ {img:"https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&q=80&auto=format&fit=crop",industry:"カフェ",type:"member",g:"g2",r:"r-mid",design:{layout:"split",font:"serif",accent:"#33503f",bg:"#ffffff"},tags:["ベネフィット","社会的証明"],data:{headline:"一緒に働く仲間を募集",sub:"週2日からOK。コーヒーが好きな人、歓迎します。",meta:"シフト相談可・交通費支給",brand:"CAFE TSUMUGI",price:"0",old:"",voice:"「未経験から始められました」スタッフ歴1年",limit:"募集は2名まで",cta:"応募する"}},
+ {img:"https://images.unsplash.com/photo-1505252585461-04db1eb84625?w=800&q=80&auto=format&fit=crop",industry:"ジム",type:"product",g:"g3",r:"r-short",design:{layout:"cinema",font:"gothic",accent:"#b08d57",bg:"#faf8f4"},tags:["数字","アンカリング"],data:{headline:"積み上げる一杯",sub:"トレーニング後に。たんぱく質20gのプロテイン。",meta:"スタジオ店頭・全国配送",brand:"TSUMU PROTEIN",price:"2980",old:"3980",voice:"「続けやすい味でした」購入者レビュー",limit:"今月末までこの価格",cta:"今すぐ買う"}},
+ {img:"https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=800&q=80&auto=format&fit=crop",industry:"美容室",type:"member",g:"g6",r:"r-mid",design:{layout:"minimal",font:"round",accent:"#55755c",bg:"#ffffff"},tags:["ベネフィット","問いかけ"],data:{headline:"美容の仕事、好きですか",sub:"アシスタント募集。技術研修あり、週休2日。",meta:"駅前サロン・見学歓迎",brand:"SALON HINOKI",price:"0",old:"",voice:"「先輩が丁寧に教えてくれます」入社1年目",limit:"採用は1名のみ",cta:"見学を申し込む"}},
+ {img:"https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=800&q=80&auto=format&fit=crop",industry:"塾・教室",type:"product",g:"g4",r:"r-tall",design:{layout:"frame",font:"serif",accent:"#46536e",bg:"#faf8f4"},tags:["社会的証明","数字"],data:{headline:"家で学べる、10分講座",sub:"動画とワークシートで、無理なく続くオンライン講座。",meta:"スマホ・パソコンで受講可",brand:"MANABI ONLINE",price:"1980",old:"2980",voice:"「スキマ時間で進みます」受講者レビュー",limit:"開講記念価格は今月まで",cta:"受講を始める"}},
+ {img:"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80&auto=format&fit=crop",featured:1,industry:"カフェ",type:"brand",g:"g1",r:"r-tall",design:{layout:"full",font:"serif",accent:"#e85d0c",bg:"#ffffff"},tags:["単純接触","処理の流暢性"],data:{headline:"朝は、ここから。",sub:"焼きたてパンとコーヒーの香りで、一日が始まる。",meta:"",brand:"CAFE TSUMUGI",price:"",old:"",voice:"",limit:"",cta:""}},
+ {img:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800&q=80&auto=format&fit=crop",industry:"物販",type:"brand",g:"g5",r:"r-mid",design:{layout:"typo",font:"serif",accent:"#9c5558",bg:"#faf8f4"},tags:["単純接触","視線誘導"],data:{headline:"春が、来た。",sub:"季節の花束、店頭に並びました。いつもの街角で。",meta:"— 春のごあいさつ",brand:"HANAYA SORA",price:"",old:"",voice:"",limit:"",cta:""}},
+ {img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=800&q=80&auto=format&fit=crop",industry:"物販",type:"brand",g:"g7",r:"r-tall",design:{layout:"minimal",font:"serif",accent:"#97804f",bg:"#faf8f4"},tags:["視線誘導","処理の流暢性"],data:{headline:"香りで、覚えてほしい",sub:"新しいフレグランス、誕生。あなたの毎日に、静かな余韻を。",meta:"— 新作の世界観紹介",brand:"MAISON KAZE",price:"",old:"",voice:"",limit:"",cta:""}},
+ {img:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80&auto=format&fit=crop",industry:"ジム",type:"brand",g:"g8",r:"r-mid",design:{layout:"typo",font:"gothic",accent:"#e85d0c",bg:"#1d1a16"},tags:["単純接触","ベネフィット"],data:{headline:"積み上げる、毎日を。",sub:"強さは、一日では作れない。だから、ここで。",meta:"",brand:"STUDIO TSUMU",price:"",old:"",voice:"",limit:"",cta:""}},
+ {img:"https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800&q=80&auto=format&fit=crop",industry:"美容室",type:"brand",g:"g5",r:"r-sq",design:{layout:"minimal",font:"serif",accent:"#9c5558",bg:"#ffffff"},tags:["視線誘導","単純接触"],data:{headline:"いつもの私に、光を。",sub:"窓辺の席で、ゆっくり整う時間をお届けします。",meta:"— 店の雰囲気紹介",brand:"SALON HINOKI",price:"",old:"",voice:"",limit:"",cta:""}},
+ {img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80&auto=format&fit=crop",industry:"イベント",type:"brand",g:"g4",r:"r-short",design:{layout:"full",font:"round",accent:"#46536e",bg:"#faf8f4"},tags:["処理の流暢性","単純接触"],data:{headline:"夏の知らせ、届きました",sub:"海の家、今年も開きます。また、あの浜辺で会いましょう。",meta:"— 季節の挨拶",brand:"UMI NO IE AO",price:"",old:"",voice:"",limit:"",cta:""}},
+ {img:"https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80&auto=format&fit=crop",industry:"飲食",type:"brand",g:"g2",r:"r-mid",design:{layout:"cinema",font:"serif",accent:"#33503f",bg:"#ffffff"},tags:["単純接触","視線誘導"],data:{headline:"街の景色に、なろう",sub:"通りの角の、小さな灯り。帰り道に思い出してください。",meta:"",brand:"SHOKUDO TSUKI",price:"",old:"",voice:"",limit:"",cta:""}},
+{img:"https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=800&q=80&auto=format&fit=crop",industry:"宿泊",type:"product",g:"g4",r:"r-tall",design:{layout:"frame",font:"serif",accent:"#46536e",bg:"#faf8f4"},tags:["ベネフィット","アンカリング"],data:{headline:"雪の宿で、深呼吸",sub:"朝食付きの小さな宿。雪景色を眺めて、ゆっくり過ごす週末を。",meta:"週末・祝前日も同料金／駅から送迎あり",brand:"YADO YUKINO",price:"12800",old:"15800",voice:"",limit:"冬の週末は早めの予約がおすすめ",cta:"空きを見る"}},
+ {img:"https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=800&q=80&auto=format&fit=crop",industry:"リラクゼーション",type:"product",g:"g5",r:"r-mid",design:{layout:"split",font:"serif",accent:"#9c5558",bg:"#faf8f4"},tags:["数字","ベネフィット"],data:{headline:"60分、からだを休める",sub:"初回限定の全身ケア。仕事帰りに寄れる、駅近くの小さなサロンです。",meta:"平日21時まで受付／駅から徒歩4分",brand:"YASUMI SALON",price:"3980",old:"5500",voice:"",limit:"初回価格は今月末まで",cta:"予約する"}},
+ {img:"https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=800&q=80&auto=format&fit=crop",industry:"ペット",type:"member",g:"g6",r:"r-mid",design:{layout:"standard",font:"gothic",accent:"#33503f",bg:"#ffffff"},tags:["問いかけ","ベネフィット"],data:{headline:"愛犬と、もっと仲良く",sub:"少人数のしつけ教室。散歩の引っ張りや吠えを、一緒に練習します。",meta:"毎週日曜 10:00〜 公園の広場・1回参加OK",brand:"DOG CLASS SORA",price:"3000",old:"",voice:"",limit:"見学・体験は随時受付中",cta:"体験を申し込む"}},
+ {img:"https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?w=800&q=80&auto=format&fit=crop",industry:"農家・直売",type:"product",g:"g1",r:"r-tall",design:{layout:"typo",font:"round",accent:"#e85d0c",bg:"#ffffff"},tags:["アンカリング","損失回避"],data:{headline:"秋の実りを、贈り物に",sub:"収穫したてのりんご詰め合わせ。ご自宅用にも、贈り物にもどうぞ。",meta:"全国配送・熨斗対応可",brand:"HATAKE DIRECT",price:"2980",old:"3480",voice:"",limit:"収穫分がなくなり次第終了",cta:"注文する"}},
+ {img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80&auto=format&fit=crop",industry:"写真館",type:"event",g:"g4",r:"r-sq",design:{layout:"standard",font:"serif",accent:"#46536e",bg:"#ffffff"},tags:["ベネフィット","損失回避"],data:{headline:"卒業の笑顔、残そう",sub:"卒業・入学の記念撮影会。家族みんなで写れる、春の特別プランです。",meta:"3月の土・日 10:00〜17:00 スタジオにて",brand:"PHOTO STUDIO HIKARI",price:"9800",old:"12800",voice:"",limit:"予約は撮影希望日の1週間前まで",cta:"予約する"}},
+ {img:"https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800&q=80&auto=format&fit=crop",industry:"地域活動",type:"member",g:"g2",r:"r-mid",design:{layout:"split",font:"round",accent:"#33503f",bg:"#faf8f4"},tags:["問いかけ","単純接触"],data:{headline:"届ける手、一緒に",sub:"食品の仕分け・配達をお手伝いするボランティアを募集しています。",meta:"月2回・土曜午前／公民館集合",brand:"MACHI NO WA",price:"",old:"",voice:"",limit:"見学だけでも歓迎です",cta:"参加を申し込む"}},
+ {img:"https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=800&q=80&auto=format&fit=crop",industry:"スイーツ",type:"product",g:"g5",r:"r-tall",design:{layout:"minimal",font:"serif",accent:"#9c5558",bg:"#faf8f4"},tags:["損失回避","視線誘導"],data:{headline:"大切な人へ、甘い気持ち",sub:"バレンタイン限定のチョコレート詰め合わせ。手書きカードを添えられます。",meta:"店頭販売・オンライン注文可",brand:"AMAI JIKAN",price:"2480",old:"",voice:"",limit:"2月14日までの限定販売",cta:"注文する"}},
+ {img:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80&auto=format&fit=crop",industry:"本屋・雑貨",type:"brand",g:"g7",r:"r-tall",design:{layout:"cinema",font:"serif",accent:"#b08d57",bg:"#faf8f4"},tags:["単純接触","視線誘導"],data:{headline:"秋の夜は、本と。",sub:"灯りの下で出会う一冊が、季節を少し豊かにしてくれる。",meta:"— 秋の読書のごあいさつ",brand:"BOOKS AKARI",price:"",old:"",voice:"",limit:"",cta:""}},
+ {img:"https://images.unsplash.com/photo-1498931299472-f7a63a5a1cfa?w=800&q=80&auto=format&fit=crop",industry:"イベント",type:"event",g:"g8",r:"r-mid",design:{layout:"frame",font:"round",accent:"#e85d0c",bg:"#1d1a16"},tags:["単純接触","損失回避"],data:{headline:"夏まつり、今年も開催",sub:"屋台と盆踊り、そして花火。家族みんなで、夏の夜を楽しもう。",meta:"8月第1土曜 17:00〜 公園広場",brand:"MACHI NATSU MATSURI",price:"0",old:"",voice:"",limit:"雨天の場合は翌日に順延",cta:"詳しく見る"}}
 ];
 function yen(v){const n=Number(v);return n>0?"¥"+n.toLocaleString():""}
-let galleryFilter="all",industryFilter="all";
+let galleryFilter="all",industryFilter="all",layoutFilter="all";
 function renderGallery(filter){
  galleryFilter=filter;
  const q=($("gallerySearch")?$("gallerySearch").value.trim():"").toLowerCase();
- const list=EXAMPLES.filter(e=>(filter==="all"||e.type===filter)&&(industryFilter==="all"||e.industry===industryFilter)&&
-  (!q||[e.industry,TYPE_LABEL[e.type],e.data.headline,e.data.brand,e.data.sub,...e.tags].join(" ").toLowerCase().includes(q)));
+ const list=EXAMPLES.filter(e=>(filter==="all"||e.type===filter)&&(industryFilter==="all"||e.industry===industryFilter)&&(layoutFilter==="all"||((e.design&&e.design.layout)||"standard")===layoutFilter)&&
+  (!q||[e.industry,TYPE_LABEL[e.type],LAYOUT_LABEL[(e.design&&e.design.layout)||"standard"],e.data.headline,e.data.brand,e.data.sub,...e.tags].join(" ").toLowerCase().includes(q)));
  $("galleryGrid").innerHTML=list.length?list.map((e,i)=>`
-  <button class="pin${e.featured?" featured":""}" data-ex="${EXAMPLES.indexOf(e)}" type="button" aria-label="作例「${esc(e.data.headline)}」を読み込む">
+  <button class="pin lay-${esc((e.design&&e.design.layout)||"standard")}${e.featured?" featured":""}" data-ex="${EXAMPLES.indexOf(e)}" type="button" aria-label="作例「${esc(e.data.headline)}」（${esc(LAYOUT_LABEL[(e.design&&e.design.layout)||"standard"]||"")}）を読み込む">
    ${e.featured?'<span class="pin-badge">★ 注目テンプレート</span>':""}
-   <span class="pin-art has-photo ${e.g} ${e.r}${e.type==="brand"?" cm":""}">
-    <img class="pin-photo" src="${e.img}" alt="" loading="lazy" onerror="this.remove();this.parentElement.classList.remove('has-photo')">
+   <span class="pin-art has-photo ${e.g} ${e.r}${e.type==="brand"?" cm":""}" style="--pin-bg:${esc(e.design.bg)};--pin-accent:${esc(e.design.accent)};--pin-ink:${e.design.bg==="#1d1a16"?"#faf8f4":"#1d1a16"}">
+    <img class="pin-photo" src="${e.img}" alt="" loading="lazy" onerror="this.parentElement.classList.remove('has-photo');this.remove()">
     <span class="pin-shade"></span>
     <span class="p-brand">${esc(e.data.brand)}</span>
     <span class="p-head">${esc(e.data.headline)}</span>
@@ -1321,7 +1789,7 @@ function renderGallery(filter){
     ${(yen(e.data.price)||e.data.cta)?`<span class="p-row">${yen(e.data.price)?`<span class="p-price">${yen(e.data.old)?`<s>${yen(e.data.old)}</s>`:""}${yen(e.data.price)}</span>`:'<span class="p-price"></span>'}${e.data.cta?`<span class="p-cta">${esc(e.data.cta)}</span>`:""}</span>`:""}
    </span>
    <span class="pin-body">
-    <span class="pin-meta"><span>${esc(e.industry)}</span><span>${esc(TYPE_LABEL[e.type])}</span></span>
+    <span class="pin-meta"><span>${esc(e.industry)}</span><span>${esc(TYPE_LABEL[e.type])}</span><span>${esc(LAYOUT_LABEL[(e.design&&e.design.layout)||"standard"]||"")}</span></span>
     <span class="pin-points"><span class="t-label">効くポイント</span><span class="pin-tags">${e.tags.slice(0,2).map(t=>`<span>${esc(t)}が効いてる</span>`).join("")}</span></span>
    </span>
    <span class="pin-use">この型で作る →</span>
@@ -1364,6 +1832,16 @@ document.querySelectorAll(".chip[data-filter]").forEach(c=>c.onclick=()=>{
   renderGallery(galleryFilter);
  });
 })();
+(function(){
+ const lays=["all",...Object.keys(LAYOUT_LABEL)];
+ $("layoutChips").innerHTML='<span class="chip-label">型</span>'+lays.map(i=>
+  `<button class="chip${i==="all"?" on":""}" data-layout-filter="${esc(i)}" type="button">${i==="all"?"すべて":esc(LAYOUT_LABEL[i].replace(/型$/,""))}</button>`).join("");
+ $("layoutChips").querySelectorAll("[data-layout-filter]").forEach(c=>c.onclick=()=>{
+  layoutFilter=c.dataset.layoutFilter;
+  $("layoutChips").querySelectorAll("[data-layout-filter]").forEach(x=>x.classList.toggle("on",x===c));
+  renderGallery(galleryFilter);
+ });
+})();
 if($("gallerySearch"))$("gallerySearch").addEventListener("input",()=>renderGallery(galleryFilter));
 renderGallery("all");
 
@@ -1377,28 +1855,74 @@ document.querySelectorAll("input,textarea").forEach(e=>e.addEventListener("input
 const $=id=>document.getElementById(id);
 const ACCENTS=[["#e85d0c","オレンジ"],["#1d1a16","墨黒"],["#33503f","深緑"],["#46536e","藍"],["#9c5558","臙脂"],["#b08d57","金茶"]];
 const BGS=[["#ffffff","白"],["#faf8f4","クリーム"],["#f3e9d7","ベージュ"],["#1d1a16","墨黒（文字は白）"]];
-const DEFAULT={font:"serif",accent:"#e85d0c",bg:"#ffffff",ink:"#1d1a16"};
+const DEFAULT={font:"serif",accent:"#e85d0c",bg:"#ffffff",ink:"#1d1a16",layout:"standard"};
+const LAYOUTS=["standard","full","typo","split","minimal","frame","cinema"];
 let design={...DEFAULT};
 try{const saved=JSON.parse(localStorage.getItem("kiku_design")||"null");if(saved)design={...DEFAULT,...saved}}catch(e){}
 function applyDesign(d){
  design={...DEFAULT,...d};
+ if(!LAYOUTS.includes(design.layout))design.layout="standard";
  design.ink=design.bg==="#1d1a16"?"#faf8f4":"#1d1a16";
  window.__design={...design};
  const poster=$("poster");
  poster.classList.toggle("font-gothic",design.font==="gothic");
  poster.classList.toggle("font-round",design.font==="round");
+ poster.dataset.layout=design.layout;
  poster.style.setProperty("--poster-accent",design.accent);
  poster.style.setProperty("--poster-bg",design.bg);
  poster.style.setProperty("--poster-ink",design.ink);
  document.querySelectorAll("[data-font]").forEach(b=>b.classList.toggle("on",b.dataset.font===design.font));
+ document.querySelectorAll("[data-layout-btn]").forEach(b=>b.classList.toggle("on",b.dataset.layoutBtn===design.layout));
  document.querySelectorAll("#accentSwatches .swatch").forEach(b=>b.classList.toggle("on",b.dataset.c===design.accent));
  document.querySelectorAll("#bgSwatches .swatch").forEach(b=>b.classList.toggle("on",b.dataset.c===design.bg));
  try{localStorage.setItem("kiku_design",JSON.stringify(design))}catch(e){}
+ if(window.__fitPoster)window.__fitPoster();
 }
 window.__applyDesign=applyDesign;
+/* 本文がポスターからはみ出すとき、文字を自動で縮めて収める（PNG側の自動縮小と揃える） */
+let fitRaf=0;
+function fitPoster(){
+ cancelAnimationFrame(fitRaf);
+ fitRaf=requestAnimationFrame(()=>{
+  const poster=$("poster"),body=poster.querySelector(".body");
+  if(!poster.clientHeight||!body.clientHeight)return;
+  const els=["pBrand","pHead","pSub","pMeta","pVoice","pOld","pPrice","pLimit","pCta"].map(id=>$(id));
+  els.forEach(el=>{el.style.fontSize="";if(el.id==="pCta")el.style.minHeight=""});
+  const cs=getComputedStyle(body);
+  const avail=body.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  if(avail<=0)return;
+  const extent=()=>{
+   let top=Infinity,bottom=-Infinity;
+   [...body.children].forEach(el=>{
+    if(el.classList.contains("is-empty"))return;
+    const r=el.getBoundingClientRect();
+    if(!r.height)return;
+    top=Math.min(top,r.top);bottom=Math.max(bottom,r.bottom);
+   });
+   return bottom-top;
+  };
+  let ext=extent();
+  if(!(ext>avail+1))return;
+  const base=els.map(el=>parseFloat(getComputedStyle(el).fontSize));
+  const ctaBase=parseFloat(getComputedStyle($("pCta")).minHeight)||0;
+  let scale=1;
+  for(let i=0;i<3&&ext>avail+1;i++){
+   scale*=Math.max(0.5,avail/ext);
+   if(scale<0.5)scale=0.5;
+   els.forEach((el,j)=>{el.style.fontSize=(base[j]*scale)+"px"});
+   if(ctaBase)$("pCta").style.minHeight=(ctaBase*scale)+"px";
+   ext=extent();
+   if(scale<=0.5)break;
+  }
+ });
+}
+window.__fitPoster=fitPoster;
+new MutationObserver(()=>fitPoster()).observe(document.body,{attributes:true,attributeFilter:["data-view"]});
+window.addEventListener("resize",fitPoster);
 $("accentSwatches").innerHTML=ACCENTS.map(([c,n])=>`<button class="swatch" data-c="${c}" type="button" title="${n}" aria-label="目立つ色：${n}" style="background:${c}"></button>`).join("");
 $("bgSwatches").innerHTML=BGS.map(([c,n])=>`<button class="swatch" data-c="${c}" type="button" title="${n}" aria-label="背景：${n}" style="background:${c}"></button>`).join("");
 document.querySelectorAll("[data-font]").forEach(b=>b.onclick=()=>applyDesign({...design,font:b.dataset.font}));
+document.querySelectorAll("[data-layout-btn]").forEach(b=>b.onclick=()=>applyDesign({...design,layout:b.dataset.layoutBtn}));
 document.querySelectorAll("#accentSwatches .swatch").forEach(b=>b.onclick=()=>applyDesign({...design,accent:b.dataset.c}));
 document.querySelectorAll("#bgSwatches .swatch").forEach(b=>b.onclick=()=>applyDesign({...design,bg:b.dataset.c}));
 applyDesign(design);
@@ -1423,7 +1947,7 @@ const MAP={pBrand:"brand",pHead:"headline",pSub:"sub",pMeta:"meta",pVoice:"voice
 Object.entries(MAP).forEach(([pid,fid])=>{
  const el=$(pid);
  el.addEventListener("input",()=>{
-  const v=el.innerText.replace(/\n+$/,"");
+  const v=(el.innerText??el.textContent??"").replace(/\n+$/,"");
   if($(fid).value!==v){$(fid).value=v;render()}
  });
  el.addEventListener("keydown",e=>{
@@ -1501,7 +2025,7 @@ function saveDraft(){
  if(restoring)return;
  const data={};FIELDS.forEach(f=>data[f]=$(f).value);
  const photo=(typeof photoDataUrl!=="undefined"&&photoDataUrl&&photoDataUrl.length<700000)?photoDataUrl:"";
- try{localStorage.setItem(KEY,JSON.stringify({type:currentType(),size:currentSize(),data,photo,at:Date.now()}))}catch(e){}
+ try{localStorage.setItem(KEY,JSON.stringify({type:currentType(),size:currentSize(),data,photo,design:window.__design?{...window.__design}:null,photoAdj:window.__photoAdj?{...window.__photoAdj}:null,at:Date.now()}))}catch(e){}
 }
 function schedule(){clearTimeout(timer);timer=setTimeout(saveDraft,400)}
 /* 下書き復元（リロード・誤って閉じても続きから作れる） */
@@ -1516,6 +2040,8 @@ try{
    photoDataUrl=d.photo;photoImg=new Image();photoImg.crossOrigin="anonymous";photoImg.src=d.photo;
    $("photoBox").style.backgroundImage="url("+d.photo+")";$("photoBox").textContent="";$("photoBox").dataset.img=1;
   }
+  if(d.design&&window.__applyDesign)window.__applyDesign(d.design);
+  if(d.photoAdj&&window.__applyPhotoAdj)window.__applyPhotoAdj(d.photoAdj);
   if(window.__syncNoPrice)window.__syncNoPrice();
   render();
   $("headline").dispatchEvent(new Event("input",{bubbles:true}));
@@ -1525,6 +2051,8 @@ restoring=false;
 FIELDS.forEach(f=>$(f).addEventListener("input",schedule));
 $("poster").addEventListener("input",schedule);
 document.querySelectorAll(".tabs button,.sizes button,.app-tab").forEach(b=>b.addEventListener("click",schedule));
+document.querySelectorAll(".design-tools button").forEach(b=>b.addEventListener("click",schedule));
+$("photoBright").addEventListener("input",schedule);
 new MutationObserver(schedule).observe($("photoBox"),{attributes:true,attributeFilter:["style","data-img"]});
 /* リセット */
 $("draftReset").onclick=()=>{
